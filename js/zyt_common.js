@@ -109,6 +109,9 @@ function zytGetStorage(key, def) {
  * @param {object} opts 可选 {method, body}，body 为对象时自动 JSON 序列化
  * @returns {Promise} resolve 接口 data 字段
  */
+/* API 基地址：本页由 8225 服务提供时用相对路径；编辑器预览/file:// 等其他源自动回退 8225 后端 */
+var zytApiBase = location.port === "8225" ? "" : "http://127.0.0.1:8225";
+
 function zytRequest(url, opts) {
   opts = opts || {};
   var headers = { "Content-Type": "application/json" };
@@ -116,7 +119,7 @@ function zytRequest(url, opts) {
   if (user && user.token) headers["Authorization"] = "Bearer " + user.token;
   var init = { method: opts.method || "GET", headers: headers };
   if (opts.body !== undefined && opts.body !== null) init.body = JSON.stringify(opts.body);
-  return fetch(url, init).then(function (res) {
+  return fetch(zytApiBase + url, init).then(function (res) {
     return res.json().catch(function () { return null; }).then(function (json) {
       var code = json ? json.code : (res.status === 401 ? 401 : -1);
       if (code === 401) {

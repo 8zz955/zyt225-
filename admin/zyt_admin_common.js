@@ -32,6 +32,9 @@ function zytAdmLogout() {
 }
 
 /* ---------- 请求封装 ---------- */
+/* API 基地址：非 8225 源打开（编辑器预览/file://）时自动回退 8225 后端 */
+var zytAdmApiBase = location.port === "8225" ? "" : "http://127.0.0.1:8225";
+
 /**
  * 后台统一请求：自动携带 Bearer token，统一解析 {code,message,data}
  * code===0 返回 data；code===401 清 token 跳登录页；其余抛出 message
@@ -55,7 +58,7 @@ function zytAdmRequest(url, opts) {
   }
   var init = { method: opts.method || "GET", headers: headers };
   if (opts.body !== undefined && opts.body !== null) init.body = JSON.stringify(opts.body);
-  return fetch(full, init)
+  return fetch(zytAdmApiBase + full, init)
     .then(function (res) {
       return res.json().catch(function () { throw new Error("响应解析失败，请检查后端服务"); });
     })

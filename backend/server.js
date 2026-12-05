@@ -17,6 +17,15 @@ const TOKEN_DAYS = 7;
 /* JSON body 解析中间件 */
 app.use(express.json());
 
+/* CORS 跨域支持：允许前台页面在非 8225 源（编辑器预览/file://）下也能调用 /api */
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
 /* ---------- token 工具（HMAC-SHA256 无状态） ---------- */
 /* 生成 token：payload = base64url(JSON{uid,exp})，签名取 AUTH_SECRET */
 function zytMakeToken(uid) {
