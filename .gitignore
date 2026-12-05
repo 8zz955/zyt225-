@@ -1,6 +1,8 @@
 node_modules/
 backend/.env
 backend/mangotv.db
+backend/mangotv.db-shm
+backend/mangotv.db-wal
 .trae-html-share-packages/
 .screenshots/
 .frames/
