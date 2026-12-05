@@ -85,6 +85,22 @@ input, textarea { font-family: inherit; outline: none; }
 .zyt_tabbar a use.zyt_use_cut { fill: #fff; }
 .zyt_tabbar a.zyt_active .zyt_icon_svg { color: var(--zyt-orange); }
 .zyt_tabbar.zyt_tabbar_dark a .zyt_icon_svg { color: #cdbf9e; }
+/* 会员tab圆形活动气泡：凸出导航栏上缘，与参考app一致；选中态无绶带，未选中带红绶带 */
+.zyt_vip_bubble {
+  position: relative; display: block; overflow: visible;
+  width: 54px; height: 54px; margin: -18px auto -8px;
+  border-radius: 50%; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+.zyt_vip_bubble img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; border-radius: 50%;
+}
+.zyt_vip_ribbon {
+  position: absolute; left: -5px; right: -5px; bottom: 5px;
+  background: #c23a2b; color: #fff; font-style: normal;
+  font-size: 10px; line-height: 15px; text-align: center;
+  border-radius: 8px; white-space: nowrap;
+}
 .zyt_tabbar.zyt_tabbar_dark a use.zyt_use_cut { fill: #17110a; }
 .zyt_tabbar.zyt_tabbar_dark a.zyt_active .zyt_icon_svg { color: #ff6a1e; }
 .zyt_tabbar a.zyt_active { color: var(--zyt-orange); font-weight: 600; }

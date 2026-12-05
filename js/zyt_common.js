@@ -75,11 +75,18 @@ function zytRenderTabbar(activeKey, dark, theme) {
   if (!el) return;
   el.className = "zyt_tabbar" + (dark ? " zyt_tabbar_dark" : "");
   el.innerHTML = tabs.map(function (t) {
-    /* 白层位置：细节在后的图标白层盖顶，白体在前的图标白层垫底 */
-    var cut = '<use class="zyt_use_cut" xlink:href="#' + t.sym + '_d"></use>';
-    var body = '<use class="zyt_use_body" xlink:href="#' + t.sym + '_f"></use>';
-    var inner = window.ZYT_ICON_CUT_TOP && window.ZYT_ICON_CUT_TOP[t.sym] ? body + cut : cut + body;
-    var icon = '<svg class="zyt_icon_svg" aria-hidden="true">' + inner + "</svg>";
+    /* 会员tab为凸出导航栏的圆形活动气泡（参考app原样），其余tab用iconfont图标 */
+    var icon;
+    if (t.key === "vip") {
+      var ribbon = t.key === activeKey ? "" : '<i class="zyt_vip_ribbon">大结局观剧礼</i>';
+      icon = '<span class="zyt_vip_bubble"><img src="images/zyt_vip_event.jpg" alt="会员活动">' + ribbon + "</span>";
+    } else {
+      /* 白层位置：细节在后的图标白层盖顶，白体在前的图标白层垫底 */
+      var cut = '<use class="zyt_use_cut" xlink:href="#' + t.sym + '_d"></use>';
+      var body = '<use class="zyt_use_body" xlink:href="#' + t.sym + '_f"></use>';
+      var inner = window.ZYT_ICON_CUT_TOP && window.ZYT_ICON_CUT_TOP[t.sym] ? body + cut : cut + body;
+      icon = '<svg class="zyt_icon_svg" aria-hidden="true">' + inner + "</svg>";
+    }
     return '<a href="' + t.href + '" class="' + (t.key === activeKey ? "zyt_active" : "") + '">' +
       icon + "<span>" + t.name + "</span></a>";
   }).join("");
