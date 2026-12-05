@@ -159,7 +159,7 @@
   transform: translateX(-50%);
   z-index: 120;
   width: 100%;
-  max-width: 520px;
+  max-width: 375px;
   display: flex;
   align-items: center;
   gap: 20px;
