@@ -26,6 +26,8 @@ var ZYT_ICONS = {
  * 渲染底部 TabBar
  * @param {string} activeKey 当前高亮项: home | drama | vip | mall | mine
  * @param {boolean} dark 是否使用深色主题（会员页）
+ * @param {object} theme 可选主题定制 { accent: 选中强调色, bg: 底色, text: 未选中文字色 }
+ *                       仅影响传入该参数的页面；不传时各页面保持默认（浅色橙选/深色橙选）效果
  */
 /* TabBar 图标双色化：由 iconfont 符号生成"主体层(_f)+白色层(_d)"。
    白色层按符号内路径顺序智能定位：白体在前(描线风格)则白层垫底，白细节在后(实心风格)则白层盖顶 */
@@ -60,7 +62,7 @@ var ZYT_ICONS = {
   }
 })();
 
-function zytRenderTabbar(activeKey, dark) {
+function zytRenderTabbar(activeKey, dark, theme) {
   /* 底部五图标：iconfont Symbol 引用（加载 font_5258064_syhimd27dy/iconfont.js 内嵌符号，全本地） */
   var tabs = [
     { key: "home",  name: "首页", href: "index.html",   sym: "icon-a-shouyetubiao-baidihuisemiaobianban" },
@@ -81,6 +83,32 @@ function zytRenderTabbar(activeKey, dark) {
     return '<a href="' + t.href + '" class="' + (t.key === activeKey ? "zyt_active" : "") + '">' +
       icon + "<span>" + t.name + "</span></a>";
   }).join("");
+  /* 可选主题覆盖：传入 theme 时用行内样式定制强调色/底色/文字色，不影响其他页面默认样式 */
+  if (dark && theme) zytApplyTabbarTheme(el, theme);
+}
+
+/* 深色 TabBar 可选主题覆盖（选中强调色/底色/未选中文字色）：只对传入 theme 的调用生效 */
+function zytApplyTabbarTheme(el, theme) {
+  var links = el.querySelectorAll("a"), i, svg;
+  if (theme.bg) {
+    el.style.background = theme.bg;
+    var cuts = el.querySelectorAll("use.zyt_use_cut");
+    for (i = 0; i < cuts.length; i++) cuts[i].style.fill = theme.bg;
+  }
+  for (i = 0; i < links.length; i++) {
+    if (links[i].classList.contains("zyt_active")) continue;
+    if (theme.text) {
+      links[i].style.color = theme.text;
+      svg = links[i].querySelector(".zyt_icon_svg");
+      if (svg) svg.style.color = theme.text;
+    }
+  }
+  var act = el.querySelector("a.zyt_active");
+  if (act && theme.accent) {
+    act.style.color = theme.accent;
+    svg = act.querySelector(".zyt_icon_svg");
+    if (svg) svg.style.color = theme.accent;
+  }
 }
 
 /* ---------- URL / 存储 / 工具 ---------- */

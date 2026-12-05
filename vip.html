@@ -1,75 +1,102 @@
 <!DOCTYPE html>
-<!-- 文件名: vip.html | 说明: 芒果TV移动端网站 - 会员页（对照视频s14帧1:1还原：陪伴天数/徽章/会员包页签/三档套餐/立即抢购/底部活动图） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-04 -->
+<!-- 文件名: vip.html | 说明: 芒果TV移动端网站 - 会员页（对照参考截图1:1还原：顶部页签行/V7会员区/套餐选项卡/三档价格卡/立即抢购/快捷入口/精选活动面板/深色金色TabBar） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-05 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>芒果TV - 会员</title>
   <link rel="stylesheet" href="css/zyt.css">
-  <link rel="stylesheet" href="css/zyt_play.css">
 </head>
 <body class="zyt_page_vip">
-  <!-- 头部：金灰系页签导航 + 圆形搜索 -->
-  <header class="zyt_header zyt_header_dark">
-    <nav class="zyt_nav">
-      <a href="#" class="zyt_active">精选</a>
-      <a href="#">超品</a>
-      <a href="#">SVIP</a>
-      <a href="#">看内容</a>
-      <a href="#">南波万</a>
+  <!-- 1. 顶栏页签行：精选(选中金橙)/超品/SVIP/看内容/花少铁粉 + 金色搜索（跳搜索页） -->
+  <header class="zyt_vip_top">
+    <nav class="zyt_vip_top_tabs">
+      <a href="javascript:;" class="zyt_vip_top_tab zyt_active">精选</a>
+      <a href="javascript:;" class="zyt_vip_top_tab">超品</a>
+      <a href="javascript:;" class="zyt_vip_top_tab">SVIP</a>
+      <a href="javascript:;" class="zyt_vip_top_tab">看内容</a>
+      <a href="javascript:;" class="zyt_vip_top_tab">花少铁粉</a>
     </nav>
-    <button class="zyt_search_btn" id="zytVipSearch" aria-label="搜索"></button>
+    <a class="zyt_vip_search" id="zytVipSearch" href="search.html" aria-label="搜索"></a>
   </header>
 
   <main class="zyt_main">
-    <!-- 吉祥物 + 陪伴天数胶囊 -->
-    <div class="zyt_vip_greet">
-      <img class="zyt_vip_mascot" src="images/vip_mascot.png" alt="小芒吉祥物">
-      <p class="zyt_vip_days">已累计陪伴你的 <em>1572</em> 天，充满小确幸</p>
-    </div>
-
-    <!-- V7会员信息 + 影视收藏家徽章 -->
-    <div class="zyt_vip_user">
+    <!-- 2. V7会员区：左侧等级/用户名/到期/徽章胶囊/续费按钮，右侧徽章图 -->
+    <section class="zyt_vip_user">
       <div class="zyt_vip_userinfo">
         <h2 class="zyt_vip_level">V7会员</h2>
-        <p class="zyt_vip_nameline"><img src="images/m_s1.jpg" alt="头像">nezyt</p>
+        <p class="zyt_vip_nameline"><img src="images/m_s2.jpg" alt="头像"><span id="zytVipName">未登录</span></p>
         <p class="zyt_vip_expire">2027年6月21日到期</p>
-        <span class="zyt_vip_medal">勋章4枚</span>
+        <span class="zyt_vip_medal">徽章3枚</span>
         <button class="zyt_vip_renew" id="zytVipRenew">点击续费&gt;&gt;</button>
       </div>
       <div class="zyt_vip_badgebox">
-        <img src="images/vip_badge.jpg" alt="影视收藏家徽章">
-        <span>·佩戴中·</span>
+        <img src="images/zyt_vip_badge.jpg" alt="V7会员徽章">
+        <span>· 佩戴中 ·</span>
+      </div>
+    </section>
+
+    <!-- 3. 套餐选项卡行（点击切换选中态，内容区不变） -->
+    <nav class="zyt_vip_tabs" id="zytVipTabs">
+      <span class="zyt_vip_tab zyt_active" data-i="0">会员</span>
+      <span class="zyt_vip_tab" data-i="1">SVIP<em>SVIP剧场免费看</em></span>
+      <span class="zyt_vip_tab" data-i="2">超品俱乐部<em>内容全免费</em></span>
+      <span class="zyt_vip_tab" data-i="3">全屏会员<em>电视端也能用</em></span>
+    </nav>
+
+    <!-- 4. 适用设备说明 -->
+    <p class="zyt_vip_fit">适用手机/Pad/电脑</p>
+
+    <!-- 5. 三档价格卡（默认年卡选中，点击切换选中样式） -->
+    <div class="zyt_vip_plans" id="zytVipPlans">
+      <div class="zyt_vip_plan zyt_active" data-i="0">
+        <p class="zyt_vip_plan_name">年卡</p>
+        <p class="zyt_vip_plan_price"><i>¥</i>82</p>
+        <p class="zyt_vip_plan_old">¥248</p>
+      </div>
+      <div class="zyt_vip_plan" data-i="1">
+        <p class="zyt_vip_plan_name">连续包月</p>
+        <p class="zyt_vip_plan_price"><i>¥</i>18</p>
+        <p class="zyt_vip_plan_old">¥22</p>
+      </div>
+      <div class="zyt_vip_plan" data-i="2">
+        <p class="zyt_vip_plan_name">连续包季</p>
+        <p class="zyt_vip_plan_price"><i>¥</i>38</p>
+        <p class="zyt_vip_plan_old">¥63</p>
       </div>
     </div>
 
-    <!-- 会员包页签卡（JS渲染页签） -->
-    <div class="zyt_vip_package">
-      <div class="zyt_vip_tabs" id="zytVipTabs"></div>
-      <p class="zyt_vip_fit" id="zytVipFit">适用手机/Pad/电脑</p>
-      <!-- 套餐卡片区（JS渲染，三列，默认连续包季选中） -->
-      <div class="zyt_vip_plans" id="zytVipPlans"></div>
-      <p class="zyt_vip_renewnote" id="zytVipNote">到期前自动续费63元/季，可随时取消。</p>
-    </div>
+    <!-- 6. 促销文案 -->
+    <p class="zyt_vip_promo">双11会员底价，会员年卡限时3.4折仅82元!</p>
 
-    <!-- 立即抢购大按钮 -->
+    <!-- 7. 立即抢购大按钮 -->
     <button class="zyt_vip_buy" id="zytVipBuy">立即抢购</button>
 
-    <!-- 协议同意行（圆圈可勾选） -->
-    <p class="zyt_vip_agreement"><i id="zytVipCircle"></i>同意《会员服务协议》及《自动续费服务协议》</p>
+    <!-- 8. 协议提示（金色协议可点击） -->
+    <p class="zyt_vip_agreement">开通前请阅读<a href="javascript:;" id="zytVipAgree">《会员服务协议》</a></p>
 
-    <!-- 底部活动图（可关闭） -->
-    <div class="zyt_vip_act" id="zytVipAct">
-      <img src="images/vip_banner.jpg" alt="11月会员日 追雪有期天涯同行 赢滑雪度假福利">
-      <button class="zyt_vip_actclose" id="zytVipActClose" aria-label="关闭">×</button>
-    </div>
+    <!-- 9. 快捷入口行（竖分隔线等分，点击toast） -->
+    <nav class="zyt_vip_quick">
+      <span class="zyt_vip_quick_item" data-name="查资产">查资产</span>
+      <span class="zyt_vip_quick_item" data-name="兑福利">兑福利</span>
+      <span class="zyt_vip_quick_item" data-name="升等级">升等级</span>
+      <span class="zyt_vip_quick_item" data-name="换装扮">换装扮</span>
+    </nav>
+
+    <!-- 10. 精选活动面板（白底圆角） -->
+    <section class="zyt_vip_event">
+      <div class="zyt_vip_event_info">
+        <h3>精选活动</h3>
+        <p>会员限时活动进行时</p>
+      </div>
+      <img src="images/zyt_vip_event.jpg" alt="会员限时活动">
+    </section>
   </main>
 
-  <!-- 底部TabBar（JS渲染，深色） -->
+  <!-- 11. 底部TabBar（JS渲染：深色底 + 金色选中） -->
   <nav id="zytTabbar"></nav>
 
   <script src="font_5258064_syhimd27dy/iconfont.js"></script>
-  <script src="js/zyt_data.js"></script>
   <script src="js/zyt_common.js"></script>
   <script src="js/zyt_vip.js"></script>
 </body>

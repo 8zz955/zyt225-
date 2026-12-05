@@ -1,56 +1,76 @@
 <!DOCTYPE html>
-<!-- 文件名: list.html | 说明: 芒果TV移动端网站 - 短剧列表页（大banner/筛选tab/短剧列表/活动横幅） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-04 -->
+<!-- 文件名: list.html | 说明: 芒果TV移动端网站 - 短剧频道页（顶栏/轮播大卡/筛选胶囊/正在热播网格/活动图/底部导航） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-05 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>芒果TV - 短剧</title>
   <link rel="stylesheet" href="css/zyt.css">
-  <link rel="stylesheet" href="css/zyt_home.css">
 </head>
-<body class="zyt_page_drama">
-  <!-- 头部：短剧频道导航 + 搜索 -->
-  <header class="zyt_header">
-    <nav class="zyt_nav">
-      <a href="#" class="zyt_active">短剧</a>
-      <a href="#">免费</a>
-      <a href="#">轻综艺</a>
-      <a href="#">片库</a>
+<body class="zyt_dr_page">
+  <!-- 1. 顶栏：短视频logo + 频道tab（短剧选中） + 搜索 -->
+  <header class="zyt_dr_top">
+    <svg class="zyt_dr_logo" viewBox="0 0 48 34" aria-hidden="true">
+      <rect x="1" y="1" width="46" height="32" rx="8" fill="#ff5f00"/>
+      <path d="M20 10.5l12 6.5-12 6.5z" fill="#fff"/>
+    </svg>
+    <nav class="zyt_dr_tabs">
+      <a href="list.html" class="zyt_dr_tab zyt_dr_active">短剧</a>
+      <a href="#" class="zyt_dr_tab">免费</a>
+      <a href="#" class="zyt_dr_tab">轻综艺</a>
+      <a href="#" class="zyt_dr_tab">片库</a>
     </nav>
-    <button class="zyt_search_btn" id="zytSearchBtn" aria-label="搜索" onclick="location.href='search.html'"></button>
+    <button class="zyt_dr_search" id="zytSearchBtn" aria-label="搜索" onclick="location.href='search.html'"></button>
   </header>
 
   <main class="zyt_main">
-    <!-- 大banner：不夜港（JS只绑定跳转，结构固定） -->
-    <a class="zyt_dbanner zyt_fadein" href="play.html?id=8">
-      <img src="images/dbanner.jpg" alt="不夜港">
-      <div class="zyt_dbanner_mask"></div>
-      <div class="zyt_dbanner_info">
-        <p class="zyt_dbanner_title">不夜港</p>
-        <p class="zyt_dbanner_sub">阳兵卓田轩宁东南亚·史密斯夫妇</p>
+    <!-- 2. 轮播大卡（运营位，两张图自动/触摸/点击切换，红色进度条指示） -->
+    <div class="zyt_dr_banner" id="zytDrBanner">
+      <div class="zyt_dr_track" id="zytDrTrack">
+        <div class="zyt_dr_slide">
+          <img src="images/zyt_drama_banner.jpg" alt="繁星·大结局">
+          <div class="zyt_dr_mask"></div>
+          <div class="zyt_dr_info">
+            <p class="zyt_dr_info_title">此处通往繁星·大结局</p>
+            <p class="zyt_dr_info_sub">出征！郭麒麟奔赴职业技能大赛</p>
+          </div>
+        </div>
+        <div class="zyt_dr_slide">
+          <img src="images/zyt_drama_promo.jpg" alt="短剧上新活动">
+        </div>
       </div>
-      <div class="zyt_dprog"><div class="zyt_dprog_bar"></div></div>
-    </a>
-
-    <!-- 筛选chips（JS渲染） -->
-    <div class="zyt_chips" id="zytDramaChips"></div>
-
-    <!-- 短剧上新了（JS渲染，随tab过滤） -->
-    <div class="zyt_section zyt_fadein">短剧上新了</div>
-    <div class="zyt_grid2" id="zytDramaGrid"></div>
-
-    <!-- 活动横幅（纯CSS渐变，无图片） -->
-    <div class="zyt_activity">
-      <span>2026视听中国创意传播大赛 · 火热报名中</span>
-      <span class="zyt_activity_arrow">&rsaquo;</span>
+      <div class="zyt_dr_prog"><div class="zyt_dr_prog_bar" id="zytDrProgBar"></div></div>
     </div>
+
+    <!-- 3. 白色胶囊筛选tab（点击本地过滤网格列表） -->
+    <div class="zyt_dr_chips" id="zytDrChips">
+      <span class="zyt_dr_chip zyt_dr_active" data-kw="">📺 全部短剧</span>
+      <span class="zyt_dr_chip" data-kw="浪漫文旅">🖊️ 浪漫文旅</span>
+      <span class="zyt_dr_chip" data-kw="国风古韵">🏮 国风古韵</span>
+      <span class="zyt_dr_chip" data-kw="甜蜜爱恋">💗 甜蜜爱恋</span>
+    </div>
+
+    <!-- 4. 正在热播区头 -->
+    <div class="zyt_dr_sechead">
+      <svg class="zyt_dr_playicon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="11" fill="#ff5f00"/>
+        <path d="M10 8l6.5 4-6.5 4z" fill="#fff"/>
+      </svg>
+      <span class="zyt_dr_sechead_title">正在热播 · 一马当先</span>
+      <span class="zyt_dr_sechead_more">以花拟人！女子群像图鉴&gt;&gt;</span>
+    </div>
+
+    <!-- 5. 双列网格（fetch /api/videos/list?cid=1 渲染） -->
+    <div class="zyt_dr_grid" id="zytDrGrid"></div>
+
+    <!-- 6. 底部活动图 -->
+    <img class="zyt_dr_promo" src="images/zyt_drama_promo.jpg" alt="短剧活动">
   </main>
 
-  <!-- 底部TabBar（JS渲染） -->
+  <!-- 7. 底部TabBar（JS渲染，短剧选中） -->
   <nav id="zytTabbar"></nav>
 
   <script src="font_5258064_syhimd27dy/iconfont.js"></script>
-  <script src="js/zyt_data.js"></script>
   <script src="js/zyt_common.js"></script>
   <script src="js/zyt_list.js"></script>
 </body>

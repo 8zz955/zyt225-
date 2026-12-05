@@ -47,7 +47,7 @@ const zytQueries = {
     if (cid) {
       total = db.prepare('SELECT COUNT(*) AS c FROM zyt_videos WHERE category_id=?').get(cid).c;
       rows = db
-        .prepare('SELECT * FROM zyt_videos WHERE category_id=? ORDER BY id DESC LIMIT ? OFFSET ?')
+        .prepare('SELECT * FROM zyt_videos WHERE category_id=? ORDER BY plays DESC LIMIT ? OFFSET ?')
         .all(cid, size, offset);
     } else {
       total = db.prepare('SELECT COUNT(*) AS c FROM zyt_videos').get().c;

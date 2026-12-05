@@ -1,68 +1,104 @@
 /* ============================================================
    文件名: zyt_list.js
-   说明: 芒果TV移动端网站 - 短剧列表页脚本（筛选tab选项卡过滤短剧列表，数据走 /api/videos/list）
+   说明: 芒果TV移动端网站 - 短剧频道页脚本（轮播大卡自动/触摸/点击切换、筛选胶囊tab本地过滤、fetch渲染正在热播网格）
    作者: zyt  学号: XXXXXXXX
    时间: 2026-12-05
    ============================================================ */
 
 (function () {
-  /* ---------- 头部搜索图标 + 底部TabBar ---------- */
+  /* ---------- 公共：头部搜索图标 + 底部TabBar（短剧选中） ---------- */
   document.getElementById("zytSearchBtn").innerHTML = ZYT_ICONS.search;
   zytRenderTabbar("drama");
 
-  /* ---------- 视频卡片HTML（与首页一致） ---------- */
+  /* ---------- 轮播大卡：自动切换 + 触摸/点击切换 + 红色进度条 ---------- */
+  var zytBannerEl = document.getElementById("zytDrBanner");
+  var zytTrackEl = document.getElementById("zytDrTrack");
+  var zytProgEl = document.getElementById("zytDrProgBar");
+  var zytSlideTotal = 2;    /* 运营位轮播图张数 */
+  var zytSlideIndex = 0;    /* 当前张下标 */
+  var zytAutoTimer = null;  /* 自动轮播计时器 */
+  var zytTouchX = 0;        /* 触摸起点横坐标 */
+  var zytSwiped = false;    /* 本次触摸是否发生滑动（用于忽略滑动后的点击） */
+
+  /* 切到第 i 张（循环），track位移与红色进度条同步过渡 */
+  function zytGoSlide(i) {
+    zytSlideIndex = (i + zytSlideTotal) % zytSlideTotal;
+    zytTrackEl.style.transform = "translateX(-" + (zytSlideIndex * 100) + "%)";
+    zytProgEl.style.transform = "translateX(" + (zytSlideIndex * 100) + "%)";
+  }
+
+  /* 重启自动轮播（3.5s/张），手动切换后重新计时 */
+  function zytRestartAuto() {
+    clearInterval(zytAutoTimer);
+    zytAutoTimer = setInterval(function () { zytGoSlide(zytSlideIndex + 1); }, 3500);
+  }
+  zytRestartAuto();
+
+  /* 触摸滑动切换：左滑下一张 / 右滑上一张 */
+  zytBannerEl.addEventListener("touchstart", function (e) {
+    zytTouchX = e.touches[0].clientX;
+    zytSwiped = false;
+  }, { passive: true });
+  zytBannerEl.addEventListener("touchend", function (e) {
+    var dx = e.changedTouches[0].clientX - zytTouchX;
+    if (Math.abs(dx) > 40) {
+      zytSwiped = true;
+      zytGoSlide(zytSlideIndex + (dx < 0 ? 1 : -1));
+      zytRestartAuto();
+    }
+  });
+  /* 点击切换下一张（触摸滑动后的那次点击忽略） */
+  zytBannerEl.addEventListener("click", function () {
+    if (zytSwiped) { zytSwiped = false; return; }
+    zytGoSlide(zytSlideIndex + 1);
+    zytRestartAuto();
+  });
+
+  /* ---------- 筛选胶囊tab + 正在热播网格（数据走 /api/videos/list） ---------- */
+  var zytChipsEl = document.getElementById("zytDrChips");
+  var zytGridEl = document.getElementById("zytDrGrid");
+  var zytDramaList = [];    /* 接口返回的短剧列表 */
+  var zytCurKw = "";        /* 当前筛选关键词（空 = 全部短剧） */
+
+  /* 单个视频卡片HTML（badge 非空才渲染右上角标签：HOT红底，其他橙底） */
   function zytCardHTML(v) {
-    return '<a class="zyt_card" href="play.html?id=' + v.id + '">' +
-      '<img class="zyt_card_poster" src="' + v.cover + '" alt="' + v.title + '">' +
-      (v.badge ? '<span class="zyt_badge' + (v.badge === "HOT" ? " zyt_badge_hot" : "") + '">' + v.badge + '</span>' : '') +
-      '<p class="zyt_card_title">' + v.title + '</p>' +
-      '<p class="zyt_card_sub">' + v.sub + '</p></a>';
+    return '<a class="zyt_dr_card" href="play.html?id=' + v.id + '">' +
+      '<img class="zyt_dr_cover" src="' + v.cover + '" alt="' + v.title + '">' +
+      (v.badge ? '<span class="zyt_dr_badge' + (v.badge === "HOT" ? " zyt_dr_badge_hot" : "") + '">' + v.badge + '</span>' : '') +
+      '<p class="zyt_dr_title">' + v.title + '</p>' +
+      '<p class="zyt_dr_sub">' + v.sub + '</p></a>';
   }
 
-  /* ---------- 筛选tab + 短剧列表（cid=1 短剧分类，数据走接口） ---------- */
-  var tabs = ZYT_DATA.dramaTabs;
-  var chipsEl = document.getElementById("zytDramaChips");
-  var gridEl = document.getElementById("zytDramaGrid");
-  var dramaList = [];       /* 接口返回的短剧列表 */
-  var curIndex = 0;         /* 当前选中tab下标 */
-
-  /* 渲染筛选chips，active为选中下标 */
-  function zytRenderChips(active) {
-    chipsEl.innerHTML = tabs.map(function (t, i) {
-      return '<a class="zyt_chip' + (i === active ? " zyt_active" : "") +
-        '" href="javascript:void(0)" data-index="' + i + '">' + t + '</a>';
-    }).join("");
-  }
-
-  /* 按当前tab关键词过滤渲染列表（"全部短剧"显示全部cid==1，无结果显示空态） */
-  function zytRenderList(active) {
-    var kw = tabs[active];
-    var list = kw === "全部短剧" ? dramaList : dramaList.filter(function (v) {
-      return v.title.indexOf(kw) > -1 || v.intro.indexOf(kw) > -1;
+  /* 按当前关键词过滤渲染网格（标题/副标题包含关键词，空关键词显示全部，无结果给空态） */
+  function zytRenderGrid() {
+    var kw = zytCurKw;
+    var list = !kw ? zytDramaList : zytDramaList.filter(function (v) {
+      return (v.title || "").indexOf(kw) > -1 || (v.sub || "").indexOf(kw) > -1 || (v.intro || "").indexOf(kw) > -1;
     });
-    gridEl.innerHTML = list.length ? list.map(zytCardHTML).join("")
-      : '<div class="zyt_empty">暂无相关短剧</div>';
+    zytGridEl.innerHTML = list.length ? list.map(zytCardHTML).join("")
+      : '<div class="zyt_dr_empty">暂无相关短剧</div>';
   }
 
-  zytRenderChips(0);
-  gridEl.innerHTML = '<div class="zyt_empty">加载中…</div>';
+  zytGridEl.innerHTML = '<div class="zyt_dr_empty">加载中…</div>';
 
-  /* 拉取短剧分类列表（cid=1），tab 切换仍按关键词本地过滤 */
-  zytRequest("/api/videos/list?cid=1&page=1&size=100").then(function (data) {
-    dramaList = (data && data.list) || [];
-    zytRenderList(curIndex);
+  /* 拉取短剧分类列表（cid=1），筛选tab仍按关键词本地过滤 */
+  zytRequest("/api/videos/list?cid=1&page=1&size=50").then(function (data) {
+    zytDramaList = (data && data.list) || [];
+    zytRenderGrid();
   }).catch(function () {
-    dramaList = [];
-    zytRenderList(curIndex);
+    zytDramaList = [];
+    zytRenderGrid();
     zytToast("加载失败，请稍后重试");
   });
 
-  /* tab点击切换（事件委托） */
-  chipsEl.addEventListener("click", function (e) {
-    var chip = e.target.closest ? e.target.closest(".zyt_chip") : null;
+  /* 胶囊tab点击切换（事件委托）：切active样式并按关键词本地过滤 */
+  zytChipsEl.addEventListener("click", function (e) {
+    var chip = e.target.closest ? e.target.closest(".zyt_dr_chip") : null;
     if (!chip) return;
-    curIndex = Number(chip.getAttribute("data-index"));
-    zytRenderChips(curIndex);
-    zytRenderList(curIndex);
+    var chips = zytChipsEl.querySelectorAll(".zyt_dr_chip");
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove("zyt_dr_active");
+    chip.classList.add("zyt_dr_active");
+    zytCurKw = chip.getAttribute("data-kw") || "";
+    zytRenderGrid();
   });
 })();

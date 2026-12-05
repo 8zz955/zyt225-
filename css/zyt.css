@@ -212,3 +212,203 @@ input, textarea { font-family: inherit; outline: none; }
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .zyt_ai_card_score { margin-top: 2px; font-size: 11px; font-weight: 700; color: #ff7b29; }
+
+/* ===== 会员页 zyt_vip_*（2026-12-05）===== */
+/* 页面主题：深棕金调，背景 #40301c→#191106 渐变，文字米金色，375px 视口，不做响应式 */
+body.zyt_page_vip {
+  background: linear-gradient(180deg, #40301c 0%, #191106 100%);
+  color: #e8ddc8;
+}
+
+/* ---- 1. 顶栏页签行（52px，背景同页面顶部渐变，选中金橙粗体无下划线） ---- */
+.zyt_vip_top { display: flex; align-items: center; height: 52px; padding: 0 16px; }
+.zyt_vip_top_tabs {
+  flex: 1; display: flex; align-items: center; gap: 20px;
+  overflow-x: auto; scrollbar-width: none; white-space: nowrap;
+}
+.zyt_vip_top_tabs::-webkit-scrollbar { display: none; }
+.zyt_vip_top_tab { flex-shrink: 0; font-size: 17px; color: #c9bda8; }
+.zyt_vip_top_tab.zyt_active { font-weight: 700; color: #f0c060; }
+.zyt_vip_search {
+  flex-shrink: 0; width: 30px; height: 30px; color: #f0c060;
+  display: flex; align-items: center; justify-content: center;
+}
+.zyt_vip_search svg { width: 20px; height: 20px; }
+
+/* ---- 2. V7会员区：左信息 + 右徽章图（150px） ---- */
+.zyt_vip_user { display: flex; align-items: flex-start; margin: 24px 16px 0; }
+.zyt_vip_userinfo { flex: 1; min-width: 0; }
+.zyt_vip_level { font-size: 26px; font-weight: 800; color: #f5efe2; letter-spacing: 1px; }
+.zyt_vip_nameline { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 15px; color: #f5efe2; }
+.zyt_vip_nameline img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+.zyt_vip_expire { margin-top: 6px; font-size: 12px; color: #b3a184; }
+.zyt_vip_medal {
+  display: inline-block; margin-top: 8px; padding: 3px 10px;
+  font-size: 12px; color: #d9b57c;
+  background: rgba(255, 255, 255, 0.08); border-radius: 999px;
+}
+.zyt_vip_renew {
+  display: block; margin-top: 12px; padding: 7px 16px;
+  font-size: 13px; font-weight: 700; color: #4a3423;
+  background: linear-gradient(180deg, #f7d894, #e9b15e);
+  border-radius: 999px; cursor: pointer; transition: transform 0.2s ease;
+}
+.zyt_vip_renew:active { transform: scale(0.95); }
+.zyt_vip_badgebox { flex-shrink: 0; width: 150px; text-align: center; }
+.zyt_vip_badgebox img { width: 150px; border-radius: 8px; }
+.zyt_vip_badgebox span { display: block; margin-top: 6px; font-size: 12px; color: #b3a184; }
+
+/* ---- 3. 套餐选项卡行（深色面板圆角，选中金橙粗体+底部金色短横条） ---- */
+.zyt_vip_tabs {
+  display: flex; margin: 20px 16px 0; padding: 10px 0;
+  background: rgba(0, 0, 0, 0.25); border-radius: 12px;
+}
+.zyt_vip_tab { position: relative; flex: 1; min-width: 0; padding: 4px 2px 10px; text-align: center; font-size: 14px; color: #f5efe2; cursor: pointer; }
+.zyt_vip_tab em { display: block; margin-top: 3px; font-size: 11px; font-style: normal; color: #a0906f; }
+.zyt_vip_tab.zyt_active { font-size: 16px; font-weight: 700; color: #f0c060; }
+.zyt_vip_tab.zyt_active::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 4px; width: 24px; height: 3px; border-radius: 2px; background: #f0c060;
+}
+
+/* ---- 4. 适用设备说明 ---- */
+.zyt_vip_fit { margin: 16px 16px 0; font-size: 12px; color: #a0906f; }
+
+/* ---- 5. 三档价格卡（默认半透明白卡，选中金描边浅金底） ---- */
+.zyt_vip_plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 16px 0; }
+.zyt_vip_plan {
+  padding: 14px 0; text-align: center; cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid transparent; border-radius: 12px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.zyt_vip_plan:active { transform: scale(0.97); }
+.zyt_vip_plan_name { font-size: 13px; color: #e8ddc8; }
+.zyt_vip_plan_price { margin-top: 6px; font-size: 22px; font-weight: 700; color: #f0c060; }
+.zyt_vip_plan_price i { font-style: normal; font-size: 12px; margin-right: 1px; }
+.zyt_vip_plan_old { margin-top: 3px; font-size: 11px; color: #8f8069; text-decoration: line-through; }
+.zyt_vip_plan.zyt_active { background: rgba(233, 185, 105, 0.10); border-color: #e9b969; }
+
+/* ---- 6. 促销文案 ---- */
+.zyt_vip_promo { margin: 14px 16px 0; font-size: 12px; color: #b3a184; }
+
+/* ---- 7. 立即抢购大按钮（金渐变通栏） ---- */
+.zyt_vip_buy {
+  display: block; width: calc(100% - 32px); height: 44px; margin: 14px 16px 0;
+  font-size: 16px; font-weight: 700; color: #4a3423;
+  background: linear-gradient(180deg, #f7d894, #e9b15e);
+  border-radius: 999px; cursor: pointer; transition: transform 0.2s ease;
+}
+.zyt_vip_buy:active { transform: scale(0.98); }
+
+/* ---- 8. 协议提示（金色协议链接） ---- */
+.zyt_vip_agreement { margin-top: 10px; text-align: center; font-size: 11px; color: #a0906f; }
+.zyt_vip_agreement a { color: #f0c060; }
+
+/* ---- 9. 快捷入口行（四项等分，1px 竖分隔线） ---- */
+.zyt_vip_quick { display: flex; align-items: center; margin: 22px 16px 0; }
+.zyt_vip_quick_item { flex: 1; text-align: center; font-size: 15px; color: #e8ddc8; cursor: pointer; }
+.zyt_vip_quick_item + .zyt_vip_quick_item { border-left: 1px solid rgba(255, 255, 255, 0.12); }
+
+/* ---- 10. 精选活动面板（白底圆角，左文案右活动图） ---- */
+.zyt_vip_event {
+  display: flex; align-items: center; margin: 24px 10px 0; padding: 16px;
+  background: #fdfaf4; border-radius: 16px;
+}
+.zyt_vip_event_info { flex: 1; min-width: 0; }
+.zyt_vip_event_info h3 { font-size: 20px; font-weight: 700; color: #2a2015; }
+.zyt_vip_event_info p { margin-top: 6px; font-size: 12px; color: #9a8768; }
+.zyt_vip_event img { flex-shrink: 0; height: 64px; max-width: 55%; object-fit: cover; border-radius: 8px; }
+
+/* ===== 短剧频道页 zyt_dr_*（2026-12-05）===== */
+/* 页面主题：米黄底 #fbf2df / 深棕字 #4a3423，375px 视口，不做响应式 */
+body.zyt_dr_page { background: #fbf2df; color: #4a3423; }
+
+/* ---- 1. 顶栏：logo + 频道tab + 搜索（背景同页面米黄，下无阴影） ---- */
+.zyt_dr_top {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; gap: 8px;
+  height: 56px; padding: 0 12px;
+  background: #fbf2df;
+}
+.zyt_dr_logo { flex-shrink: 0; width: 40px; height: 28px; }
+.zyt_dr_tabs {
+  flex: 1; display: flex; align-items: baseline; gap: 16px;
+  overflow-x: auto; scrollbar-width: none; white-space: nowrap;
+}
+.zyt_dr_tabs::-webkit-scrollbar { display: none; }
+.zyt_dr_tab { flex-shrink: 0; font-size: 17px; color: #8a7a62; }
+.zyt_dr_tab.zyt_dr_active { font-size: 22px; font-weight: 700; color: #4a3423; }
+.zyt_dr_search {
+  flex-shrink: 0; width: 30px; height: 30px; color: #5a4330;
+  display: flex; align-items: center; justify-content: center;
+}
+.zyt_dr_search svg { width: 20px; height: 20px; }
+
+/* ---- 2. 轮播大卡：两张运营图自动/触摸/点击切换，底部右侧红色进度条 ---- */
+.zyt_dr_banner {
+  position: relative; margin: 6px 16px 0; height: 170px;
+  border-radius: 14px; overflow: hidden; background: #e8d5a8;
+}
+.zyt_dr_track { display: flex; height: 100%; transition: transform 0.5s ease; }
+.zyt_dr_slide { flex: 0 0 100%; height: 100%; position: relative; cursor: pointer; }
+.zyt_dr_slide img { width: 100%; height: 100%; object-fit: cover; }
+.zyt_dr_mask {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.45));
+}
+.zyt_dr_info { position: absolute; left: 14px; bottom: 14px; right: 84px; color: #fff; }
+.zyt_dr_info_title { font-size: 18px; font-weight: 700; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
+.zyt_dr_info_sub { margin-top: 4px; font-size: 12px; opacity: 0.8; }
+.zyt_dr_prog {
+  position: absolute; right: 12px; bottom: 14px; z-index: 3;
+  width: 56px; height: 4px; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35); overflow: hidden;
+}
+.zyt_dr_prog_bar { width: 50%; height: 100%; border-radius: 2px; background: #f43b3b; transition: transform 0.5s ease; }
+
+/* ---- 3. 白色胶囊筛选tab（横向滑动无滚动条，active橙描边加粗） ---- */
+.zyt_dr_chips {
+  display: flex; gap: 10px; padding: 12px 16px 2px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.zyt_dr_chips::-webkit-scrollbar { display: none; }
+.zyt_dr_chip {
+  flex-shrink: 0; padding: 8px 14px; font-size: 13px; color: #4a3423;
+  background: #fff; border-radius: 999px; border: 1.5px solid transparent;
+  cursor: pointer; transition: border-color 0.2s ease;
+}
+.zyt_dr_chip.zyt_dr_active { border-color: var(--zyt-orange); font-weight: 700; }
+
+/* ---- 4. 正在热播区头：橙色播放圆标 + 标题 + 右侧入口 ---- */
+.zyt_dr_sechead { display: flex; align-items: center; gap: 7px; padding: 16px 16px 10px; }
+.zyt_dr_playicon { flex-shrink: 0; width: 20px; height: 20px; }
+.zyt_dr_sechead_title { font-size: 16px; font-weight: 700; color: #4a3423; }
+.zyt_dr_sechead_more { margin-left: auto; font-size: 13px; color: #7a5c3e; white-space: nowrap; }
+
+/* ---- 5. 双列网格卡片：封面106px + 标题 + 副标题 + 右上角badge ---- */
+.zyt_dr_grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 16px; }
+.zyt_dr_card { position: relative; transition: transform 0.25s ease; }
+.zyt_dr_card:active { transform: scale(0.97); }
+.zyt_dr_cover { width: 100%; height: 106px; object-fit: cover; border-radius: 10px; background: #e8d5a8; }
+.zyt_dr_badge {
+  position: absolute; top: 6px; right: 6px;
+  padding: 2px 6px; font-size: 11px; font-weight: 600;
+  color: #fff; background: var(--zyt-orange); border-radius: 2px;
+}
+.zyt_dr_badge_hot { background: #f43b3b; }
+.zyt_dr_title {
+  margin-top: 8px; font-size: 15px; font-weight: 700; color: #3a2a1a;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.zyt_dr_sub {
+  margin-top: 3px; font-size: 12px; color: #9a8768;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.zyt_dr_empty { grid-column: 1 / -1; padding: 48px 0; text-align: center; font-size: 13px; color: #9a8768; }
+
+/* ---- 6. 底部活动图（与轮播第2张同图复用） ---- */
+.zyt_dr_promo {
+  width: calc(100% - 32px); margin: 14px 16px 4px;
+  height: 78px; object-fit: cover; border-radius: 12px;
+}
