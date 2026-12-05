@@ -344,7 +344,7 @@ body.zyt_dr_page { background: #fbf2df; color: #4a3423; }
 .zyt_dr_top {
   position: sticky; top: 0; z-index: 100;
   display: flex; align-items: center; gap: 8px;
-  height: 56px; padding: 0 12px;
+  height: 72px; padding: 0 12px;
   background: #fbf2df;
 }
 .zyt_dr_logo { flex-shrink: 0; width: 40px; height: 28px; }
@@ -363,7 +363,7 @@ body.zyt_dr_page { background: #fbf2df; color: #4a3423; }
 
 /* ---- 2. 轮播大卡：两张运营图自动/触摸/点击切换，底部右侧红色进度条 ---- */
 .zyt_dr_banner {
-  position: relative; margin: 6px 16px 0; height: 170px;
+  position: relative; margin: 12px 16px 0; height: auto; aspect-ratio: 355 / 176;
   border-radius: 14px; overflow: hidden; background: #e8d5a8;
 }
 .zyt_dr_track { display: flex; height: 100%; transition: transform 0.5s ease; }
@@ -406,7 +406,7 @@ body.zyt_dr_page { background: #fbf2df; color: #4a3423; }
 .zyt_dr_grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 16px; }
 .zyt_dr_card { position: relative; transition: transform 0.25s ease; }
 .zyt_dr_card:active { transform: scale(0.97); }
-.zyt_dr_cover { width: 100%; height: 106px; object-fit: cover; border-radius: 10px; background: #e8d5a8; }
+.zyt_dr_cover { width: 100%; height: auto; aspect-ratio: 171 / 99; object-fit: cover; border-radius: 10px; background: #e8d5a8; }
 .zyt_dr_badge {
   position: absolute; top: 6px; right: 6px;
   padding: 2px 6px; font-size: 11px; font-weight: 600;
@@ -426,5 +426,5 @@ body.zyt_dr_page { background: #fbf2df; color: #4a3423; }
 /* ---- 6. 底部活动图（与轮播第2张同图复用） ---- */
 .zyt_dr_promo {
   width: calc(100% - 32px); margin: 14px 16px 4px;
-  height: 78px; object-fit: cover; border-radius: 12px;
+  height: auto; aspect-ratio: 1015 / 210; object-fit: cover; border-radius: 12px;
 }
