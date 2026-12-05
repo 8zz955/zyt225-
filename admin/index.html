@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<!-- 文件名: index.html | 说明: 芒果TV移动端网站 - 后台管理主页面（单页应用：仪表盘/视频管理/分类管理/用户管理） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-05 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>芒果TV - 内容管理后台</title>
+  <link rel="stylesheet" href="zyt_admin.css">
+</head>
+<body>
+  <!-- 页头：顶栏（品牌 + 当前管理员） -->
+  <header class="zyt_adm_topbar">
+    <div class="zyt_adm_logo"><span class="zyt_adm_logo_dot"></span>芒果TV · 内容管理后台</div>
+    <div class="zyt_adm_user"><span class="zyt_adm_user_tag">管理员</span><span id="zytAdmUserNick">--</span></div>
+  </header>
+
+  <!-- 主体：左侧固定导航 + 右侧内容区 -->
+  <div class="zyt_adm_layout">
+    <aside class="zyt_adm_sidebar">
+      <nav class="zyt_adm_nav">
+        <div class="zyt_adm_nav_item zyt_adm_nav_active" data-page="dashboard">
+          <span class="zyt_adm_nav_icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span>
+          <span>仪表盘</span>
+        </div>
+        <div class="zyt_adm_nav_item" data-page="videos">
+          <span class="zyt_adm_nav_icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span>
+          <span>视频管理</span>
+        </div>
+        <div class="zyt_adm_nav_item" data-page="categories">
+          <span class="zyt_adm_nav_icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+          <span>分类管理</span>
+        </div>
+        <div class="zyt_adm_nav_item" data-page="users">
+          <span class="zyt_adm_nav_icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+          <span>用户管理</span>
+        </div>
+        <div class="zyt_adm_nav_item zyt_adm_nav_exit" id="zytAdmNavLogout">
+          <span class="zyt_adm_nav_icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg></span>
+          <span>退出登录</span>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="zyt_adm_main">
+      <!-- 仪表盘 -->
+      <section class="zyt_adm_page" id="zytAdmPageDashboard">
+        <h2 class="zyt_adm_page_title">仪表盘</h2>
+        <div class="zyt_adm_cards">
+          <div class="zyt_adm_card">
+            <div class="zyt_adm_card_icon zyt_adm_card_icon_users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+            <div><div class="zyt_adm_card_num" id="zytAdmStatUsers">--</div><div class="zyt_adm_card_label">用户总数</div></div>
+          </div>
+          <div class="zyt_adm_card">
+            <div class="zyt_adm_card_icon zyt_adm_card_icon_videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></div>
+            <div><div class="zyt_adm_card_num" id="zytAdmStatVideos">--</div><div class="zyt_adm_card_label">视频总数</div></div>
+          </div>
+          <div class="zyt_adm_card">
+            <div class="zyt_adm_card_icon zyt_adm_card_icon_favs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-9.3-9.2C1.5 7.6 3.6 5 6.5 5c2 0 3.6 1.2 5.5 3.4C13.9 6.2 15.5 5 17.5 5c2.9 0 5 2.6 3.8 5.8C19.5 15.3 12 20 12 20z"/></svg></div>
+            <div><div class="zyt_adm_card_num" id="zytAdmStatFavs">--</div><div class="zyt_adm_card_label">收藏总数</div></div>
+          </div>
+          <div class="zyt_adm_card">
+            <div class="zyt_adm_card_icon zyt_adm_card_icon_plays"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg></div>
+            <div><div class="zyt_adm_card_num" id="zytAdmStatPlays">--</div><div class="zyt_adm_card_label">总播放量</div></div>
+          </div>
+        </div>
+        <div class="zyt_adm_charts">
+          <div class="zyt_adm_chart_box">
+            <div class="zyt_adm_chart_title">各分类视频数量</div>
+            <div class="zyt_adm_chart" id="zytAdmChartBar"></div>
+          </div>
+          <div class="zyt_adm_chart_box">
+            <div class="zyt_adm_chart_title">近7天观看趋势</div>
+            <div class="zyt_adm_chart" id="zytAdmChartLine"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视频管理 -->
+      <section class="zyt_adm_page zyt_adm_hide" id="zytAdmPageVideos">
+        <h2 class="zyt_adm_page_title">视频管理</h2>
+        <div class="zyt_adm_toolbar">
+          <div class="zyt_adm_search">
+            <span class="zyt_adm_search_icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></span>
+            <input type="text" class="zyt_adm_input" id="zytAdmVideoKw" placeholder="搜索视频标题" autocomplete="off">
+          </div>
+          <div class="zyt_adm_toolbar_gap"></div>
+          <button type="button" class="zyt_adm_btn zyt_adm_btn_primary" id="zytAdmVideoAdd">+ 新增视频</button>
+        </div>
+        <div class="zyt_adm_table_wrap">
+          <table class="zyt_adm_table">
+            <thead>
+              <tr><th>ID</th><th>封面</th><th>标题</th><th>分类</th><th>评分</th><th>年份/地区</th><th>播放量</th><th>推荐</th><th>操作</th></tr>
+            </thead>
+            <tbody id="zytAdmVideoTbody"></tbody>
+          </table>
+        </div>
+        <div class="zyt_adm_pager" id="zytAdmVideoPager"></div>
+      </section>
+
+      <!-- 分类管理 -->
+      <section class="zyt_adm_page zyt_adm_hide" id="zytAdmPageCategories">
+        <h2 class="zyt_adm_page_title">分类管理</h2>
+        <div class="zyt_adm_toolbar">
+          <button type="button" class="zyt_adm_btn zyt_adm_btn_primary" id="zytAdmCatAdd">+ 新增分类</button>
+        </div>
+        <div class="zyt_adm_table_wrap">
+          <table class="zyt_adm_table">
+            <thead>
+              <tr><th>ID</th><th>分类名称</th><th>排序</th><th>状态</th><th>操作</th></tr>
+            </thead>
+            <tbody id="zytAdmCatTbody"></tbody>
+          </table>
+        </div>
+        <div class="zyt_adm_pager" id="zytAdmCatPager"></div>
+      </section>
+
+      <!-- 用户管理 -->
+      <section class="zyt_adm_page zyt_adm_hide" id="zytAdmPageUsers">
+        <h2 class="zyt_adm_page_title">用户管理</h2>
+        <div class="zyt_adm_toolbar">
+          <div class="zyt_adm_search">
+            <span class="zyt_adm_search_icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></span>
+            <input type="text" class="zyt_adm_input" id="zytAdmUserKw" placeholder="搜索用户名 / 昵称" autocomplete="off">
+          </div>
+          <div class="zyt_adm_toolbar_gap"></div>
+          <button type="button" class="zyt_adm_btn zyt_adm_btn_primary" id="zytAdmUserAdd">+ 新增用户</button>
+        </div>
+        <div class="zyt_adm_table_wrap">
+          <table class="zyt_adm_table">
+            <thead>
+              <tr><th>ID</th><th>头像</th><th>用户名</th><th>昵称</th><th>角色</th><th>注册时间</th><th>操作</th></tr>
+            </thead>
+            <tbody id="zytAdmUserTbody"></tbody>
+          </table>
+        </div>
+        <div class="zyt_adm_pager" id="zytAdmUserPager"></div>
+      </section>
+
+      <!-- 页脚 -->
+      <footer class="zyt_adm_footer">芒果TV 内容管理后台 · 仿芒果TV移动端网站课程设计 · zyt</footer>
+    </main>
+  </div>
+
+  <!-- 视频新增/编辑模态框 -->
+  <div class="zyt_adm_modal" id="zytAdmModalVideo">
+    <div class="zyt_adm_modal_box">
+      <div class="zyt_adm_modal_head">
+        <div class="zyt_adm_modal_title" id="zytAdmVideoModalTitle">新增视频</div>
+        <button type="button" class="zyt_adm_modal_close" data-close aria-label="关闭">&times;</button>
+      </div>
+      <div class="zyt_adm_modal_body">
+        <div class="zyt_adm_form_grid">
+          <div>
+            <label class="zyt_adm_label zyt_adm_req" for="zytAdmVCid">所属分类</label>
+            <select class="zyt_adm_select" id="zytAdmVCid"></select>
+          </div>
+          <div>
+            <label class="zyt_adm_label zyt_adm_req" for="zytAdmVTitle">标题</label>
+            <input type="text" class="zyt_adm_input" id="zytAdmVTitle" placeholder="视频标题" autocomplete="off">
+          </div>
+          <div>
+            <label class="zyt_adm_label" for="zytAdmVSub">副标题</label>
+            <input type="text" class="zyt_adm_input" id="zytAdmVSub" placeholder="一句话副标题" autocomplete="off">
+          </div>
+          <div>
+            <label class="zyt_adm_label" for="zytAdmVBadge">角标</label>
+            <input type="text" class="zyt_adm_input" id="zytAdmVBadge" placeholder="如：独播 / 热映" autocomplete="off">
+          </div>
+          <div class="zyt_adm_field_full">
+            <label class="zyt_adm_label" for="zytAdmVCover">封面路径</label>
+            <input type="text" class="zyt_adm_input" id="zytAdmVCover" list="zytAdmCoverList" placeholder="images/xxx.jpg" autocomplete="off">
+            <datalist id="zytAdmCoverList"></datalist>
+            <div class="zyt_adm_field_tip">提示：填写本地图片路径（相对项目根目录），如 images/card_gl.jpg，可从下拉提示中选择已有图片</div>
+          </div>
+          <div>
+            <label class="zyt_adm_label" for="zytAdmVScore">评分（0-10）</label>
+            <input type="number" class="zyt_adm_input" id="zytAdmVScore" min="0" max="10" step="0.1" placeholder="如 8.5">
+          </div>
+          <div>
+            <label class="zyt_adm_label" for="zytAdmVYear">年份</label>
+            <input type="number" class="zyt_adm_input" id="zytAdmVYear" min="1900" max="2100" placeholder="如 2026">
+          </div>
+          <div>
+            <label class="zyt_adm_label" for="zytAdmVArea">地区</label>
+            <input type="text" class="zyt_adm_input" id="zytAdmVArea" placeholder="如：内地" autocomplete="off">
+          </div>
+          <div>
+            <label class="zyt_adm_label" for="zytAdmVPlays">播放量</label>
+            <input type="number" class="zyt_adm_input" id="zytAdmVPlays" min="0" step="1" placeholder="如 12000">
+          </div>
+          <div class="zyt_adm_field_full">
+            <label class="zyt_adm_label" for="zytAdmVActors">主演</label>
+            <input type="text" class="zyt_adm_input" id="zytAdmVActors" placeholder="多位演员用 / 分隔" autocomplete="off">
+          </div>
+          <div class="zyt_adm_field_full">
+            <label class="zyt_adm_label" for="zytAdmVIntro">简介</label>
+            <textarea class="zyt_adm_textarea" id="zytAdmVIntro" placeholder="视频简介"></textarea>
+          </div>
+          <div class="zyt_adm_field_full">
+            <label class="zyt_adm_check"><input type="checkbox" id="zytAdmVRec"> 设为推荐视频</label>
+          </div>
+        </div>
+      </div>
+      <div class="zyt_adm_modal_foot">
+        <button type="button" class="zyt_adm_btn zyt_adm_btn_ghost" data-close>取消</button>
+        <button type="button" class="zyt_adm_btn zyt_adm_btn_primary" id="zytAdmVideoSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分类新增/编辑模态框 -->
+  <div class="zyt_adm_modal" id="zytAdmModalCat">
+    <div class="zyt_adm_modal_box">
+      <div class="zyt_adm_modal_head">
+        <div class="zyt_adm_modal_title" id="zytAdmCatModalTitle">新增分类</div>
+        <button type="button" class="zyt_adm_modal_close" data-close aria-label="关闭">&times;</button>
+      </div>
+      <div class="zyt_adm_modal_body">
+        <div class="zyt_adm_form_grid">
+          <div>
+            <label class="zyt_adm_label zyt_adm_req" for="zytAdmCName">分类名称</label>
+            <input type="text" class="zyt_adm_input" id="zytAdmCName" placeholder="如：电视剧" autocomplete="off">
+          </div>
+          <div>
+            <label class="zyt_adm_label" for="zytAdmCSort">排序（数字越小越靠前）</label>
+            <input type="number" class="zyt_adm_input" id="zytAdmCSort" min="0" step="1" placeholder="默认 0">
+          </div>
+          <div class="zyt_adm_field_full">
+            <label class="zyt_adm_label" for="zytAdmCStatus">状态</label>
+            <select class="zyt_adm_select" id="zytAdmCStatus">
+              <option value="1">显示</option>
+              <option value="0">隐藏</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="zyt_adm_modal_foot">
+        <button type="button" class="zyt_adm_btn zyt_adm_btn_ghost" data-close>取消</button>
+        <button type="button" class="zyt_adm_btn zyt_adm_btn_primary" id="zytAdmCatSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 用户新增/编辑模态框 -->
+  <div class="zyt_adm_modal" id="zytAdmModalUser">
+    <div class="zyt_adm_modal_box">
+      <div class="zyt_adm_modal_head">
+        <div class="zyt_adm_modal_title" id="zytAdmUserModalTitle">新增用户</div>
+        <button type="button" class="zyt_adm_modal_close" data-close aria-label="关闭">&times;</button>
+      </div>
+      <div class="zyt_adm_modal_body">
+        <div class="zyt_adm_form_grid">
+          <div>
+            <label class="zyt_adm_label zyt_adm_req" for="zytAdmUUsername">用户名</label>
+            <input type="text" class="zyt_adm_input" id="zytAdmUUsername" placeholder="3~16位字母/数字/下划线" autocomplete="off">
+          </div>
+          <div>
+            <label class="zyt_adm_label" for="zytAdmUNickname">昵称</label>
+            <input type="text" class="zyt_adm_input" id="zytAdmUNickname" placeholder="用户昵称" autocomplete="off">
+          </div>
+          <div class="zyt_adm_field_full">
+            <label class="zyt_adm_label" for="zytAdmUAvatar">头像路径</label>
+            <input type="text" class="zyt_adm_input" id="zytAdmUAvatar" list="zytAdmAvatarList" placeholder="images/xxx.jpg" autocomplete="off">
+            <datalist id="zytAdmAvatarList"></datalist>
+            <div class="zyt_adm_field_tip">提示：填写本地图片路径（相对项目根目录），如 images/zyt_p2_avatar.jpg</div>
+          </div>
+          <div class="zyt_adm_field_full">
+            <label class="zyt_adm_label" for="zytAdmUPwd" id="zytAdmUPwdLabel">密码</label>
+            <input type="password" class="zyt_adm_input" id="zytAdmUPwd" placeholder="请输入密码" autocomplete="new-password">
+            <div class="zyt_adm_field_tip" id="zytAdmUPwdTip">新增用户必填，至少 6 位，提交时前端以 SHA-256 加密传输</div>
+          </div>
+          <div class="zyt_adm_field_full">
+            <label class="zyt_adm_check"><input type="checkbox" id="zytAdmUAdmin"> 设为管理员</label>
+          </div>
+        </div>
+      </div>
+      <div class="zyt_adm_modal_foot">
+        <button type="button" class="zyt_adm_btn zyt_adm_btn_ghost" data-close>取消</button>
+        <button type="button" class="zyt_adm_btn zyt_adm_btn_primary" id="zytAdmUserSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用确认框 -->
+  <div class="zyt_adm_modal zyt_adm_modal_sm" id="zytAdmModalConfirm">
+    <div class="zyt_adm_modal_box">
+      <div class="zyt_adm_modal_head">
+        <div class="zyt_adm_modal_title">操作确认</div>
+        <button type="button" class="zyt_adm_modal_close" data-close aria-label="关闭">&times;</button>
+      </div>
+      <div class="zyt_adm_modal_body">
+        <div class="zyt_adm_confirm_msg" id="zytAdmConfirmMsg"></div>
+      </div>
+      <div class="zyt_adm_modal_foot">
+        <button type="button" class="zyt_adm_btn zyt_adm_btn_ghost" data-close>取消</button>
+        <button type="button" class="zyt_adm_btn zyt_adm_btn_primary" id="zytAdmConfirmOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 容器（右上角） -->
+  <div class="zyt_adm_toast_wrap" id="zytAdmToastWrap"></div>
+
+  <!-- 脚本：本地 ECharts + 后台各模块 -->
+  <script src="../js/lib/echarts.min.js"></script>
+  <script src="zyt_admin_common.js"></script>
+  <script src="zyt_admin_dashboard.js"></script>
+  <script src="zyt_admin_videos.js"></script>
+  <script src="zyt_admin_categories.js"></script>
+  <script src="zyt_admin_users.js"></script>
+</body>
+</html>
