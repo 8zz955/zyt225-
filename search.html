@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- 文件名: search.html | 说明: 芒果TV移动端网站 - 搜索页（热门搜索/搜索历史/实时搜索结果） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-04 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索 - 芒果TV</title>
+  <link rel="stylesheet" href="css/zyt.css">
+  <link rel="stylesheet" href="css/zyt_home.css">
+</head>
+<body>
+  <!-- 头部：返回 + 搜索框 + 搜索按钮 -->
+  <header class="zyt_header">
+    <button class="zyt_search_btn" id="zytBackBtn" aria-label="返回" onclick="zytGoBack()"></button>
+    <input type="search" class="zyt_sinput" id="zytSearchInput" placeholder="搜索剧集、综艺、明星">
+    <button class="zyt_sbtn" id="zytSearchBtn" type="button">搜索</button>
+  </header>
+
+  <main class="zyt_main">
+    <!-- 热门搜索（JS渲染） -->
+    <div class="zyt_section zyt_fadein">热门搜索</div>
+    <div class="zyt_chips" id="zytHotChips"></div>
+
+    <!-- 搜索历史（localStorage，JS渲染） -->
+    <div id="zytHistoryBlock">
+      <div class="zyt_section zyt_fadein">搜索历史
+        <button class="zyt_clear_btn" id="zytClearHistory" type="button">清空</button>
+      </div>
+      <div class="zyt_chips" id="zytHistoryChips"></div>
+    </div>
+
+    <!-- 搜索结果（JS渲染） -->
+    <div class="zyt_grid2 zyt_fadein" id="zytResultGrid"></div>
+  </main>
+
+  <script src="font_5258064_syhimd27dy/iconfont.js"></script>
+  <script src="js/zyt_data.js"></script>
+  <script src="js/zyt_common.js"></script>
+  <script src="js/zyt_search.js"></script>
+</body>
+</html>

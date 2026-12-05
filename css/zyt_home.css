@@ -1,0 +1,130 @@
+/* ============================================================
+   文件名: zyt_home.css
+   说明: 芒果TV移动端网站 - 首页/短剧列表页/搜索页 页面样式
+   作者: zyt  学号: XXXXXXXX
+   时间: 2026-12-04
+   ============================================================ */
+
+/* ---- 首页轮播图 ---- */
+.zyt_banner {
+  position: relative; margin: 12px 12px 0; height: 210px;
+  border-radius: 12px; overflow: hidden; background: #f2f2f2;
+}
+.zyt_banner_track { display: flex; height: 100%; transition: transform 0.5s ease; }
+.zyt_banner_slide { flex: 0 0 100%; height: 100%; position: relative; cursor: pointer; }
+.zyt_banner_slide img { width: 100%; height: 100%; object-fit: cover; }
+.zyt_banner_info {
+  position: absolute; left: 14px; bottom: 12px; right: 110px;
+  color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.zyt_banner_title { font-size: 17px; font-weight: 700; }
+.zyt_banner_sub { margin-top: 3px; font-size: 12px; opacity: 0.9; }
+.zyt_banner_dots {
+  position: absolute; right: 14px; bottom: 14px; z-index: 3;
+  display: flex; align-items: center; gap: 5px;
+}
+.zyt_banner_dot {
+  width: 6px; height: 6px; border-radius: 3px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: all 0.3s ease; cursor: pointer;
+}
+.zyt_banner_dot.zyt_active { width: 18px; background: #fff; }  /* 当前点白色长条 */
+.zyt_banner_arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.3); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+}
+.zyt_banner_arrow svg { width: 14px; height: 14px; }
+.zyt_banner_prev { left: 8px; }
+.zyt_banner_next { right: 8px; }
+.zyt_banner_next svg { transform: rotate(180deg); }
+
+/* ---- 圆形频道入口 ---- */
+.zyt_circle { width: 64px; text-align: center; }
+.zyt_circle img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.zyt_circle_name { margin-top: 5px; font-size: 12px; color: var(--zyt-text); }
+
+/* ---- 点击反馈动画（卡片/圆形入口缩放过渡） ---- */
+.zyt_card, .zyt_circle, .zyt_feature { transition: transform 0.25s ease; }
+.zyt_card:active { transform: scale(0.97); }
+.zyt_circle:active { transform: scale(0.93); }
+.zyt_feature:active { transform: scale(0.98); }
+
+/* ---- 页面加载区块 fadeIn 动画 ---- */
+@keyframes zytFadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.zyt_fadein { animation: zytFadeIn 0.5s ease both; }
+
+/* ---- 首页「全部节目」全宽大卡片（名侦探学院） ---- */
+.zyt_feature {
+  grid-column: 1 / -1; position: relative;
+  border-radius: 12px; overflow: hidden;
+}
+.zyt_feature img { width: 100%; height: 150px; object-fit: cover; }
+.zyt_feature_mask {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 34px 12px 12px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.8));
+  display: flex; align-items: flex-end; gap: 10px; color: #fff;
+}
+.zyt_feature_text { flex: 1; min-width: 0; }
+.zyt_feature_title { font-size: 17px; font-weight: 700; }
+.zyt_feature_tags { margin-top: 6px; display: flex; gap: 6px; }
+.zyt_feature_tag {
+  font-size: 11px; line-height: 1; padding: 4px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 10px;
+}
+.zyt_feature_btn {
+  flex-shrink: 0; padding: 6px 13px; font-size: 12px; font-weight: 600;
+  color: #fff; background: var(--zyt-orange); border-radius: 14px;
+}
+
+/* ---- 短剧列表页（米黄主题） ---- */
+.zyt_page_drama { background: #fbe8c0; }
+.zyt_page_drama .zyt_header { background: #fbe8c0; }
+.zyt_dbanner {
+  position: relative; display: block; margin: 12px; height: 300px;
+  border-radius: 12px; overflow: hidden; background: #e8d5a8;
+}
+.zyt_dbanner img { width: 100%; height: 100%; object-fit: cover; }
+.zyt_dbanner_mask {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 42%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.72));
+}
+.zyt_dbanner_info { position: absolute; left: 14px; bottom: 18px; right: 130px; color: #fff; }
+.zyt_dbanner_title { font-size: 24px; font-weight: 700; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); }
+.zyt_dbanner_sub { margin-top: 7px; font-size: 12px; opacity: 0.92; }
+.zyt_dprog {
+  position: absolute; right: 14px; bottom: 22px; width: 92px; height: 4px;
+  border-radius: 2px; background: rgba(255, 255, 255, 0.35); overflow: hidden;
+}
+.zyt_dprog_bar { width: 30%; height: 100%; border-radius: 2px; background: var(--zyt-orange); }
+
+/* ---- 活动横幅（纯CSS蓝紫渐变） ---- */
+.zyt_activity {
+  margin: 4px 12px 16px; padding: 13px 14px; border-radius: 12px;
+  background: linear-gradient(90deg, #5878f6, #9a58f6);
+  color: #fff; font-size: 14px; font-weight: 600;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.zyt_activity_arrow { font-size: 16px; font-weight: 700; }
+
+/* ---- 空状态 ---- */
+.zyt_empty {
+  grid-column: 1 / -1; padding: 56px 20px;
+  text-align: center; color: var(--zyt-sub); font-size: 14px;
+}
+.zyt_empty svg { display: block; width: 58px; height: 58px; margin: 0 auto 12px; opacity: 0.35; }
+
+/* ---- 搜索页 ---- */
+.zyt_sinput {
+  flex: 1; min-width: 0; height: 34px; padding: 0 15px;
+  border: none; border-radius: 17px; background: #f2f2f2;
+  font-size: 14px; color: var(--zyt-text);
+}
+.zyt_sinput:focus { background: #f7f7f7; }
+.zyt_sbtn { flex-shrink: 0; padding: 0 0 0 10px; font-size: 15px; font-weight: 600; color: var(--zyt-orange); }
+.zyt_clear_btn { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--zyt-sub); }

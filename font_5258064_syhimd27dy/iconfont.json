@@ -1,0 +1,44 @@
+{
+  "id": "5258064",
+  "name": "4",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "48961367",
+      "name": "短剧图标",
+      "font_class": "duanjutubiao",
+      "unicode": "e602",
+      "unicode_decimal": 58882
+    },
+    {
+      "icon_id": "48961368",
+      "name": "会员图标",
+      "font_class": "huiyuantubiao",
+      "unicode": "e603",
+      "unicode_decimal": 58883
+    },
+    {
+      "icon_id": "48961370",
+      "name": "首页图标 - 白底灰色描边版",
+      "font_class": "a-shouyetubiao-baidihuisemiaobianban",
+      "unicode": "e605",
+      "unicode_decimal": 58885
+    },
+    {
+      "icon_id": "48961372",
+      "name": "周边图标",
+      "font_class": "zhoubiantubiao",
+      "unicode": "e606",
+      "unicode_decimal": 58886
+    },
+    {
+      "icon_id": "48961373",
+      "name": "我的图标 - 圆点修正",
+      "font_class": "a-wodetubiao-yuandianxiuzheng",
+      "unicode": "e607",
+      "unicode_decimal": 58887
+    }
+  ]
+}

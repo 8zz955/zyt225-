@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- 文件名: mall.html | 说明: 芒果TV移动端网站 - 周边商城页（小芒logo/商品横滑/图标网格/热门明星/今日爆品） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-04 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>芒果TV - 周边</title>
+  <link rel="stylesheet" href="css/zyt.css">
+  <link rel="stylesheet" href="css/zyt_play.css">
+</head>
+<body class="zyt_page_mall">
+  <!-- 头部：小芒logo + 搜索条 + 购物袋 -->
+  <header class="zyt_mall_header">
+    <span class="zyt_mall_logo">小芒</span>
+    <div class="zyt_mall_search" onclick="location.href='search.html'">
+      <span class="zyt_mall_search_icon" id="zytMallSearchIcon"></span>
+      <input class="zyt_mall_search_input" placeholder="搜索周边好物" readonly>
+    </div>
+    <button class="zyt_mall_bag" id="zytMallBag" aria-label="购物袋"></button>
+  </header>
+
+  <main class="zyt_main">
+    <!-- 页签行（JS渲染） -->
+    <div class="zyt_mall_tabs" id="zytMallTabs"></div>
+
+    <!-- 大banner -->
+    <div class="zyt_mall_banner"><img src="images/m_banner.jpg" alt="周边活动"></div>
+
+    <!-- 商品横滑（JS渲染） -->
+    <div class="zyt_scrollx" id="zytGoods"></div>
+
+    <!-- 迷你页签行（JS渲染） -->
+    <div class="zyt_mall_minitabs" id="zytMallMiniTabs"></div>
+
+    <!-- 去点亮渐变横幅 -->
+    <div class="zyt_light_bar">
+      <span class="zyt_light_btn">去点亮</span>
+      <span class="zyt_light_text">后会友期 游戏画室，冲热度上大屏</span>
+      <span class="zyt_light_arrow">&gt;</span>
+    </div>
+
+    <!-- chips 行（JS渲染） -->
+    <div class="zyt_chips" id="zytMallChips"></div>
+
+    <!-- 图标网格 5列（JS渲染） -->
+    <div class="zyt_mall_icons" id="zytMallIcons"></div>
+
+    <!-- 热门明星（JS渲染） -->
+    <div class="zyt_section">热门明星</div>
+    <div class="zyt_star_row">
+      <div class="zyt_scrollx zyt_star_scroll" id="zytStars"></div>
+      <span class="zyt_star_train">爱豆直通车</span>
+    </div>
+
+    <!-- 今日爆品（JS渲染） -->
+    <div class="zyt_section">今日爆品</div>
+    <div class="zyt_hot_grid" id="zytHotGoods"></div>
+  </main>
+
+  <!-- 底部TabBar（JS渲染） -->
+  <nav id="zytTabbar"></nav>
+
+  <script src="font_5258064_syhimd27dy/iconfont.js"></script>
+  <script src="js/zyt_data.js"></script>
+  <script src="js/zyt_common.js"></script>
+  <script src="js/zyt_mall.js"></script>
+</body>
+</html>

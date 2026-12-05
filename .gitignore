@@ -1,0 +1,7 @@
+node_modules/
+backend/.env
+backend/mangotv.db
+.trae-html-share-packages/
+.screenshots/
+.frames/
+.uploads/

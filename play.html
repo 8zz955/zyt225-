@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- 文件名: play.html | 说明: 芒果TV移动端网站 - 播放/详情页（深色主题/Canvas扫光/选集/评论/底部操作栏/AI智能推荐） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-05 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>芒果TV - 播放页</title>
+  <link rel="stylesheet" href="css/zyt.css">
+  <link rel="stylesheet" href="css/zyt_play.css">
+</head>
+<body class="zyt_page_play">
+  <!-- 顶部视频区：海报 + 底部渐变 + 返回 + 促销条 + 扫光Canvas -->
+  <div class="zyt_video_stage" id="zytVideoStage">
+    <img class="zyt_video_poster" src="images/card_hhyq.jpg" alt="视频画面">
+    <div class="zyt_video_mask"></div>
+    <button class="zyt_video_back" id="zytVideoBack" aria-label="返回" onclick="zytGoBack()"></button>
+    <canvas class="zyt_sweep_canvas" id="zytSweepCanvas"></canvas>
+    <div class="zyt_video_overlays">
+      <!-- 橙色促销条 -->
+      <div class="zyt_promo_bar">
+        <p class="zyt_promo_text"><b>抢购30G专属流量</b>，享芒果TV会员 · 151M观看</p>
+        <button class="zyt_promo_btn" onclick="zytToast('跳转流量抢购成功')">立即抢购</button>
+      </div>
+      <!-- 本周内不再提醒 -->
+      <label class="zyt_promo_check">
+        <input type="checkbox" id="zytPromoCheck">
+        <span>本周内不再提醒</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- SVIP 开通横幅 -->
+  <section class="zyt_svip_banner">
+    <div class="zyt_svip_info">
+      <strong>20元开通SVIP连续包月</strong>
+      <span>热剧抢先看 · 广告特权</span>
+    </div>
+    <button class="zyt_svip_btn" onclick="zytToast('SVIP开通成功')">立即开通</button>
+  </section>
+
+  <!-- 权益图标行（JS渲染） -->
+  <div class="zyt_scrollx zyt_benefit_row" id="zytBenefits"></div>
+
+  <!-- 页签行（JS渲染） -->
+  <div class="zyt_page_tabs" id="zytPageTabs"></div>
+
+  <!-- 页签面板（JS渲染：视频详情/讨论评论/空态） -->
+  <main class="zyt_play_main" id="zytPlayPanel"></main>
+
+  <!-- AI 智能推荐（JS渲染：入口按钮/加载态/推荐语+竖版海报片单） -->
+  <section class="zyt_ai_box" id="zytAiBox"></section>
+
+  <!-- 底部悬浮操作栏（JS渲染） -->
+  <div class="zyt_action_bar" id="zytActionBar"></div>
+
+  <script src="font_5258064_syhimd27dy/iconfont.js"></script>
+  <script src="js/zyt_data.js"></script>
+  <script src="js/zyt_common.js"></script>
+  <script src="js/zyt_play.js"></script>
+</body>
+</html>

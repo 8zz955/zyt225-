@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- 文件名: login.html | 说明: 芒果TV移动端网站 - 登录页（表单校验/图形验证码/密码加密登录/状态保持） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-04 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>芒果TV - 登录</title>
+  <link rel="stylesheet" href="css/zyt.css">
+  <link rel="stylesheet" href="css/zyt_user.css">
+</head>
+<body>
+  <!-- 页头：橙色渐变品牌区，底部白色圆弧衔接 -->
+  <header class="zyt_brand">
+    <button class="zyt_brand_back" id="zytBrandBack" aria-label="返回" onclick="zytGoBack()"></button>
+    <div class="zyt_brand_txt">
+      <div class="zyt_brand_title">芒果TV</div>
+      <div class="zyt_brand_sub">精彩内容 即刻开启</div>
+    </div>
+  </header>
+
+  <!-- 主体：登录表单 -->
+  <main>
+    <form class="zyt_form" id="zytLoginForm" onsubmit="zytDoLogin(); return false;">
+      <div class="zyt_form_item">
+        <input type="text" class="zyt_input" id="zytLoginName" placeholder="手机号 / 用户名" autocomplete="off">
+      </div>
+      <div class="zyt_form_item">
+        <div class="zyt_pwd_wrap">
+          <input type="password" class="zyt_input" id="zytLoginPwd" placeholder="密码">
+          <button type="button" class="zyt_pwd_eye" id="zytPwdEye" onclick="zytTogglePwd('zytLoginPwd','zytPwdEye')">显示</button>
+        </div>
+      </div>
+      <div class="zyt_form_item">
+        <div class="zyt_captcha_row">
+          <input type="text" class="zyt_input" id="zytCaptchaInput" placeholder="验证码" maxlength="4" autocomplete="off">
+          <canvas id="zytCaptchaCanvas" width="120" height="44" title="看不清？点击刷新" onclick="zytRefreshCaptcha()"></canvas>
+        </div>
+      </div>
+      <div class="zyt_error_msg zyt_login_err" id="zytLoginError"></div>
+      <button type="button" class="zyt_btn zyt_btn_block" onclick="zytDoLogin()">登 录</button>
+      <div class="zyt_form_extra">
+        <a href="javascript:;" onclick="zytToast('暂未开放')">忘记密码</a>
+        <a href="register.html">注册新账号</a>
+      </div>
+    </form>
+
+    <!-- 页脚：其他登录方式 + 协议小字 -->
+    <footer class="zyt_other">
+      <div class="zyt_other_line">其他登录方式</div>
+      <div class="zyt_other_icons">
+        <button class="zyt_other_icon" aria-label="首页方式登录" onclick="zytToast('暂未开放')"></button>
+        <button class="zyt_other_icon" aria-label="商城方式登录" onclick="zytToast('暂未开放')"></button>
+        <button class="zyt_other_icon" aria-label="会员方式登录" onclick="zytToast('暂未开放')"></button>
+      </div>
+      <div class="zyt_agreement">登录即代表同意《用户协议》和《隐私政策》</div>
+    </footer>
+  </main>
+
+  <script src="font_5258064_syhimd27dy/iconfont.js"></script>
+  <script src="js/zyt_data.js"></script>
+  <script src="js/zyt_common.js"></script>
+  <script src="js/zyt_user.js"></script>
+</body>
+</html>

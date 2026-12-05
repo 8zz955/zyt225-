@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- 文件名: vip.html | 说明: 芒果TV移动端网站 - 会员页（对照视频s14帧1:1还原：陪伴天数/徽章/会员包页签/三档套餐/立即抢购/底部活动图） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-04 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>芒果TV - 会员</title>
+  <link rel="stylesheet" href="css/zyt.css">
+  <link rel="stylesheet" href="css/zyt_play.css">
+</head>
+<body class="zyt_page_vip">
+  <!-- 头部：金灰系页签导航 + 圆形搜索 -->
+  <header class="zyt_header zyt_header_dark">
+    <nav class="zyt_nav">
+      <a href="#" class="zyt_active">精选</a>
+      <a href="#">超品</a>
+      <a href="#">SVIP</a>
+      <a href="#">看内容</a>
+      <a href="#">南波万</a>
+    </nav>
+    <button class="zyt_search_btn" id="zytVipSearch" aria-label="搜索"></button>
+  </header>
+
+  <main class="zyt_main">
+    <!-- 吉祥物 + 陪伴天数胶囊 -->
+    <div class="zyt_vip_greet">
+      <img class="zyt_vip_mascot" src="images/vip_mascot.png" alt="小芒吉祥物">
+      <p class="zyt_vip_days">已累计陪伴你的 <em>1572</em> 天，充满小确幸</p>
+    </div>
+
+    <!-- V7会员信息 + 影视收藏家徽章 -->
+    <div class="zyt_vip_user">
+      <div class="zyt_vip_userinfo">
+        <h2 class="zyt_vip_level">V7会员</h2>
+        <p class="zyt_vip_nameline"><img src="images/m_s1.jpg" alt="头像">nezyt</p>
+        <p class="zyt_vip_expire">2027年6月21日到期</p>
+        <span class="zyt_vip_medal">勋章4枚</span>
+        <button class="zyt_vip_renew" id="zytVipRenew">点击续费&gt;&gt;</button>
+      </div>
+      <div class="zyt_vip_badgebox">
+        <img src="images/vip_badge.jpg" alt="影视收藏家徽章">
+        <span>·佩戴中·</span>
+      </div>
+    </div>
+
+    <!-- 会员包页签卡（JS渲染页签） -->
+    <div class="zyt_vip_package">
+      <div class="zyt_vip_tabs" id="zytVipTabs"></div>
+      <p class="zyt_vip_fit" id="zytVipFit">适用手机/Pad/电脑</p>
+      <!-- 套餐卡片区（JS渲染，三列，默认连续包季选中） -->
+      <div class="zyt_vip_plans" id="zytVipPlans"></div>
+      <p class="zyt_vip_renewnote" id="zytVipNote">到期前自动续费63元/季，可随时取消。</p>
+    </div>
+
+    <!-- 立即抢购大按钮 -->
+    <button class="zyt_vip_buy" id="zytVipBuy">立即抢购</button>
+
+    <!-- 协议同意行（圆圈可勾选） -->
+    <p class="zyt_vip_agreement"><i id="zytVipCircle"></i>同意《会员服务协议》及《自动续费服务协议》</p>
+
+    <!-- 底部活动图（可关闭） -->
+    <div class="zyt_vip_act" id="zytVipAct">
+      <img src="images/vip_banner.jpg" alt="11月会员日 追雪有期天涯同行 赢滑雪度假福利">
+      <button class="zyt_vip_actclose" id="zytVipActClose" aria-label="关闭">×</button>
+    </div>
+  </main>
+
+  <!-- 底部TabBar（JS渲染，深色） -->
+  <nav id="zytTabbar"></nav>
+
+  <script src="font_5258064_syhimd27dy/iconfont.js"></script>
+  <script src="js/zyt_data.js"></script>
+  <script src="js/zyt_common.js"></script>
+  <script src="js/zyt_vip.js"></script>
+</body>
+</html>

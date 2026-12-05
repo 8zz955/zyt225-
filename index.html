@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- 文件名: index.html | 说明: 芒果TV移动端网站 - 首页（轮播图/频道入口/推荐与全部节目） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-04 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>芒果TV - 首页</title>
+  <link rel="stylesheet" href="css/zyt.css">
+  <link rel="stylesheet" href="css/zyt_home.css">
+</head>
+<body>
+  <!-- 头部：logo + 频道导航 + 搜索 -->
+  <header class="zyt_header">
+    <img src="images/logo_study.jpg" class="zyt_logo" alt="学习时刻">
+    <nav class="zyt_nav">
+      <a href="#">短视频</a>
+      <a href="index.html" class="zyt_active">首页</a>
+      <a href="#">主动态</a>
+      <a href="#">歌声</a>
+      <a href="#">综艺</a>
+      <a href="#">电视剧</a>
+    </nav>
+    <button class="zyt_search_btn" id="zytSearchBtn" aria-label="搜索" onclick="location.href='search.html'"></button>
+  </header>
+
+  <main class="zyt_main">
+    <!-- 轮播图（JS渲染） -->
+    <div class="zyt_banner" id="zytBanner"></div>
+    <!-- 圆形频道入口（JS渲染） -->
+    <div class="zyt_scrollx" id="zytCircles"></div>
+    <!-- 猜你喜欢 -->
+    <div class="zyt_section zyt_fadein">猜你喜欢</div>
+    <div class="zyt_grid2" id="zytRecommend"></div>
+    <!-- 全部节目（首屏6个 + 上拉加载，第2行后插入大卡片） -->
+    <div class="zyt_section zyt_fadein">全部节目</div>
+    <div class="zyt_grid2" id="zytAllGrid"></div>
+  </main>
+
+  <!-- 底部TabBar（JS渲染） -->
+  <nav id="zytTabbar"></nav>
+
+  <script src="font_5258064_syhimd27dy/iconfont.js"></script>
+  <script src="js/zyt_data.js"></script>
+  <script src="js/zyt_common.js"></script>
+  <script src="js/zyt_index.js"></script>
+</body>
+</html>

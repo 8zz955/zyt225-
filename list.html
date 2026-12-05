@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- 文件名: list.html | 说明: 芒果TV移动端网站 - 短剧列表页（大banner/筛选tab/短剧列表/活动横幅） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-04 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>芒果TV - 短剧</title>
+  <link rel="stylesheet" href="css/zyt.css">
+  <link rel="stylesheet" href="css/zyt_home.css">
+</head>
+<body class="zyt_page_drama">
+  <!-- 头部：短剧频道导航 + 搜索 -->
+  <header class="zyt_header">
+    <nav class="zyt_nav">
+      <a href="#" class="zyt_active">短剧</a>
+      <a href="#">免费</a>
+      <a href="#">轻综艺</a>
+      <a href="#">片库</a>
+    </nav>
+    <button class="zyt_search_btn" id="zytSearchBtn" aria-label="搜索" onclick="location.href='search.html'"></button>
+  </header>
+
+  <main class="zyt_main">
+    <!-- 大banner：不夜港（JS只绑定跳转，结构固定） -->
+    <a class="zyt_dbanner zyt_fadein" href="play.html?id=8">
+      <img src="images/dbanner.jpg" alt="不夜港">
+      <div class="zyt_dbanner_mask"></div>
+      <div class="zyt_dbanner_info">
+        <p class="zyt_dbanner_title">不夜港</p>
+        <p class="zyt_dbanner_sub">阳兵卓田轩宁东南亚·史密斯夫妇</p>
+      </div>
+      <div class="zyt_dprog"><div class="zyt_dprog_bar"></div></div>
+    </a>
+
+    <!-- 筛选chips（JS渲染） -->
+    <div class="zyt_chips" id="zytDramaChips"></div>
+
+    <!-- 短剧上新了（JS渲染，随tab过滤） -->
+    <div class="zyt_section zyt_fadein">短剧上新了</div>
+    <div class="zyt_grid2" id="zytDramaGrid"></div>
+
+    <!-- 活动横幅（纯CSS渐变，无图片） -->
+    <div class="zyt_activity">
+      <span>2026视听中国创意传播大赛 · 火热报名中</span>
+      <span class="zyt_activity_arrow">&rsaquo;</span>
+    </div>
+  </main>
+
+  <!-- 底部TabBar（JS渲染） -->
+  <nav id="zytTabbar"></nav>
+
+  <script src="font_5258064_syhimd27dy/iconfont.js"></script>
+  <script src="js/zyt_data.js"></script>
+  <script src="js/zyt_common.js"></script>
+  <script src="js/zyt_list.js"></script>
+</body>
+</html>

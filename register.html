@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- 文件名: register.html | 说明: 芒果TV移动端网站 - 注册页（正则校验/用户名唯一/密码哈希存储） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-04 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>芒果TV - 注册新账号</title>
+  <link rel="stylesheet" href="css/zyt.css">
+  <link rel="stylesheet" href="css/zyt_user.css">
+</head>
+<body>
+  <!-- 页头：橙色渐变矮品牌区 -->
+  <header class="zyt_brand zyt_brand_sm">
+    <button class="zyt_brand_back" id="zytBrandBack" aria-label="返回" onclick="zytGoBack()"></button>
+    <div class="zyt_brand_txt">
+      <div class="zyt_brand_title">注册新账号</div>
+      <div class="zyt_brand_sub">加入芒果TV · 精彩由此开始</div>
+    </div>
+  </header>
+
+  <!-- 主体：注册表单 -->
+  <main>
+    <form class="zyt_form" id="zytRegForm" onsubmit="zytDoRegister(); return false;">
+      <div class="zyt_form_item">
+        <label class="zyt_label" for="zytRegName">用户名</label>
+        <input type="text" class="zyt_input" id="zytRegName" placeholder="3~16位字母、数字或下划线" autocomplete="off">
+        <div class="zyt_error_msg" id="zytRegNameErr"></div>
+      </div>
+      <div class="zyt_form_item">
+        <label class="zyt_label" for="zytRegNick">昵称</label>
+        <input type="text" class="zyt_input" id="zytRegNick" placeholder="1~12个字" autocomplete="off">
+        <div class="zyt_error_msg" id="zytRegNickErr"></div>
+      </div>
+      <div class="zyt_form_item">
+        <label class="zyt_label" for="zytRegPwd">密码</label>
+        <div class="zyt_pwd_wrap">
+          <input type="password" class="zyt_input" id="zytRegPwd" placeholder="6~18位，须同时包含字母和数字">
+          <button type="button" class="zyt_pwd_eye" id="zytRegPwdEye" onclick="zytTogglePwd('zytRegPwd','zytRegPwdEye')">显示</button>
+        </div>
+        <div class="zyt_error_msg" id="zytRegPwdErr"></div>
+      </div>
+      <div class="zyt_form_item">
+        <label class="zyt_label" for="zytRegPwd2">确认密码</label>
+        <input type="password" class="zyt_input" id="zytRegPwd2" placeholder="请再次输入密码">
+        <div class="zyt_error_msg" id="zytRegPwd2Err"></div>
+      </div>
+      <button type="button" class="zyt_btn zyt_btn_block" onclick="zytDoRegister()">注 册</button>
+      <div class="zyt_form_extra zyt_form_extra_center">
+        <span>已有账号？</span><a href="login.html">去登录</a>
+      </div>
+    </form>
+    <footer class="zyt_user_footer">芒果TV · 精彩内容 即刻开启</footer>
+  </main>
+
+  <script src="font_5258064_syhimd27dy/iconfont.js"></script>
+  <script src="js/zyt_data.js"></script>
+  <script src="js/zyt_common.js"></script>
+  <script src="js/zyt_user.js"></script>
+</body>
+</html>
