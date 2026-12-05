@@ -219,9 +219,9 @@
       '</div></section>';
   }
 
-  /* ---------- 精彩短片区（videos id 8/9/4/6，点击提示即将上线） ---------- */
+  /* ---------- 精彩短片区（videos id 12/13/27/19，与热门作品封面不重复） ---------- */
   function zytShortsHTML() {
-    var ids = [8, 9, 4, 6];
+    var ids = [12, 13, 27, 19];
     return '<section class="zyt_block">' +
       '<div class="zyt_block_head">' +
       '<h2 class="zyt_block_title">精彩短片</h2>' +

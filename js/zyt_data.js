@@ -28,18 +28,18 @@ window.ZYT_DATA = {
 
   /* 播放页选集 */
   episodes: [
-    { id: 1, img: "images/p_ep1.jpg", title: "抢鲜版：真心话抢先看", date: "2026-10-30", vip: true, playing: true },
-    { id: 2, img: "images/p_ep2.jpg", title: "第4期上：我们能翻篇吗", date: "2026-11-05", vip: true, playing: false },
-    { id: 3, img: "images/p_ep1.jpg", title: "第4期下：答案揭晓",     date: "2026-11-05", vip: true, playing: false },
-    { id: 4, img: "images/p_ep2.jpg", title: "第3期：重逢即是队友",   date: "2026-10-29", vip: false, playing: false }
+    { id: 1, img: "images/zyt_ep1.jpg", title: "抢鲜版：真心话抢先看", date: "2026-10-30", vip: true, playing: true },
+    { id: 2, img: "images/zyt_ep2.jpg", title: "第4期上：我们能翻篇吗", date: "2026-11-05", vip: true, playing: false },
+    { id: 3, img: "images/zyt_ep3.jpg", title: "第4期下：答案揭晓",     date: "2026-11-05", vip: true, playing: false },
+    { id: 4, img: "images/zyt_ep4.jpg", title: "第3期：重逢即是队友",   date: "2026-10-29", vip: false, playing: false }
   ],
 
-  /* 热门作品（播放页横滑） */
+  /* 热门作品（播放页横滑，取不同剧集封面避免与精彩短片重复） */
   hotWorks: [
-    { id: 8,  title: "不夜港" },
-    { id: 9,  title: "追捕" },
-    { id: 10, title: "邑城风云" },
-    { id: 11, title: "从邪恶中拯救我" }
+    { id: 25, title: "大侦探·时空迷案" },
+    { id: 26, title: "花儿与少年·丝路季" },
+    { id: 28, title: "星轨信使" },
+    { id: 22, title: "长风渡月" }
   ],
 
   /* 评论 */
