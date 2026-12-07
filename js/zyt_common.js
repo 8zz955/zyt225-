@@ -74,6 +74,14 @@ function zytRenderTabbar(activeKey, dark, theme) {
   var el = document.getElementById("zytTabbar");
   if (!el) return;
   el.className = "zyt_tabbar" + (dark ? " zyt_tabbar_dark" : "");
+  /* 选中态图标/文字为橙→红渐变（参考app原样），渐变 defs 只注入一次 */
+  if (!document.getElementById("zytTabGrad")) {
+    document.body.insertAdjacentHTML("beforeend",
+      '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+      '<linearGradient id="zytTabGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#ff8f2a"/><stop offset="1" stop-color="#f8420f"/>' +
+      "</linearGradient></defs></svg>");
+  }
   el.innerHTML = tabs.map(function (t) {
     /* 会员tab为凸出导航栏的圆形活动气泡（参考app原样），其余tab用iconfont图标 */
     var icon;

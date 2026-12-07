@@ -85,6 +85,11 @@ input, textarea { font-family: inherit; outline: none; }
 .zyt_tabbar a use.zyt_use_body { fill: currentColor; }
 .zyt_tabbar a use.zyt_use_cut { fill: #fff; }
 .zyt_tabbar a.zyt_active .zyt_icon_svg { color: var(--zyt-orange); }
+.zyt_tabbar:not(.zyt_tabbar_dark) a.zyt_active .zyt_icon_svg use.zyt_use_body { fill: url(#zytTabGrad); }
+.zyt_tabbar:not(.zyt_tabbar_dark) a.zyt_active span {
+  background: linear-gradient(180deg, #ff8f2a, #f8420f);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 .zyt_tabbar.zyt_tabbar_dark a .zyt_icon_svg { color: #cdbf9e; }
 /* 会员tab圆形活动气泡：凸出导航栏上缘，与参考app一致；选中态无绶带，未选中带红绶带 */
 .zyt_vip_bubble {
