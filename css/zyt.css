@@ -367,7 +367,7 @@ body.zyt_dr_page { background: #fbf2df; color: #4a3423; }
 
 /* ---- 2. 轮播大卡：两张运营图自动/触摸/点击切换，底部右侧红色进度条 ---- */
 .zyt_dr_banner {
-  position: relative; margin: 16px 16px 0; height: auto; aspect-ratio: 355 / 176;
+  position: relative; margin: 16px 16px 0; height: auto; aspect-ratio: 9 / 5;
   border-radius: 14px; overflow: hidden; background: #e8d5a8;
 }
 .zyt_dr_track { display: flex; height: 100%; transition: transform 0.5s ease; }
@@ -389,12 +389,12 @@ body.zyt_dr_page { background: #fbf2df; color: #4a3423; }
 
 /* ---- 3. 白色胶囊筛选tab（横向滑动无滚动条，active橙描边加粗） ---- */
 .zyt_dr_chips {
-  display: flex; gap: 10px; padding: 12px 16px 2px;
+  display: flex; gap: 8px; padding: 12px 12px 2px;
   overflow-x: auto; scrollbar-width: none;
 }
 .zyt_dr_chips::-webkit-scrollbar { display: none; }
 .zyt_dr_chip {
-  flex-shrink: 0; padding: 8px 14px; font-size: 13px; color: #4a3423;
+  flex-shrink: 0; padding: 7px 9px; font-size: 12px; color: #4a3423;
   background: #fff; border-radius: 999px; border: 1.5px solid transparent;
   cursor: pointer; transition: border-color 0.2s ease;
 }
@@ -430,5 +430,5 @@ body.zyt_dr_page { background: #fbf2df; color: #4a3423; }
 /* ---- 6. 底部活动图（紧跟第二行卡片之后，参考图位置） ---- */
 .zyt_dr_promo {
   display: block; width: calc(100% - 20px); margin: 10px 10px 4px;
-  height: auto; aspect-ratio: 1001 / 196; object-fit: cover; border-radius: 12px;
+  height: auto; aspect-ratio: 1001 / 260; object-fit: cover; border-radius: 12px;
 }
