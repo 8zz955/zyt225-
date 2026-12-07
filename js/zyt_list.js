@@ -14,7 +14,7 @@
   var zytBannerEl = document.getElementById("zytDrBanner");
   var zytTrackEl = document.getElementById("zytDrTrack");
   var zytProgEl = document.getElementById("zytDrProgBar");
-  var zytSlideTotal = 2;    /* 运营位轮播图张数 */
+  var zytSlideTotal = zytTrackEl.children.length;  /* 运营位轮播图张数（按DOM帧数） */
   var zytSlideIndex = 0;    /* 当前张下标 */
   var zytAutoTimer = null;  /* 自动轮播计时器 */
   var zytTouchX = 0;        /* 触摸起点横坐标 */
