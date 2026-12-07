@@ -88,6 +88,14 @@ function zytRenderTabbar(activeKey, dark, theme) {
     if (t.key === "vip") {
       var ribbon = t.key === activeKey ? "" : '<i class="zyt_vip_ribbon">大结局观剧礼</i>';
       icon = '<span class="zyt_vip_bubble"><img src="images/zyt_vip_event.jpg" alt="会员活动">' + ribbon + "</span>";
+    } else if (t.key === "drama" && t.key === activeKey) {
+      /* 短剧选中态：参考app为实心橙红渐变电视机+白色镂空7（iconfont线框字形无法表达，手绘路径） */
+      icon = '<svg class="zyt_icon_svg" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<circle cx="8.6" cy="4.6" r="2.1" fill="url(#zytTabGrad)"/>' +
+        '<circle cx="15.4" cy="4.6" r="2.1" fill="url(#zytTabGrad)"/>' +
+        '<rect x="3.2" y="4" width="17.6" height="17" rx="5.4" fill="url(#zytTabGrad)"/>' +
+        '<path d="M8.9 8.2h6.5l-3.8 8.3" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+        "</svg>";
     } else {
       /* 白层位置：细节在后的图标白层盖顶，白体在前的图标白层垫底 */
       var cut = '<use class="zyt_use_cut" xlink:href="#' + t.sym + '_d"></use>';
