@@ -276,23 +276,27 @@ body.zyt_page_vip {
 .zyt_vip_badgebox span { display: block; margin-top: 6px; font-size: 12px; color: #b3a184; }
 
 /* ---- 3. 套餐选项卡行（深色面板圆角，选中金橙粗体+底部金色短横条） ---- */
-.zyt_vip_tabs {
-  display: flex; margin: 20px 16px 0; padding: 10px 0;
-  background: rgba(0, 0, 0, 0.25); border-radius: 12px;
+/* ---- 3-7. 套餐整体面板（tab行凸起亮块与下方内容同属一块） ---- */
+.zyt_vip_panel {
+  margin: 16px 16px 0; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(180deg, #4e3e2a, #3e3222);
+  padding-bottom: 18px;
 }
-.zyt_vip_tab { position: relative; flex: 1; min-width: 0; padding: 4px 2px 10px; text-align: center; font-size: 14px; color: #f5efe2; cursor: pointer; }
+.zyt_vip_tabs { display: flex; align-items: stretch; background: rgba(0, 0, 0, 0.22); }
+.zyt_vip_tab { position: relative; flex: 1; min-width: 0; padding: 12px 2px 10px; text-align: center; font-size: 14px; color: #f5efe2; cursor: pointer; }
 .zyt_vip_tab em { display: block; margin-top: 3px; font-size: 11px; font-style: normal; color: #a0906f; }
-.zyt_vip_tab.zyt_active { font-size: 16px; font-weight: 700; color: #f0c060; }
-.zyt_vip_tab.zyt_active::after {
-  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
-  bottom: 4px; width: 24px; height: 3px; border-radius: 2px; background: #f0c060;
+.zyt_vip_tab.zyt_active {
+  font-size: 16px; font-weight: 700; color: #f3d993;
+  background: linear-gradient(180deg, #7b6748, #4e3e2a);
+  border-radius: 14px 14px 0 0;
 }
+.zyt_vip_tab.zyt_active em { color: #c9a55f; }
 
 /* ---- 4. 适用设备说明 ---- */
-.zyt_vip_fit { margin: 16px 16px 0; font-size: 12px; color: #a0906f; }
+.zyt_vip_fit { margin: 14px 16px 0; font-size: 12px; color: #a0906f; }
 
 /* ---- 5. 三档价格卡（默认半透明白卡，选中金描边浅金底） ---- */
-.zyt_vip_plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 16px 0; }
+.zyt_vip_plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 16px 0; }
 .zyt_vip_plan {
   padding: 14px 0; text-align: center; cursor: pointer;
   background: rgba(255, 255, 255, 0.06);
