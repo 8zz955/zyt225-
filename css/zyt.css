@@ -89,7 +89,7 @@ input, textarea { font-family: inherit; outline: none; }
 /* 会员tab圆形活动气泡：凸出导航栏上缘，与参考app一致；选中态无绶带，未选中带红绶带 */
 .zyt_vip_bubble {
   position: relative; display: block; overflow: visible;
-  width: 54px; height: 54px; margin: -18px auto -8px;
+  width: 54px; height: 54px; margin: -32px auto 6px;
   border-radius: 50%; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
 }
 .zyt_vip_bubble img {
@@ -335,7 +335,6 @@ body.zyt_page_vip {
 .zyt_vip_event_info { flex: 1; min-width: 0; }
 .zyt_vip_event_info h3 { font-size: 20px; font-weight: 700; color: #2a2015; }
 .zyt_vip_event_info p { margin-top: 6px; font-size: 12px; color: #9a8768; }
-.zyt_vip_event img { flex-shrink: 0; width: 96px; height: 96px; object-fit: cover; border-radius: 50%; }
 
 /* ===== 短剧频道页 zyt_dr_*（2026-12-05）===== */
 /* 页面主题：米黄底 #fbf2df / 深棕字 #4a3423，375px 视口，不做响应式 */
