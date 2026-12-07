@@ -10,9 +10,10 @@
 <body class="zyt_dr_page">
   <!-- 1. 顶栏：短视频logo + 频道tab（短剧选中） + 搜索 -->
   <header class="zyt_dr_top">
-    <svg class="zyt_dr_logo" viewBox="0 0 48 34" aria-hidden="true">
-      <rect x="1" y="1" width="46" height="32" rx="8" fill="#ff5f00"/>
-      <path d="M20 10.5l12 6.5-12 6.5z" fill="#fff"/>
+    <svg class="zyt_dr_logo" viewBox="0 0 46 34" aria-hidden="true">
+      <rect x="3" y="4" width="28" height="26" rx="8" fill="none" stroke="#c3b49a" stroke-width="4.5"/>
+      <path d="M17 11v12M11 17h12" stroke="#c3b49a" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M34.5 13.5l8.5-5v17l-8.5-5z" fill="#c3b49a"/>
     </svg>
     <nav class="zyt_dr_tabs">
       <a href="list.html" class="zyt_dr_tab zyt_dr_active">短剧</a>
@@ -81,11 +82,14 @@
       <span class="zyt_dr_sechead_more">以花拟人！女子群像图鉴&gt;&gt;</span>
     </div>
 
-    <!-- 5. 双列网格（fetch /api/videos/list?cid=1 渲染） -->
+    <!-- 5. 双列网格（fetch /api/videos/list?cid=1 渲染，前4个在活动图上方） -->
     <div class="zyt_dr_grid" id="zytDrGrid"></div>
 
-    <!-- 6. 底部活动图 -->
+    <!-- 6. 观剧礼活动图（紧跟第二行卡片，参考图位置） -->
     <img class="zyt_dr_promo" src="images/zyt_drama_promo.jpg" alt="短剧活动">
+
+    <!-- 7. 更多短剧网格（活动图之后继续） -->
+    <div class="zyt_dr_grid" id="zytDrGrid2"></div>
   </main>
 
   <!-- 7. 底部TabBar（JS渲染，短剧选中） -->

@@ -427,8 +427,8 @@ body.zyt_dr_page { background: #fbf2df; color: #4a3423; }
 }
 .zyt_dr_empty { grid-column: 1 / -1; padding: 48px 0; text-align: center; font-size: 13px; color: #9a8768; }
 
-/* ---- 6. 底部活动图（与轮播第2张同图复用） ---- */
+/* ---- 6. 底部活动图（紧跟第二行卡片之后，参考图位置） ---- */
 .zyt_dr_promo {
-  width: calc(100% - 32px); margin: 14px 16px 4px;
-  height: auto; aspect-ratio: 1015 / 210; object-fit: cover; border-radius: 12px;
+  display: block; width: calc(100% - 20px); margin: 10px 10px 4px;
+  height: auto; aspect-ratio: 1001 / 196; object-fit: cover; border-radius: 12px;
 }

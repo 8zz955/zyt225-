@@ -57,6 +57,7 @@
   /* ---------- 筛选胶囊tab + 正在热播网格（数据走 /api/videos/list） ---------- */
   var zytChipsEl = document.getElementById("zytDrChips");
   var zytGridEl = document.getElementById("zytDrGrid");
+  var zytGrid2El = document.getElementById("zytDrGrid2");
   var zytDramaList = [];    /* 接口返回的短剧列表 */
   var zytCurKw = "";        /* 当前筛选关键词（空 = 全部短剧） */
 
@@ -69,14 +70,19 @@
       '<p class="zyt_dr_sub">' + v.sub + '</p></a>';
   }
 
-  /* 按当前关键词过滤渲染网格（标题/副标题包含关键词，空关键词显示全部，无结果给空态） */
+  /* 按当前关键词过滤渲染网格（前4个在活动图上方、其余在活动图下方，参考图版式；无结果给空态） */
   function zytRenderGrid() {
     var kw = zytCurKw;
     var list = !kw ? zytDramaList : zytDramaList.filter(function (v) {
       return (v.title || "").indexOf(kw) > -1 || (v.sub || "").indexOf(kw) > -1 || (v.intro || "").indexOf(kw) > -1;
     });
-    zytGridEl.innerHTML = list.length ? list.map(zytCardHTML).join("")
-      : '<div class="zyt_dr_empty">暂无相关短剧</div>';
+    if (!list.length) {
+      zytGridEl.innerHTML = '<div class="zyt_dr_empty">暂无相关短剧</div>';
+      zytGrid2El.innerHTML = "";
+      return;
+    }
+    zytGridEl.innerHTML = list.slice(0, 4).map(zytCardHTML).join("");
+    zytGrid2El.innerHTML = list.slice(4).map(zytCardHTML).join("");
   }
 
   zytGridEl.innerHTML = '<div class="zyt_dr_empty">加载中…</div>';
