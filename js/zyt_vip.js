@@ -9,11 +9,11 @@
   /* ---------- 顶部搜索图标注入（金色放大镜，链接跳 search.html） ---------- */
   document.getElementById("zytVipSearch").innerHTML = ZYT_ICONS.search;
 
-  /* ---------- 用户名注入：取登录态 zyt_token 的昵称/用户名，未登录显示"未登录" ---------- */
+  /* ---------- 用户名注入：取登录态 zyt_token 的昵称/用户名，未登录显示参考图默认名 ---------- */
   function zytInjectVipUser() {
     var user = zytCurrentUser();
     document.getElementById("zytVipName").textContent =
-      (user && (user.nickname || user.username)) || "未登录";
+      (user && (user.nickname || user.username)) || "nezhyt";
   }
   zytInjectVipUser();
 

@@ -257,7 +257,7 @@ body.zyt_page_vip {
 .zyt_vip_userinfo { flex: 1; min-width: 0; }
 .zyt_vip_level { font-size: 26px; font-weight: 800; color: #f5efe2; letter-spacing: 1px; }
 .zyt_vip_nameline { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 15px; color: #f5efe2; }
-.zyt_vip_nameline img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+.zyt_vip_nameline img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
 .zyt_vip_expire { margin-top: 6px; font-size: 12px; color: #b3a184; }
 .zyt_vip_medal {
   display: inline-block; margin-top: 8px; padding: 3px 10px;
