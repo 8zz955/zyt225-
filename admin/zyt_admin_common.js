@@ -19,7 +19,7 @@ function zytAdmCheckAuth() {
   var t = zytAdmGetToken();
   // is_admin 兼容 true 与 1 两种返回形态
   if (!t || !t.token || (t.is_admin !== true && t.is_admin !== 1)) {
-    location.href = "../login.html";
+    location.href = "login.html";
     return false;
   }
   return true;
@@ -28,7 +28,7 @@ function zytAdmCheckAuth() {
 // 退出登录：清 token 并跳转登录页
 function zytAdmLogout() {
   localStorage.removeItem("zyt_token");
-  location.href = "../login.html";
+  location.href = "login.html";
 }
 
 /* ---------- 请求封装 ---------- */
@@ -66,7 +66,7 @@ function zytAdmRequest(url, opts) {
       if (json && json.code === 0) return json.data;
       if (json && json.code === 401) {
         localStorage.removeItem("zyt_token");
-        location.href = "../login.html";
+        location.href = "login.html";
         throw new Error("登录已失效，请重新登录");
       }
       throw new Error((json && json.message) || "请求失败");

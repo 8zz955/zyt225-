@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!-- 文件名: login.html | 说明: 芒果TV后台管理 - PC端专属登录页（独立于移动端页面，仅共享后端数据） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-09 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>芒果TV - 后台管理登录</title>
+  <style>
+    /* ---- PC端后台登录页独立样式（不引用移动端任何样式） ---- */
+    :root {
+      --zyt-adm-orange: #ff7b29;
+      --zyt-adm-orange-2: #ff9440;
+      --zyt-adm-text: #262a33;
+      --zyt-adm-text-sub: #8a93a6;
+      --zyt-adm-danger: #e5484d;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #1c202b 0%, #2a2f3d 55%, #3a2c1e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--zyt-adm-text);
+      font-size: 14px;
+    }
+    .zyt_adm_login_wrap { width: 400px; padding: 20px; }
+    .zyt_adm_login_card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 36px 34px 30px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+    .zyt_adm_login_brand { display: flex; align-items: center; gap: 10px; justify-content: center; }
+    .zyt_adm_login_logo {
+      width: 34px; height: 34px; border-radius: 10px; flex: none; position: relative;
+      background: linear-gradient(135deg, var(--zyt-adm-orange-2), #ff5f00);
+    }
+    .zyt_adm_login_logo::after {
+      content: ""; position: absolute; left: 13px; top: 11px;
+      border-left: 11px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+    }
+    .zyt_adm_login_title { font-size: 20px; font-weight: 800; color: #1f232e; }
+    .zyt_adm_login_sub {
+      text-align: center; color: var(--zyt-adm-text-sub); font-size: 13px;
+      margin: 10px 0 26px;
+    }
+    .zyt_adm_login_field { margin-bottom: 16px; }
+    .zyt_adm_login_label { display: block; font-size: 13px; font-weight: 600; color: #4a5162; margin-bottom: 6px; }
+    .zyt_adm_login_input {
+      width: 100%; height: 42px; padding: 0 12px;
+      border: 1px solid #dfe3ec; border-radius: 8px;
+      font-size: 14px; color: var(--zyt-adm-text); outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .zyt_adm_login_input:focus { border-color: var(--zyt-adm-orange); box-shadow: 0 0 0 3px rgba(255, 123, 41, 0.15); }
+    .zyt_adm_login_btn {
+      width: 100%; height: 44px; margin-top: 6px;
+      border: none; border-radius: 8px; cursor: pointer;
+      background: linear-gradient(90deg, var(--zyt-adm-orange), var(--zyt-adm-orange-2));
+      color: #fff; font-size: 15px; font-weight: 700;
+      transition: opacity 0.2s ease;
+    }
+    .zyt_adm_login_btn:hover { opacity: 0.9; }
+    .zyt_adm_login_btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .zyt_adm_login_error {
+      display: none; margin: 0 0 14px; padding: 9px 12px;
+      background: #fdecec; color: var(--zyt-adm-danger);
+      border-radius: 8px; font-size: 13px;
+    }
+    .zyt_adm_login_error_on { display: block; }
+    .zyt_adm_login_tip { margin-top: 18px; text-align: center; color: var(--zyt-adm-text-sub); font-size: 12px; }
+    .zyt_adm_login_foot { margin-top: 22px; text-align: center; color: rgba(255,255,255,0.55); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="zyt_adm_login_wrap">
+    <div class="zyt_adm_login_card">
+      <div class="zyt_adm_login_brand">
+        <span class="zyt_adm_login_logo"></span>
+        <span class="zyt_adm_login_title">芒果TV · 内容管理后台</span>
+      </div>
+      <div class="zyt_adm_login_sub">PC端管理员专用入口，请使用管理员账号登录</div>
+      <div class="zyt_adm_login_error" id="zytAdmLoginError"></div>
+      <div class="zyt_adm_login_field">
+        <label class="zyt_adm_login_label" for="zytAdmLoginName">管理员账号</label>
+        <input type="text" class="zyt_adm_login_input" id="zytAdmLoginName" placeholder="请输入管理员账号" autocomplete="username">
+      </div>
+      <div class="zyt_adm_login_field">
+        <label class="zyt_adm_login_label" for="zytAdmLoginPwd">密码</label>
+        <input type="password" class="zyt_adm_login_input" id="zytAdmLoginPwd" placeholder="请输入密码" autocomplete="current-password">
+      </div>
+      <button type="button" class="zyt_adm_login_btn" id="zytAdmLoginBtn">登 录</button>
+      <div class="zyt_adm_login_tip">测试管理员：admin / 123456</div>
+    </div>
+    <div class="zyt_adm_login_foot">芒果TV 内容管理后台 · 仿芒果TV移动端网站课程设计 · zyt</div>
+  </div>
+
+  <script>
+    /* ---------- 后台专属登录逻辑（独立实现，不依赖移动端脚本） ---------- */
+    /* SHA-256 明文转 hex（与后端存储格式一致，密码不以明文传输） */
+    function zytAdmLoginSha256Hex(str) {
+      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
+        var arr = new Uint8Array(buf), hex = "";
+        for (var i = 0; i < arr.length; i++) hex += ("0" + arr[i].toString(16)).slice(-2);
+        return hex;
+      });
+    }
+    /* 显示错误提示 */
+    function zytAdmLoginShowError(msg) {
+      var el = document.getElementById("zytAdmLoginError");
+      el.textContent = msg;
+      el.classList.add("zyt_adm_login_error_on");
+    }
+    /* 已登录且是管理员：直接进入后台首页 */
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem("zyt_token") || "null");
+        if (t && t.token && (t.is_admin === 1 || t.is_admin === true))
+          location.replace("index.html");
+      } catch (e) {}
+    })();
+    /* 登录提交 */
+    function zytAdmLoginSubmit() {
+      var btn = document.getElementById("zytAdmLoginBtn");
+      var name = document.getElementById("zytAdmLoginName").value.trim();
+      var pwd = document.getElementById("zytAdmLoginPwd").value;
+      if (!name) return zytAdmLoginShowError("请输入管理员账号");
+      if (!pwd || pwd.length < 6) return zytAdmLoginShowError("密码至少 6 位");
+      document.getElementById("zytAdmLoginError").classList.remove("zyt_adm_login_error_on");
+      btn.disabled = true;
+      btn.textContent = "登录中...";
+      zytAdmLoginSha256Hex(pwd)
+        .then(function (hex) {
+          return fetch("/api/user/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: name, password: hex }),
+          }).then(function (res) { return res.json(); });
+        })
+        .then(function (json) {
+          if (!json || json.code !== 0) throw new Error((json && json.message) || "登录失败");
+          var u = json.data.user;
+          if (u.is_admin !== 1 && u.is_admin !== true) throw new Error("该账号不是管理员，请使用管理员账号登录");
+          localStorage.setItem("zyt_token", JSON.stringify({
+            token: json.data.token, username: u.username, nickname: u.nickname, is_admin: u.is_admin,
+          }));
+          location.href = "index.html";
+        })
+        .catch(function (e) {
+          zytAdmLoginShowError(e.message || "网络请求失败，请检查后端服务是否启动");
+          btn.disabled = false;
+          btn.textContent = "登 录";
+        });
+    }
+    document.getElementById("zytAdmLoginBtn").addEventListener("click", zytAdmLoginSubmit);
+    document.getElementById("zytAdmLoginPwd").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") zytAdmLoginSubmit();
+    });
+  </script>
+</body>
+</html>
