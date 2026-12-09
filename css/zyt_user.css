@@ -145,10 +145,23 @@
    ============================================================ */
 #zytProfilePage { background: #f5f5f6; padding-bottom: 70px; }
 
-/* 顶部模糊暖色背景横幅（AI助手吉祥物，本地裁剪图） */
+/* 顶部暖色背景横幅（AI助手吉祥物为AI生成高清图），胶囊文字为HTML保证清晰 */
 .zyt_m_hero {
-  height: 91px;
-  background: url("../images/zyt_p2_topbg.jpg") center / 100% 100% no-repeat;
+  position: relative; height: 70px;
+  background: url("../images/zyt_p2_topbg_hd.jpg") right 22% / cover no-repeat;
+}
+.zyt_ai_pill {
+  position: absolute; right: 112px; top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255, 255, 255, 0.78); border-radius: 999px;
+  padding: 5px 14px 5px 8px; font-size: 14px; font-weight: 600; color: #3a3a3a;
+  box-shadow: 0 0 0 1.5px rgba(94, 210, 220, 0.75), 0 0 12px rgba(160, 120, 255, 0.45), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.zyt_ai_pill i {
+  font-style: italic; font-weight: 900; font-size: 13px; line-height: 1;
+  background: linear-gradient(135deg, #ffb56b, #ff7ad9 55%, #7a5cff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
 /* 固定顶栏：扫一扫 / 消息 / 拍摄（滚动后白底） */
@@ -159,17 +172,21 @@
   transform: translateX(-50%);
   z-index: 120;
   width: 100%;
-  max-width: 375px;
+  max-width: 414px;
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 28px 20px 10px;
+  padding: 20px 20px 8px;
 }
 .zyt_m_topbar_solid { background: #fff; }
 .zyt_m_topbar button {
+  position: relative;
   width: 36px;
   height: 36px;
   color: #2f2f2f;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -177,6 +194,11 @@
 }
 .zyt_m_topbar button:active { transform: scale(0.85); }
 .zyt_m_topbar svg { width: 27px; height: 27px; }
+.zyt_m_msgdot {
+  position: absolute; top: 5px; right: 5px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #f2402b; border: 1.5px solid #fff;
+}
 
 /* 通用白卡 */
 .zyt_m_card {
@@ -271,8 +293,8 @@
   transition: transform 0.15s ease;
 }
 .zyt_m_dual > button:active { transform: scale(0.97); }
-.zyt_m_vipcard { background: linear-gradient(115deg, #fbeecb, #fdf7ea 55%, #fef9ef); }
-.zyt_m_reward { background: linear-gradient(115deg, #f8ddd6, #fbefe9 55%, #fdf3ee); }
+.zyt_m_vipcard { background: linear-gradient(115deg, #fbeecb, #fdf7ea 55%, #fef9ef); border: 1px solid rgba(224, 189, 128, 0.45); }
+.zyt_m_reward { background: linear-gradient(115deg, #f8ddd6, #fbefe9 55%, #fdf3ee); border: 1px solid rgba(232, 170, 155, 0.4); }
 .zyt_m_dual_top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .zyt_m_vip_title {
   font-size: 18px;
@@ -290,8 +312,16 @@
   background-clip: text;
   color: transparent;
 }
-.zyt_m_dual_more { font-size: 12px; font-style: normal; color: #4a4a4a; white-space: nowrap; }
-.zyt_m_dual_more::after { content: " ›"; }
+.zyt_m_dual_more {
+  font-size: 10px;
+  font-style: normal;
+  color: #5f5f5f;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
 .zyt_m_vip_main { display: block; margin-top: 15px; font-size: 15px; font-weight: 700; color: #222; }
 .zyt_m_reward_main { display: block; margin-top: 15px; font-size: 14px; font-weight: 600; color: #333; }
 .zyt_m_reward_main b { font-size: 22px; font-weight: 800; color: #e0452a; margin-right: 2px; }
@@ -315,35 +345,34 @@
   flex: 1;
   min-width: 0;
   display: flex;
-  gap: 12px;
+  gap: 10px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .zyt_m_rec_scroll::-webkit-scrollbar { display: none; }
-.zyt_m_rec_item { width: 128px; flex-shrink: 0; cursor: pointer; }
-.zyt_m_rec_item > img {
-  width: 128px;
-  height: 71px;
-  object-fit: cover;
-  border-radius: 10px;
+.zyt_m_rec_item { width: calc((100% - 20px) / 3); flex-shrink: 0; cursor: pointer; }
+.zyt_m_rec_thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 150 / 95;
+  border-radius: 8px;
+  overflow: hidden;
   background: #f2f2f2;
 }
-.zyt_m_rec_portrait {
-  width: 128px;
-  height: 71px;
-  border-radius: 10px;
-  background: #ececec;
-  overflow: hidden;
-  display: flex;
-  justify-content: flex-end;
+.zyt_m_rec_thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
-.zyt_m_rec_portrait img { width: 54px; height: 100%; object-fit: cover; }
+/* 第三张原图较窄，贴底对齐，保留图片中的日期角标 */
+.zyt_m_rec_item:nth-child(3) .zyt_m_rec_thumb img { object-position: center bottom; }
 .zyt_m_rec_item p {
-  margin-top: 8px;
-  font-size: 13px;
+  margin-top: 7px;
+  font-size: 12px;
   color: #333;
   line-height: 1.35;
-  height: 35px;
+  height: 32px;
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -368,7 +397,8 @@
 .zyt_m_find svg { width: 18px; height: 18px; }
 
 /* 最近在玩：横排两个游戏 + 灰色胶囊标签 */
-.zyt_m_played { padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+/* 最近在玩：并排两个游戏 + 红色胶囊标签（位于播放记录卡内） */
+.zyt_m_played { padding: 12px 14px 2px 0; display: flex; align-items: center; gap: 10px; }
 .zyt_m_played_item {
   display: flex;
   align-items: center;
@@ -378,8 +408,8 @@
   cursor: pointer;
 }
 .zyt_m_played_item img {
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
   border-radius: 10px;
   object-fit: cover;
   flex-shrink: 0;
@@ -387,7 +417,7 @@
 .zyt_m_played_txt { min-width: 0; }
 .zyt_m_played_txt b {
   display: block;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: #222;
   white-space: nowrap;
@@ -396,8 +426,8 @@
 }
 .zyt_m_played_txt span {
   display: block;
-  margin-top: 3px;
-  font-size: 11px;
+  margin-top: 2px;
+  font-size: 10px;
   color: #9a9a9a;
   white-space: nowrap;
   overflow: hidden;
@@ -406,11 +436,12 @@
 .zyt_m_playing {
   flex-shrink: 0;
   margin-left: auto;
-  padding: 6px 10px;
-  font-size: 11px;
-  color: #999;
-  background: #f4f4f4;
-  border-radius: 14px;
+  padding: 4px 9px;
+  font-size: 10px;
+  font-weight: 400;
+  color: #8c8c8c;
+  background: #f2f2f2;
+  border-radius: 10px;
 }
 
 /* 四宫格入口：黑描边图标 + 橙红细节 */
@@ -455,7 +486,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 24px 0;
+  padding: 18px 0;
   font-size: 15px;
   color: #222;
   text-align: left;
@@ -467,6 +498,15 @@
 .zyt_m_menu_icon svg { width: 26px; height: 26px; }
 .zyt_m_menu_arrow { margin-left: auto; width: 16px; height: 16px; color: #c5c5c5; display: flex; flex-shrink: 0; }
 .zyt_m_menu_arrow svg { width: 14px; height: 14px; }
+
+/* 退出登录：菜单末尾居中文本，红色强调，点击二次确认后清 token 跳登录页 */
+.zyt_m_logout {
+  width: 100%; display: flex; align-items: center; justify-content: center;
+  padding: 22px 0; font-size: 15px; color: #e54919;
+  border-top: 1px solid #f5f5f5; background: none;
+  transition: opacity 0.15s ease;
+}
+.zyt_m_logout:active { opacity: 0.6; }
 
 /* ---- 用户中心页脚 ---- */
 .zyt_user_footer {

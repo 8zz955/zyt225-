@@ -29,7 +29,7 @@ body {
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--zyt-text);
   background: var(--zyt-bg);
-  max-width: 375px;
+  max-width: 414px;
   margin: 0 auto;
   min-height: 100vh;
   box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
@@ -49,7 +49,13 @@ input, textarea { font-family: inherit; outline: none; }
   gap: 6px;
 }
 .zyt_header_dark { background: #17110a; }
-.zyt_logo { height: 30px; width: auto; border-radius: 4px; }
+.zyt_logo { display: inline-flex; align-items: center; gap: 5px; height: 30px; }
+.zyt_logo svg { width: 26px; height: 26px; display: block; }
+.zyt_logo b {
+  font-size: 21px; font-weight: 900; font-style: italic; letter-spacing: .5px;
+  background: linear-gradient(180deg, #ff9502, #f43b1d);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 .zyt_nav {
   flex: 1; display: flex; align-items: center; gap: 18px;
   overflow-x: auto; scrollbar-width: none;
@@ -69,7 +75,7 @@ input, textarea { font-family: inherit; outline: none; }
 /* ---- 底部 TabBar（对照视频：图标28px/文字12px，浅色页灰系+橙选中，深色页米金系） ---- */
 .zyt_tabbar {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-  width: 100%; max-width: 375px; z-index: 100;
+  width: 100%; max-width: 414px; z-index: 100;
   background: #fff; border-top: 1px solid var(--zyt-line);
   display: flex; padding: 7px 0 calc(6px + env(safe-area-inset-bottom));
 }
@@ -94,7 +100,7 @@ input, textarea { font-family: inherit; outline: none; }
 /* 会员tab圆形活动气泡：凸出导航栏上缘，与参考app一致；选中态无绶带，未选中带红绶带 */
 .zyt_vip_bubble {
   position: relative; display: block; overflow: visible;
-  width: 54px; height: 54px; margin: -32px auto 6px;
+  width: 50px; height: 50px; margin: -38px auto 4px;
   border-radius: 50%; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
 }
 .zyt_vip_bubble img {
@@ -102,11 +108,23 @@ input, textarea { font-family: inherit; outline: none; }
   object-fit: cover; border-radius: 50%;
 }
 .zyt_vip_ribbon {
-  position: absolute; left: -5px; right: -5px; bottom: 5px;
+  position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
+  display: block; width: max-content; padding: 0 7px;
   background: #c23a2b; color: #fff; font-style: normal;
-  font-size: 10px; line-height: 15px; text-align: center;
+  font-size: 8px; line-height: 16px; text-align: center;
   border-radius: 8px; white-space: nowrap;
 }
+.zyt_vip_badge_txt {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding-bottom: 10px;
+  pointer-events: none; font-style: normal;
+}
+.zyt_vip_badge_txt b {
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", serif; font-weight: 700; color: #fff;
+  text-shadow: 0 1px 2px rgba(20, 30, 90, 0.4);
+}
+.zyt_vip_badge_txt b:first-child { font-size: 13px; letter-spacing: 1px; transform: rotate(-4deg); }
+.zyt_vip_badge_txt b:last-child { font-size: 19px; transform: rotate(-6deg) translateX(7px); margin-top: -2px; }
 .zyt_tabbar.zyt_tabbar_dark a use.zyt_use_cut { fill: #17110a; }
 .zyt_tabbar.zyt_tabbar_dark a.zyt_active .zyt_icon_svg { color: #ff6a1e; }
 .zyt_tabbar a.zyt_active { color: var(--zyt-orange); font-weight: 600; }
@@ -353,7 +371,7 @@ body.zyt_dr_page { background: #fbf2df; color: #4a3423; }
 .zyt_dr_top {
   position: sticky; top: 0; z-index: 100;
   display: flex; align-items: center; gap: 8px;
-  height: 72px; padding: 0 12px;
+  height: 56px; padding: 0 12px;
   background: #fbf2df;
 }
 .zyt_dr_logo { flex-shrink: 0; width: 40px; height: 28px; }

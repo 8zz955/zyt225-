@@ -257,7 +257,7 @@ function zytInitProfile() {
   var token = zytCurrentUser();
   var nick = (token && (token.nickname || token.username)) || "--";
   document.getElementById("zytNick").textContent = nick;
-  document.getElementById("zyt_m_barfill").style.width = Math.round(6780 / 11400 * 100) + "%";
+  document.getElementById("zyt_m_barfill").style.width = Math.round(6380 / 11400 * 100) + "%";
   zytMineBindTopbar();
   zytMineBannerTimer = setInterval(zytMineNextBanner, 3000);
   zytRenderTabbar("mine");

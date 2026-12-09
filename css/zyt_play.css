@@ -172,7 +172,7 @@
 /* ---- 底部悬浮操作栏 ---- */
 .zyt_action_bar {
   position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%);
-  width: calc(100% - 32px); max-width: 343px; z-index: 100;
+  width: calc(100% - 32px); max-width: 382px; z-index: 100;
   display: flex; padding: 9px 0;
   background: rgba(24, 24, 24, 0.92); border: 1px solid #2e2e2e; border-radius: 26px;
   backdrop-filter: blur(6px);

@@ -11,11 +11,11 @@
 <body>
   <main class="zyt_main" id="zytProfilePage">
     <!-- 页头：固定顶栏（扫一扫/消息/拍摄）+ 顶部模糊背景横幅（AI助手吉祥物，本地裁剪图） -->
-    <div class="zyt_m_hero"></div>
+    <div class="zyt_m_hero"><span class="zyt_ai_pill"><i>AI</i>开启桌面助手</span></div>
     <header class="zyt_m_topbar" id="zyt_m_topbar">
       <button aria-label="扫一扫" onclick="zytToast('暂未开放')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V6.5A2.5 2.5 0 016.5 4H8M16 4h1.5A2.5 2.5 0 0120 6.5V8M20 16v1.5a2.5 2.5 0 01-2.5 2.5H16M8 20H6.5A2.5 2.5 0 014 17.5V16"/><circle cx="12" cy="12" r="3"/></svg></button>
-      <button aria-label="消息" onclick="zytToast('暂未开放')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.8a8.3 8.3 0 01-8.5 8.2c-1.5 0-2.9-.4-4.1-1L4 20.3l1.3-3.9A8.3 8.3 0 1121 11.8z"/></svg></button>
-      <button aria-label="拍摄" onclick="zytToast('暂未开放')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="17" height="13" rx="3.5"/><circle cx="12" cy="13" r="3.4"/><path d="M9 6.5L10.3 4h3.4L15 6.5"/></svg></button>
+      <button aria-label="消息" onclick="zytToast('暂未开放')"><i class="zyt_m_msgdot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.8a8.3 8.3 0 01-8.5 8.2c-1.5 0-2.9-.4-4.1-1L4 20.3l1.3-3.9A8.3 8.3 0 1121 11.8z"/></svg></button>
+      <button aria-label="设置" onclick="zytToast('暂未开放')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 11-4 0v-.09a1.7 1.7 0 00-1.11-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H3a2 2 0 110-4h.09a1.7 1.7 0 001.55-1.11 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34h.09a1.7 1.7 0 001-1.55V3a2 2 0 114 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87v.09a1.7 1.7 0 001.55 1H21a2 2 0 110 4h-.09a1.7 1.7 0 00-1.51 1z"/></svg></button>
     </header>
 
     <!-- 用户卡：头像/昵称/勋章/V7/成长值进度 -->
@@ -26,14 +26,14 @@
           <div class="zyt_m_nick" id="zytNick">--</div>
           <span class="zyt_m_medal">
             <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="zytMedalG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbd765"/><stop offset="1" stop-color="#eda424"/></linearGradient></defs><path d="M12 1.8l2.8 1.8h3.3v3.3l1.9 2.8-1.9 2.8v3.3h-3.3L12 17.6l-2.8-1.8H5.9v-3.3L4 9.7l1.9-2.8V3.6h3.3z" fill="url(#zytMedalG)"/><path d="M12 6.2l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.2-2.2 1.2.4-2.4-1.7-1.7 2.4-.4z" fill="#fff"/></svg>
-            你有新勋章+4枚
+            你有新勋章+3枚
           </span>
         </div>
         <span class="zyt_m_v7">V7</span>
       </div>
       <div class="zyt_m_growth">
         <div class="zyt_m_growth_left">
-          <div class="zyt_m_growth_txt"><b>6780</b> / 11400 升级还需4620成长值</div>
+          <div class="zyt_m_growth_txt"><b>6380</b> / 11400 升级还需5020成长值</div>
           <div class="zyt_m_bar"><i id="zyt_m_barfill"></i></div>
         </div>
         <button class="zyt_m_speedup" onclick="location.href='vip.html'">加速升级</button>
@@ -43,14 +43,14 @@
     <!-- 双卡：VIP会员 / 奖励中心 -->
     <section class="zyt_m_dual">
       <button class="zyt_m_vipcard" onclick="location.href='vip.html'">
-        <span class="zyt_m_dual_top"><b class="zyt_m_vip_title">VIP会员</b><i class="zyt_m_dual_more">SVIP</i></span>
+        <span class="zyt_m_dual_top"><b class="zyt_m_vip_title">VIP会员</b><i class="zyt_m_dual_more">会员体验</i></span>
         <span class="zyt_m_vip_main">开会员享权益</span>
         <span class="zyt_m_dual_sub">开会员享权益 ›</span>
       </button>
       <button class="zyt_m_reward" onclick="zytToast('暂未开放')">
         <span class="zyt_m_dual_top"><b class="zyt_m_reward_title">奖励中心</b><i class="zyt_m_dual_more">积分商城</i></span>
         <span class="zyt_m_reward_main"><b>10</b> 积分</span>
-        <span class="zyt_m_dual_sub">兑会员 赚现金 好礼 ›</span>
+        <span class="zyt_m_dual_sub">兑会员 赚现金 赢好礼 ›</span>
       </button>
     </section>
 
@@ -62,16 +62,22 @@
       <div class="zyt_m_rec_body">
         <div class="zyt_m_rec_scroll">
           <div class="zyt_m_rec_item" onclick="location.href='play.html?id=7'">
-            <img src="images/zyt_p2_rec1.jpg" alt="后会友期">
-            <p>后会友期 第7期（下）：马天讲相声被吐槽</p>
+            <div class="zyt_m_rec_thumb">
+              <img src="images/zyt_p2_rec1.jpg" alt="有你的恋歌">
+            </div>
+            <p>有你的恋歌 第三季第1期：心动初见</p>
           </div>
           <div class="zyt_m_rec_item" onclick="location.href='play.html?id=3'">
-            <img src="images/zyt_p2_rec2.jpg" alt="古乐风华录">
-            <p>古乐风华录 第1集 少熠背叛！师门震动</p>
+            <div class="zyt_m_rec_thumb">
+              <img src="images/zyt_p2_rec2.jpg" alt="哈利·波特与魔法石">
+            </div>
+            <p>哈利·波特与魔法石 用“魔法”打开新世界</p>
           </div>
           <div class="zyt_m_rec_item" onclick="zytToast('暂未开放')">
-            <div class="zyt_m_rec_portrait"><img src="images/zyt_p2_rec3.jpg" alt="短视频"></div>
-            <p>看过的短视频</p>
+            <div class="zyt_m_rec_thumb">
+              <img src="images/zyt_p2_rec3.jpg" alt="密室大逃脱8">
+            </div>
+            <p>密室大逃脱8 大神版第3期：神秘古堡</p>
           </div>
         </div>
         <button class="zyt_m_find" onclick="zytToast('暂未开放')">
@@ -79,19 +85,19 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="#e54919" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5c5.5 1.8 9 5.5 10.5 11"/><path d="M12.5 17l4.8 1 .8-4.8"/></svg>
         </button>
       </div>
-    </section>
 
-    <!-- 最近在玩 -->
-    <section class="zyt_m_card zyt_m_played">
-      <div class="zyt_m_played_item" onclick="zytToast('暂未开放')">
-        <img src="images/zyt_p2_game1.jpg" alt="团子合屋">
-        <div class="zyt_m_played_txt"><b>团子合屋</b><span>一款国风消除游戏</span></div>
+      <!-- 最近在玩：与播放记录同卡，右侧红色胶囊标签 -->
+      <div class="zyt_m_played">
+        <div class="zyt_m_played_item" onclick="zytToast('暂未开放')">
+          <img src="images/zyt_p2_game_candy.png" alt="传说中的合成">
+          <div class="zyt_m_played_txt"><b>传说中的合成…</b><span>这是一款合成+…</span></div>
+        </div>
+        <div class="zyt_m_played_item" onclick="zytToast('暂未开放')">
+          <img src="images/zyt_p2_game_green.png" alt="向往的生活">
+          <div class="zyt_m_played_txt"><b>向往的生活…</b><span>来蘑菇屋开…</span></div>
+        </div>
+        <span class="zyt_m_playing">最近在玩</span>
       </div>
-      <div class="zyt_m_played_item" onclick="zytToast('暂未开放')">
-        <img src="images/zyt_p2_game2.jpg" alt="传说中的农场">
-        <div class="zyt_m_played_txt"><b>传说中的农场</b><span>这是一款仓库整理游戏</span></div>
-      </div>
-      <span class="zyt_m_playing">最近在玩</span>
     </section>
 
     <!-- 四宫格入口 -->
@@ -102,16 +108,14 @@
       <button onclick="zytToast('暂未开放')"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="7.5" r="3.5"/><path d="M4.5 20c1.2-3.4 3.7-5 6.5-5 1.2 0 2.3.3 3.3.8"/><path d="M15.3 18.3l2 2 3.7-4.2" stroke="#e54919"/></svg><span>关注主创</span></button>
     </section>
 
-    <!-- 运营 banner 轮播（本地裁剪图） -->
+    <!-- 运营 banner（《玉章秋》官方周边热卖，本地裁剪图） -->
     <div class="zyt_m_banner" id="zyt_m_banner">
-      <img class="zyt_m_banner_img on" src="images/zyt_p2_banner1.jpg" alt="看春风华录赢豪华大奖">
-      <img class="zyt_m_banner_img" src="images/zyt_p2_banner2.jpg" alt="现场看声生不息">
-      <img class="zyt_m_banner_img" src="images/zyt_p2_banner3.jpg" alt="宝珠你的聊天搭子已就位">
+      <img class="zyt_m_banner_img on" src="images/zyt_p2_banner1.jpg" alt="《玉章秋》官方周边热卖中">
     </div>
 
     <!-- 资产服务菜单（第一组） -->
     <section class="zyt_m_card zyt_m_menu">
-      <button class="zyt_m_menu_item" onclick="zytToast('暂未开放')"><span class="zyt_m_menu_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6" stroke="#e54919"/></svg></span><span>资产服务</span><span class="zyt_m_menu_arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
+      <button class="zyt_m_menu_item" onclick="zytToast('暂未开放')"><span class="zyt_m_menu_icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#2b2b2b" stroke-width="1.8"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.5" stroke="#ef5a24" stroke-width="1.8"/></svg></span><span>资产服务</span><span class="zyt_m_menu_arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
       <button class="zyt_m_menu_item" onclick="zytToast('暂未开放')"><span class="zyt_m_menu_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3.5"/><path d="M3.5 9.8h17"/><path d="M8.2 14.2h4.2" stroke="#e54919"/></svg></span><span>追更日历</span><span class="zyt_m_menu_arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
       <button class="zyt_m_menu_item" onclick="zytToast('暂未开放')"><span class="zyt_m_menu_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l7 4v5.6c0 4-3 6.7-7 8.4-4-1.7-7-4.4-7-8.4V7z"/><circle cx="12" cy="11" r="2.6" stroke="#e54919"/></svg></span><span>我的互动</span><span class="zyt_m_menu_arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
       <button class="zyt_m_menu_item" onclick="zytToast('暂未开放')"><span class="zyt_m_menu_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8.6 10.6v3.6M6.8 12.4h3.6" stroke="#e54919"/><circle cx="15.4" cy="11.2" r="1.1" fill="#2b2b2b" stroke="none"/><circle cx="17.6" cy="13.4" r="1.1" fill="#2b2b2b" stroke="none"/></svg></span><span>我的娱乐</span><span class="zyt_m_menu_arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
@@ -126,6 +130,7 @@
       <button class="zyt_m_menu_item" onclick="zytToast('暂未开放')"><span class="zyt_m_menu_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.4 2.4 0 114 1.9c-.8.7-1.6 1.2-1.6 2.2" stroke="#e54919"/><circle cx="12" cy="16.6" r=".9" fill="#e54919" stroke="none"/></svg></span><span>帮助与客服</span><span class="zyt_m_menu_arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
       <button class="zyt_m_menu_item" onclick="zytToast('暂未开放')"><span class="zyt_m_menu_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 15.5v-6l4 4 4-4v6" stroke="#e54919"/></svg></span><span>芒果卡福利</span><span class="zyt_m_menu_arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
       <button class="zyt_m_menu_item" onclick="zytToast('暂未开放')"><span class="zyt_m_menu_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5"/><path d="M9 12.6h6M9 15.6h4" stroke="#e54919"/></svg></span><span>问卷调查</span><span class="zyt_m_menu_arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
+      <button class="zyt_m_logout" onclick="if(confirm('确定要退出登录吗？')){zytLogout();}">退出登录</button>
     </section>
 
     <footer class="zyt_user_footer">芒果TV · 精彩内容 即刻开启</footer>

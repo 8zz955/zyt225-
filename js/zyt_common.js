@@ -80,21 +80,37 @@ function zytRenderTabbar(activeKey, dark, theme) {
       '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
       '<linearGradient id="zytTabGrad" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="#ff8f2a"/><stop offset="1" stop-color="#f8420f"/>' +
+      "</linearGradient>" +
+      /* 短剧选中态专用横向渐变（参考截图采样：左橙 #ff8422 → 右珊瑚红 #fa6145），userSpace保证耳朵与机身同源无接缝 */
+      '<linearGradient id="zytDramaGrad" gradientUnits="userSpaceOnUse" x1="1.85" y1="0" x2="22.15" y2="0">' +
+      '<stop offset="0" stop-color="#ff8422"/><stop offset="1" stop-color="#fa6145"/>' +
       "</linearGradient></defs></svg>");
   }
   el.innerHTML = tabs.map(function (t) {
     /* 会员tab为凸出导航栏的圆形活动气泡（参考app原样），其余tab用iconfont图标 */
     var icon;
     if (t.key === "vip") {
-      var ribbon = t.key === activeKey ? "" : '<i class="zyt_vip_ribbon">大结局观剧礼</i>';
-      icon = '<span class="zyt_vip_bubble"><img src="images/zyt_vip_event.jpg" alt="会员活动">' + ribbon + "</span>";
+      var act = t.key === activeKey;
+      var ribbon = act ? "" : '<i class="zyt_vip_ribbon">大结局观剧礼</i>';
+      /* 非会员页：使用照片裁出的蓝底撕纸徽章（已含"此处通往繁星"手写文字）；会员页选中态保持原图不变 */
+      var inner = act
+        ? '<img src="images/zyt_vip_event.jpg" alt="会员中心">'
+        : '<img src="images/zyt_vip_bubble.png" alt="会员活动">';
+      icon = '<span class="zyt_vip_bubble">' + inner + ribbon + "</span>";
     } else if (t.key === "drama" && t.key === activeKey) {
-      /* 短剧选中态：参考app为实心橙红渐变电视机+白色镂空7（iconfont线框字形无法表达，手绘路径） */
+      /* 短剧选中态：按参考截图1:1手绘——近似正方形大圆角机身(65:65) + 两只向外撇14°的圆耳 + 白色粗体右倾斜7 */
       icon = '<svg class="zyt_icon_svg" viewBox="0 0 24 24" aria-hidden="true">' +
-        '<circle cx="8.6" cy="4.6" r="2.1" fill="url(#zytTabGrad)"/>' +
-        '<circle cx="15.4" cy="4.6" r="2.1" fill="url(#zytTabGrad)"/>' +
-        '<rect x="3.2" y="4" width="17.6" height="17" rx="5.4" fill="url(#zytTabGrad)"/>' +
-        '<path d="M8.9 8.2h6.5l-3.8 8.3" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<ellipse cx="7.9" cy="4.62" rx="1.65" ry="2.7" fill="url(#zytDramaGrad)" transform="rotate(-14 7.9 4.62)"/>' +
+        '<ellipse cx="16.1" cy="4.62" rx="1.65" ry="2.7" fill="url(#zytDramaGrad)" transform="rotate(14 16.1 4.62)"/>' +
+        '<rect x="1.85" y="4.5" width="20.3" height="17.5" rx="4.8" fill="url(#zytDramaGrad)"/>' +
+        '<path d="M9.05 11.95L14.95 11.1C13.5 12.2 12.5 13.6 12 15.9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        "</svg>";
+    } else if (t.key === "mine" && t.key === activeKey) {
+      /* 我的选中态：参考app为芒果头形（圆身+右上尖角斜边）横向渐变实心+两只白色竖椭圆眼（眼睛略偏左，手绘路径） */
+      icon = '<svg class="zyt_icon_svg" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path fill="url(#zytDramaGrad)" d="M15.6 2.6C12.8 2.2 8.6 2.5 5.9 4 3.4 5.6 2 8.4 2 11.4c0 5.9 4.4 10.4 10 10.4s10-4.3 10-10.4c0-1.5-.4-2.8-1.3-4L15.6 2.6z"/>' +
+        '<rect x="5.8" y="8.6" width="2.3" height="4.5" rx="1.15" fill="#fff"/>' +
+        '<rect x="12.4" y="8.6" width="2.4" height="4.5" rx="1.2" fill="#fff"/>' +
         "</svg>";
     } else {
       /* 白层位置：细节在后的图标白层盖顶，白体在前的图标白层垫底 */
