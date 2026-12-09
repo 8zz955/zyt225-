@@ -28,25 +28,27 @@
 
 ```
 mm/
-├── index.html                 # 首页（轮播图/频道入口/猜你喜欢/全部节目上拉加载）
-├── list.html                  # 短剧频道列表页（分类tab/卡片列表/分页）
-├── search.html                # 搜索页（关键词搜索/热门搜索/结果分页）
-├── play.html                  # 播放/详情页（Canvas扫光/详情/选集/评论/AI推荐）
-├── login.html                 # 登录页（表单校验/SHA-256/token保持）
-├── register.html              # 注册页（表单校验/用户名唯一性）
-├── profile.html               # 个人中心（用户信息/收藏/观看历史/退出登录）
-├── vip.html                   # 会员页（深色主题）
-├── mall.html                  # 周边商城页
 ├── start.bat                  # 一键启动脚本（首次运行自动 npm install）
 ├── agents.md                  # 项目规则文件
 ├── README.md                  # 本文件
-├── css/                       # zyt.css（公共）、zyt_home.css、zyt_play.css、zyt_user.css
-├── js/                        # zyt_common.js（公共）、zyt_data.js、按页面拆分的 zyt_*.js
-│   └── lib/echarts.min.js     # ECharts 本地库
-├── images/                    # 本地海报、轮播图、头像等图片资源
-├── font_5258064_syhimd27dy/   # iconfont 本地字体包（iconfont.js Symbol 方式引入）
-├── admin/                     # 后台管理（index.html 单页应用 + zyt_admin_*.js + zyt_admin.css）
-├── backend/                   # server.js（Express）、db.js、zyt.sql（建表+测试数据）、mangotv.db、.env
+├── frontend/                  # 前端（移动端前台 + PC端管理后台，全部静态页面）
+│   ├── index.html             # 首页（轮播图/频道入口/猜你喜欢/全部节目上拉加载）
+│   ├── list.html              # 短剧频道列表页（分类tab/卡片列表/分页）
+│   ├── search.html            # 搜索页（关键词搜索/热门搜索/结果分页）
+│   ├── play.html              # 播放/详情页（Canvas扫光/详情/选集/评论/AI推荐）
+│   ├── login.html             # 登录页（表单校验/SHA-256/token保持）
+│   ├── register.html          # 注册页（表单校验/用户名唯一性）
+│   ├── profile.html           # 个人中心（用户信息/收藏/观看历史/退出登录）
+│   ├── vip.html               # 会员页（深色主题）
+│   ├── mall.html              # 周边商城页
+│   ├── ai.html                # AI助手聊天页
+│   ├── css/                   # zyt.css（公共）、zyt_home.css、zyt_play.css、zyt_user.css
+│   ├── js/                    # zyt_common.js（公共）、zyt_data.js、按页面拆分的 zyt_*.js
+│   │   └── lib/echarts.min.js # ECharts 本地库
+│   ├── images/                # 本地海报、轮播图、头像等图片资源
+│   ├── font_5258064_syhimd27dy/ # iconfont 本地字体包（iconfont.js Symbol 方式引入）
+│   └── admin/                 # PC端管理后台（login.html 登录 + index.html 单页应用 + zyt_admin_*.js + zyt_admin.css）
+├── backend/                   # 后端：server.js（Express）、db.js、zyt.sql（建表+测试数据）、mangotv.db、.env
 └── docs/                      # api.md（接口文档）、database.md（数据库文档）、prompts.md（提示词记录）
 ```
 

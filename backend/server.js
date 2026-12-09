@@ -593,8 +593,8 @@ app.use('/backend', (req, res, next) => {
   if (/\.env$|mangotv\.db|\.db-/.test(req.path)) return res.status(403).end('Forbidden');
   next();
 });
-/* API 路由之后托管项目根目录 */
-app.use(express.static(path.join(__dirname, '..')));
+/* API 路由之后托管 frontend 目录（前后端分离目录结构） */
+app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 /* 统一错误处理 */
 app.use((err, req, res, next) => {
