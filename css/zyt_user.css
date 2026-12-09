@@ -177,10 +177,13 @@
   align-items: center;
   gap: 20px;
   padding: 20px 20px 8px;
+  /* 容器不拦截点击：避免透明区域盖住下方AI胶囊导致其无法点击 */
+  pointer-events: none;
 }
 .zyt_m_topbar_solid { background: #fff; }
 .zyt_m_topbar button {
   position: relative;
+  pointer-events: auto;
   width: 36px;
   height: 36px;
   color: #2f2f2f;
