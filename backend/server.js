@@ -321,6 +321,83 @@ app.post('/api/ai/recommend', zytAuth, async (req, res) => {
   }
 });
 
+/* AI 聊天助手（需登录，后端代理调用）：携带用户画像与最近上下文，失败回退兜底文案 */
+app.post('/api/ai/chat', zytAuth, async (req, res) => {
+  const uid = req.user.id;
+  const message = String((req.body || {}).message || '').trim().slice(0, 500);
+  const history = Array.isArray((req.body || {}).history)
+    ? (req.body.history)
+        .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+        .slice(-6)
+        .map((m) => ({ role: m.role, content: m.content.slice(0, 500) }))
+    : [];
+  if (!message) return res.json(zytFail(400, '消息不能为空'));
+
+  /* 用户画像：观看历史 + 收藏 + 库内热门片名（供模型推荐时引用真实存在的片名） */
+  const hist = db
+    .prepare(
+      'SELECT DISTINCT v.title FROM zyt_history h JOIN zyt_videos v ON h.video_id=v.id WHERE h.user_id=? ORDER BY h.created_at DESC LIMIT 10'
+    )
+    .all(uid)
+    .map((r) => r.title);
+  const favs = db
+    .prepare(
+      'SELECT DISTINCT v.title FROM zyt_favorites f JOIN zyt_videos v ON f.video_id=v.id WHERE f.user_id=? ORDER BY f.created_at DESC LIMIT 10'
+    )
+    .all(uid)
+    .map((r) => r.title);
+  const hot = db.prepare('SELECT title FROM zyt_videos ORDER BY plays DESC LIMIT 8').all().map((r) => r.title);
+  const profile =
+    `用户最近观看：${hist.length ? hist.join('、') : '暂无'}；收藏：${favs.length ? favs.join('、') : '暂无'}；` +
+    `站内热播片（推荐时可引用）：${hot.join('、')}。`;
+
+  const systemMsg =
+    '你是芒果TV的AI助手「小芒」，语气亲切活泼，偶尔用emoji。回答限于影视推荐、剧情讨论、平台功能与会员权益等观剧相关话题，中文回复不超过200字。' +
+    '推荐影片时优先引用站内热播片名单里真实存在的片名。';
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    const resp = await fetch(process.env.SILICONFLOW_BASE_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${process.env.SILICONFLOW_API_KEY}`,
+      },
+      body: JSON.stringify({
+        model: process.env.SILICONFLOW_MODEL,
+        messages: [
+          { role: 'system', content: systemMsg },
+          { role: 'system', content: profile },
+          ...history,
+          { role: 'user', content: message },
+        ],
+        temperature: 0.8,
+        max_tokens: 400,
+        stream: false,
+      }),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (!resp.ok) throw new Error('LLM HTTP ' + resp.status);
+    const json = await resp.json();
+    const reply =
+      json.choices && json.choices[0] && json.choices[0].message
+        ? String(json.choices[0].message.content || '').trim()
+        : '';
+    if (!reply) throw new Error('LLM空回复');
+    return res.json(zytOk({ reply }));
+  } catch (e) {
+    console.error('[ai] chat error:', e.message);
+    return res.json(
+      zytOk({
+        reply:
+          '小芒刚才连线不太顺畅，不过可以先看看站内热播片哦～稍后再来找我聊天吧！',
+      })
+    );
+  }
+});
+
 /* ==================== 后台管理（需管理员） ==================== */
 
 /* 视频管理：分页 + kw 模糊标题 */

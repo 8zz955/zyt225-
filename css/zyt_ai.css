@@ -1,0 +1,115 @@
+/* ============================================================
+   文件名: zyt_ai.css
+   说明: 芒果TV移动端网站 - AI助手页样式（聊天气泡/快捷提问/输入栏/打字动效）
+   作者: zyt  学号: XXXXXXXX
+   时间: 2026-12-09
+   ============================================================ */
+
+/* 页面骨架：聊天页整体灰底，主体占满视口并避开底部输入栏 */
+body.zyt_page_ai { background: #f5f5f6; }
+.zyt_ai_header { background: linear-gradient(180deg, #fff7ee, #fff); border-bottom: 1px solid #f3e7d8; }
+.zyt_ai_head_title {
+  flex: 1; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 17px; font-weight: 800; color: #2b2b2b;
+}
+.zyt_ai_head_title i {
+  font-style: italic; font-weight: 900; font-size: 15px; line-height: 1;
+  background: linear-gradient(135deg, #ffb56b, #ff7ad9 55%, #7a5cff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.zyt_ai_clear {
+  border: none; background: rgba(229, 73, 25, 0.08); color: #e54919;
+  font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+}
+.zyt_ai_clear:active { opacity: .7; }
+
+/* 聊天滚动区 */
+.zyt_ai_chat {
+  padding: 14px 12px 90px;
+  display: flex; flex-direction: column; gap: 14px;
+  min-height: calc(100vh - 46px - 64px);
+  box-sizing: border-box;
+}
+
+/* 消息行：AI 左 / 用户 右 */
+.zyt_ai_row { display: flex; align-items: flex-start; gap: 8px; }
+.zyt_ai_row_user { flex-direction: row-reverse; }
+
+/* AI 头像（渐变圆 + AI字样，与「我的」页胶囊同款渐变） */
+.zyt_ai_avatar {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-style: italic; font-weight: 900; font-size: 14px; color: #fff;
+  background: linear-gradient(135deg, #ffb56b, #ff7ad9 55%, #7a5cff);
+  box-shadow: 0 2px 8px rgba(160, 120, 255, 0.35);
+}
+/* 用户头像占位（橙底人形） */
+.zyt_ai_avatar_user {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #ffe3cd; color: #e54919;
+}
+
+/* 气泡 */
+.zyt_ai_bubble {
+  max-width: 76%; padding: 10px 13px;
+  font-size: 14.5px; line-height: 1.65; color: #2b2b2b;
+  background: #fff; border-radius: 4px 14px 14px 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  word-break: break-word; white-space: pre-wrap;
+}
+.zyt_ai_row_user .zyt_ai_bubble {
+  background: linear-gradient(135deg, #ff9502, #f4511d);
+  color: #fff; border-radius: 14px 4px 14px 14px;
+  box-shadow: 0 2px 8px rgba(244, 81, 29, 0.28);
+}
+
+/* 欢迎语标题（首条AI消息内） */
+.zyt_ai_welcome b { display: block; font-size: 15px; margin-bottom: 4px; }
+
+/* 快捷提问胶囊（欢迎气泡下方） */
+.zyt_ai_chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.zyt_ai_chip {
+  border: 1px solid #ffd9b8; background: #fff8f1; color: #e54919;
+  font-size: 13px; padding: 6px 12px; border-radius: 999px;
+}
+.zyt_ai_chip:active { background: #ffe9d6; }
+
+/* 打字中动效：三个圆点跳动 */
+.zyt_ai_typing { display: inline-flex; align-items: center; gap: 5px; padding: 4px 2px; }
+.zyt_ai_typing i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #e54919; opacity: .35;
+  animation: zytAiBlink 1.2s ease-in-out infinite;
+}
+.zyt_ai_typing i:nth-child(2) { animation-delay: .2s; }
+.zyt_ai_typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes zytAiBlink {
+  0%, 60%, 100% { opacity: .35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* 底部输入栏（固定） */
+.zyt_ai_inputbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 414px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: #fff; border-top: 1px solid #f0e4d6;
+}
+.zyt_ai_input {
+  flex: 1; height: 40px; padding: 0 14px;
+  border: 1px solid #e8ddd0; border-radius: 999px;
+  font-size: 14.5px; color: #2b2b2b; background: #faf7f2; outline: none;
+}
+.zyt_ai_input:focus { border-color: #ff9502; background: #fff; }
+.zyt_ai_send {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: none; color: #fff;
+  background: linear-gradient(135deg, #ff9502, #f4511d);
+  box-shadow: 0 2px 8px rgba(244, 81, 29, 0.3);
+}
+.zyt_ai_send svg { width: 19px; height: 19px; }
+.zyt_ai_send:active { transform: scale(.92); }
+.zyt_ai_send:disabled { opacity: .5; }

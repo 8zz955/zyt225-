@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- 文件名: ai.html | 说明: 芒果TV移动端网站 - AI助手页（小芒智能对话助手：气泡聊天/快捷提问/历史本地保存，调后端 /api/ai/chat 大模型接口） | 作者: zyt | 学号: XXXXXXXX | 时间: 2026-12-09 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>芒果TV - AI助手</title>
+  <link rel="stylesheet" href="css/zyt.css">
+  <link rel="stylesheet" href="css/zyt_ai.css">
+</head>
+<body class="zyt_page_ai">
+  <!-- 顶部栏：返回 + AI助手标题 + 清空会话 -->
+  <header class="zyt_header zyt_ai_header">
+    <button class="zyt_search_btn" onclick="zytGoBack()" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="zyt_ai_head_title"><i>AI</i>小芒助手</span>
+    <button class="zyt_ai_clear" id="zytAiClear" aria-label="清空会话">清空</button>
+  </header>
+
+  <!-- 聊天消息区（JS渲染） -->
+  <main class="zyt_ai_chat" id="zytAiChat"></main>
+
+  <!-- 底部输入栏 -->
+  <footer class="zyt_ai_inputbar">
+    <input class="zyt_ai_input" id="zytAiInput" type="text" maxlength="200" placeholder="问问小芒：今晚看什么好？" autocomplete="off">
+    <button class="zyt_ai_send" id="zytAiSend" aria-label="发送">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+    </button>
+  </footer>
+
+  <script src="js/zyt_common.js"></script>
+  <script src="js/zyt_ai.js"></script>
+</body>
+</html>
