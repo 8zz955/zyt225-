@@ -8,6 +8,7 @@ const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
 const { db, zytOk, zytFail, zytQueries } = require('./db');
+const { zytKbAnswer } = require('./zyt_kb');
 
 const app = express();
 const PORT = process.env.PORT || 8225;
@@ -356,6 +357,8 @@ app.post('/api/ai/chat', zytAuth, async (req, res) => {
     '推荐影片时优先引用站内热播片名单里真实存在的片名。';
 
   try {
+    if (!process.env.SILICONFLOW_BASE_URL || !process.env.SILICONFLOW_API_KEY)
+      throw new Error('LLM未配置');
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
     const resp = await fetch(process.env.SILICONFLOW_BASE_URL, {
@@ -389,12 +392,8 @@ app.post('/api/ai/chat', zytAuth, async (req, res) => {
     return res.json(zytOk({ reply }));
   } catch (e) {
     console.error('[ai] chat error:', e.message);
-    return res.json(
-      zytOk({
-        reply:
-          '小芒刚才连线不太顺畅，不过可以先看看站内热播片哦～稍后再来找我聊天吧！',
-      })
-    );
+    /* 大模型不可用：回退本地知识库，保证用户提问必有回复 */
+    return res.json(zytOk({ reply: zytKbAnswer(message), source: 'kb' }));
   }
 });
 
