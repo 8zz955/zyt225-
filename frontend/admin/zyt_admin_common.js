@@ -14,15 +14,36 @@ function zytAdmGetToken() {
   } catch (e) { return null; }
 }
 
-// 页面加载时校验登录态：无 token 或非管理员一律跳回登录页
-function zytAdmCheckAuth() {
+// 页面加载时校验登录态：无 token 或非管理员一律跳回登录页；redirect=false 时仅返回结果不跳转
+function zytAdmCheckAuth(redirect) {
   var t = zytAdmGetToken();
   // is_admin 兼容 true 与 1 两种返回形态
   if (!t || !t.token || (t.is_admin !== true && t.is_admin !== 1)) {
-    location.href = "login.html";
+    if (redirect !== false) location.href = "login.html";
     return false;
   }
   return true;
+}
+
+/* 免登录：未登录时自动以演示管理员 admin/123456 登录，省去手动输入；成功返回 true */
+function zytAdmAutoLogin() {
+  return zytAdmSha256Hex("123456").then(function (hex) {
+    return fetch(zytAdmApiBase + "/api/user/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: "admin", password: hex }),
+    });
+  }).then(function (res) { return res.json(); }).then(function (json) {
+    if (json && json.code === 0 && json.data && json.data.user &&
+        (json.data.user.is_admin === 1 || json.data.user.is_admin === true)) {
+      localStorage.setItem("zyt_token", JSON.stringify({
+        token: json.data.token, username: json.data.user.username,
+        nickname: json.data.user.nickname, is_admin: json.data.user.is_admin,
+      }));
+      return true;
+    }
+    return false;
+  }).catch(function () { return false; });
 }
 
 // 退出登录：清 token 并跳转登录页
@@ -267,8 +288,7 @@ function zytAdmNum(id) {
 }
 
 /* ---------- 后台外壳初始化 ---------- */
-document.addEventListener("DOMContentLoaded", function () {
-  if (!zytAdmCheckAuth()) return;
+function zytAdmBoot() {
   // 顶栏显示当前管理员昵称
   var t = zytAdmGetToken();
   var nickEl = document.getElementById("zytAdmUserNick");
@@ -292,7 +312,15 @@ document.addEventListener("DOMContentLoaded", function () {
   zytAdmBindModalClose();
   // 默认进入仪表盘
   zytAdmSwitchPage("dashboard");
-});
+}
 
-/* 页面加载即校验登录态（非管理员立刻跳转登录页） */
-zytAdmCheckAuth();
+/* 入口：已有登录态直接进；否则自动以演示管理员登录；自动登录失败才跳登录页 */
+function zytAdmEntry() {
+  if (zytAdmCheckAuth(false)) { zytAdmBoot(); return; }
+  zytAdmAutoLogin().then(function (ok) {
+    if (ok) zytAdmBoot();
+    else location.href = "login.html";
+  });
+}
+
+document.addEventListener("DOMContentLoaded", zytAdmEntry);
