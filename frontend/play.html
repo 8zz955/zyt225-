@@ -9,31 +9,24 @@
   <link rel="stylesheet" href="css/zyt_play.css">
 </head>
 <body class="zyt_page_play">
-  <!-- 顶部视频区：海报 + 底部渐变 + 返回 + 促销条 + 扫光Canvas -->
+  <!-- 顶部视频区：海报 + 顶部渐变 + 返回 + 芒果TV品牌角标 + 扫光Canvas -->
   <div class="zyt_video_stage" id="zytVideoStage">
-    <img class="zyt_video_poster" src="images/card_hhyq.jpg" alt="视频画面">
-    <div class="zyt_video_mask"></div>
+    <img class="zyt_video_poster" src="images/zyt_play_cover.jpg" alt="视频画面">
+    <div class="zyt_video_topmask"></div>
     <button class="zyt_video_back" id="zytVideoBack" aria-label="返回" onclick="zytGoBack()"></button>
-    <canvas class="zyt_sweep_canvas" id="zytSweepCanvas"></canvas>
-    <div class="zyt_video_overlays">
-      <!-- 橙色促销条 -->
-      <div class="zyt_promo_bar">
-        <p class="zyt_promo_text"><b>抢购30G专属流量</b>，享芒果TV会员 · 151M观看</p>
-        <button class="zyt_promo_btn" onclick="zytToast('跳转流量抢购成功')">立即抢购</button>
-      </div>
-      <!-- 本周内不再提醒 -->
-      <label class="zyt_promo_check">
-        <input type="checkbox" id="zytPromoCheck">
-        <span>本周内不再提醒</span>
-      </label>
+    <div class="zyt_video_brand">
+      <span class="zyt_brand_logo">M</span>
+      <span class="zyt_brand_name">芒果TV</span>
+      <span class="zyt_brand_vip">会员尊享</span>
     </div>
+    <canvas class="zyt_sweep_canvas" id="zytSweepCanvas"></canvas>
   </div>
 
-  <!-- SVIP 开通横幅 -->
+  <!-- SVIP 开通横幅（深色，对照参考图） -->
   <section class="zyt_svip_banner">
     <div class="zyt_svip_info">
       <strong>20元开通SVIP连续包月</strong>
-      <span>热剧抢先看 · 广告特权</span>
+      <span>会员专享更多权益</span>
     </div>
     <button class="zyt_svip_btn" onclick="zytToast('SVIP开通成功')">立即开通</button>
   </section>
@@ -41,8 +34,15 @@
   <!-- 权益图标行（JS渲染） -->
   <div class="zyt_scrollx zyt_benefit_row" id="zytBenefits"></div>
 
-  <!-- 页签行（JS渲染） -->
-  <div class="zyt_page_tabs" id="zytPageTabs"></div>
+  <!-- 页签行 + AI玩空间入口（JS渲染） -->
+  <div class="zyt_play_tabs_wrap">
+    <div class="zyt_page_tabs" id="zytPageTabs"></div>
+    <button class="zyt_ai_fab" id="zytAiFab" aria-label="AI玩空间">
+      <span class="zyt_ai_fab_ico">AI</span>
+      <span class="zyt_ai_fab_text"><b>AI玩空间</b><i>边看边玩</i></span>
+      <em>»</em>
+    </button>
+  </div>
 
   <!-- 页签面板（JS渲染：视频详情/讨论评论/空态） -->
   <main class="zyt_play_main" id="zytPlayPanel"></main>

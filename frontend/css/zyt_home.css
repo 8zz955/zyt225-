@@ -5,45 +5,100 @@
    时间: 2026-12-04
    ============================================================ */
 
+/* ============================================================
+   首页按参考图 1:1 还原：模糊banner背景 + 学习时刻logo + 胶囊导航
+   ============================================================ */
+
+/* 顶部背景：banner1 模糊铺底，向下渐隐为白色 */
+body.zyt_page_home { position: relative; overflow-x: hidden; background: #fff; }
+body.zyt_page_home::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 414px; height: 350px; z-index: 0;
+  background: url("../images/banner1.jpg") center / cover no-repeat;
+  filter: blur(22px) brightness(0.42) saturate(1.1) sepia(0.12);
+  -webkit-mask-image: linear-gradient(180deg, #000 65%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 65%, transparent 100%);
+  pointer-events: none;
+}
+.zyt_page_home .zyt_main { position: relative; z-index: 1; }
+.zyt_header_home {
+  height: 54px; padding: 0 8px; gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+/* 红色「学习时刻」方块logo */
+.zyt_logo_home {
+  flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(180deg, #ff4a2e, #e51d10);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #fff; font-size: 9px; font-weight: 900; line-height: 1.05; letter-spacing: 0.5px;
+}
+/* 半透明胶囊导航 */
+.zyt_nav_pill {
+  flex: 1; height: 34px; padding: 0 12px; gap: 10px;
+  border-radius: 17px; background: rgba(255, 255, 255, 0.14);
+}
+.zyt_nav_pill a { font-size: 14px; color: rgba(255, 255, 255, 0.85); }
+.zyt_nav_pill a.zyt_active { font-size: 17px; font-weight: 800; color: #fff; }
+.zyt_nav_pill a.zyt_active::after { bottom: 0; width: 16px; height: 3px; }
+.zyt_nav_pill .zyt_nav_creator { color: #fff; font-weight: 700; font-style: italic; }
+.zyt_search_circle {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+.zyt_search_circle svg { width: 19px; height: 19px; color: #fff; }
+
 /* ---- 首页轮播图 ---- */
 .zyt_banner {
-  position: relative; margin: 16px 16px 0; height: auto; aspect-ratio: 992 / 554;
-  border-radius: 14px; overflow: hidden; background: #f2f2f2;
+  position: relative; margin: 14px 16px 0; height: auto; aspect-ratio: 992 / 554;
+  border-radius: 12px; overflow: hidden; background: #f2f2f2;
 }
 .zyt_banner_track { display: flex; height: 100%; transition: transform 0.5s ease; }
 .zyt_banner_slide { flex: 0 0 100%; height: 100%; position: relative; cursor: pointer; }
 .zyt_banner_slide img { width: 100%; height: 100%; object-fit: cover; }
 .zyt_banner_info {
-  position: absolute; left: 14px; bottom: 12px; right: 110px;
+  position: absolute; left: 14px; bottom: 13px; right: 96px;
   color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
-.zyt_banner_title { font-size: 17px; font-weight: 700; }
-.zyt_banner_sub { margin-top: 3px; font-size: 12px; opacity: 0.9; }
+.zyt_banner_badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-bottom: 7px; padding: 2px 8px; border-radius: 4px;
+  background: linear-gradient(180deg, #4aa5ff, #2f7bf5);
+  font-size: 11px; font-weight: 600; color: #fff; text-shadow: none;
+}
+.zyt_banner_badge::before {
+  content: ""; width: 0; height: 0; border-style: solid;
+  border-width: 4px 0 4px 6px; border-color: transparent transparent transparent #fff;
+}
+.zyt_banner_title { font-size: 19px; font-weight: 800; letter-spacing: 0.2px; }
+.zyt_banner_sub { margin-top: 4px; font-size: 12px; opacity: 0.92; }
 .zyt_banner_dots {
-  position: absolute; right: 14px; bottom: 14px; z-index: 3;
+  position: absolute; right: 16px; bottom: 16px; z-index: 3;
   display: flex; align-items: center; gap: 5px;
 }
 .zyt_banner_dot {
-  width: 6px; height: 6px; border-radius: 3px;
+  width: 5px; height: 5px; border-radius: 3px;
   background: rgba(255, 255, 255, 0.45);
   transition: all 0.3s ease; cursor: pointer;
 }
-.zyt_banner_dot.zyt_active { width: 18px; background: #fff; }  /* 当前点白色长条 */
-.zyt_banner_arrow {
-  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
-  width: 26px; height: 26px; border-radius: 50%;
-  background: rgba(0, 0, 0, 0.3); color: #fff;
-  display: flex; align-items: center; justify-content: center;
-}
-.zyt_banner_arrow svg { width: 14px; height: 14px; }
-.zyt_banner_prev { left: 8px; }
-.zyt_banner_next { right: 8px; }
-.zyt_banner_next svg { transform: rotate(180deg); }
+.zyt_banner_dot.zyt_active { width: 17px; background: #fff; }  /* 当前点白色长条 */
 
-/* ---- 圆形频道入口 ---- */
-.zyt_circle { width: 64px; text-align: center; }
-.zyt_circle img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
-.zyt_circle_name { margin-top: 5px; font-size: 12px; color: var(--zyt-text); }
+/* ---- 圆形频道入口（参考图约56px，右上角红点） ---- */
+.zyt_scrollx { padding: 12px 16px 4px; gap: 16px; }
+.zyt_circle { position: relative; width: 56px; text-align: center; }
+.zyt_circle img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.zyt_circle_name { margin-top: 6px; font-size: 12px; color: var(--zyt-text); white-space: nowrap; }
+.zyt_circle_dot {
+  position: absolute; top: 1px; right: 2px; width: 8px; height: 8px;
+  border-radius: 50%; background: #ff2d2d; border: 1.5px solid #fff;
+}
+
+/* ---- 首页双列卡片：参考图字号/间距/圆角 ---- */
+.zyt_home_grid { gap: 18px 12px; padding: 8px 16px 12px; }
+.zyt_home_grid .zyt_card_poster { border-radius: 8px; background: #f2f2f2; }
+.zyt_home_grid .zyt_card_title { margin-top: 8px; font-size: 17px; font-weight: 700; }
+.zyt_home_grid .zyt_card_sub { margin-top: 4px; font-size: 12px; }
 
 /* ---- 点击反馈动画（卡片/圆形入口缩放过渡） ---- */
 .zyt_card, .zyt_circle, .zyt_feature { transition: transform 0.25s ease; }

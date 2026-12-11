@@ -5,181 +5,255 @@
    时间: 2026-12-04
    ============================================================ */
 
-/* ==================== 一、播放页（深色主题） ==================== */
-.zyt_page_play { background: #121212; color: #fff; }
+/* ==================== 一、播放页（浅色主题，对照参考图1:1还原） ==================== */
+.zyt_page_play { background: #fff; color: #111; }
 
 /* ---- 顶部视频区 ---- */
-.zyt_video_stage { position: relative; height: 220px; overflow: hidden; background: #000; }
-.zyt_video_poster { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
-.zyt_video_mask {
+.zyt_video_stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.zyt_video_poster {
   position: absolute; left: 0; top: 0; width: 100%; height: 100%;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.78) 100%);
+  max-width: none; max-height: none;
+  object-fit: cover; object-position: center;
+}
+.zyt_video_topmask {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 26%);
 }
 .zyt_video_back {
-  position: absolute; left: 10px; top: 10px; z-index: 4;
-  width: 32px; height: 32px; border-radius: 50%;
-  background: rgba(0, 0, 0, 0.3); color: #fff;
+  position: absolute; left: 6px; top: 11px; z-index: 6;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: transparent; color: #fff;
   display: flex; align-items: center; justify-content: center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
 }
-.zyt_video_back svg { width: 18px; height: 18px; }
+.zyt_video_back svg { width: 20px; height: 20px; }
+/* 视频区角标已裁切 */
+/* 顶部返回：透明底白色箭头 */
+/* 左上角芒果TV品牌 */
+.zyt_video_brand {
+  position: absolute; left: 18px; top: 13px; z-index: 4;
+  display: flex; align-items: center; gap: 4px;
+  color: #fff; font-size: 11px; font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.zyt_brand_logo {
+  width: 14px; height: 14px; border-radius: 4px;
+  background: linear-gradient(135deg, #ff9a2e, #ff5a1f);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 9px; font-weight: 900;
+}
+.zyt_brand_vip { color: #ffb15c; font-size: 10px; }
 /* Canvas扫光层（光带动画由JS绘制，不拦截点击） */
 .zyt_sweep_canvas { position: absolute; left: 0; top: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
-.zyt_video_overlays { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3; }
 
-/* ---- 橙色促销条（半透明黑底圆角） ---- */
-.zyt_promo_bar {
-  display: flex; align-items: center; gap: 8px;
-  padding: 5px 6px 5px 10px;
-  background: rgba(0, 0, 0, 0.45); border-radius: 16px;
-}
-.zyt_promo_text {
-  flex: 1; min-width: 0; font-size: 11px; color: rgba(255, 255, 255, 0.92);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.zyt_promo_text b { color: #ffa53c; }
-.zyt_promo_btn {
-  flex-shrink: 0; padding: 3px 10px; font-size: 11px; font-weight: 600;
-  color: #ffa53c; border: 1px solid #ffa53c; border-radius: 14px; background: transparent;
-}
-.zyt_promo_check {
-  display: flex; align-items: center; gap: 5px; margin-top: 7px;
-  font-size: 11px; color: rgba(255, 255, 255, 0.75); cursor: pointer;
-}
-.zyt_promo_check input { width: 13px; height: 13px; accent-color: var(--zyt-orange); }
-
-/* ---- SVIP 开通横幅 ---- */
+/* ---- SVIP 深色促销区 ---- */
 .zyt_svip_banner {
   display: flex; align-items: center; gap: 10px;
-  margin: 10px 12px 0; padding: 10px 8px 10px 14px;
-  background: linear-gradient(90deg, #ff8a1e, var(--zyt-orange-deep));
-  border-radius: 12px;
+  padding: 10px 16px 2px; background: #141414;
 }
 .zyt_svip_info { flex: 1; min-width: 0; }
-.zyt_svip_info strong { display: block; font-size: 15px; color: #fff; }
-.zyt_svip_info span { font-size: 11px; color: rgba(255, 255, 255, 0.85); }
+.zyt_svip_info strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.2; color: #fff; white-space: nowrap; }
+.zyt_svip_info span { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.2; color: #a6a6a6; }
 .zyt_svip_btn {
-  flex-shrink: 0; padding: 7px 14px; font-size: 12px; font-weight: 700;
-  color: var(--zyt-orange-deep); background: #fff; border-radius: 16px;
+  flex-shrink: 0; padding: 7px 16px; font-size: 14px; font-weight: 700;
+  color: #4a2c00; background: linear-gradient(180deg, #ffe08a, #ffd15c);
+  border-radius: 22px;
 }
 
 /* ---- 权益图标行 ---- */
-.zyt_benefit_row { padding: 14px 12px 4px; }
-.zyt_benefit { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #ccc; }
-.zyt_benefit svg { width: 26px; height: 26px; color: #ffa53c; }
+.zyt_benefit_row {
+  padding: 5px 16px 12px; background: #141414; gap: 0;
+}
+.zyt_benefit { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 11px; color: #e6e6e6; }
+.zyt_benefit svg {
+  width: 20px; height: 20px; padding: 3px; border-radius: 50%;
+  color: #ffc266; background: rgba(255, 194, 102, 0.16); flex-shrink: 0;
+}
 
-/* ---- 页签行（下划线 transition 高亮当前） ---- */
+/* ---- 页签行（浅色，选中加粗，讨论数橙色气泡） ---- */
+.zyt_play_tabs_wrap { position: relative; background: #fff; border-radius: 16px 16px 0 0; }
 .zyt_page_tabs {
-  display: flex; gap: 20px; padding: 0 12px; margin-top: 6px;
-  border-bottom: 1px solid #262626; overflow-x: auto; scrollbar-width: none;
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px 8px;
+  border-bottom: none; overflow-x: auto; scrollbar-width: none;
 }
 .zyt_page_tabs::-webkit-scrollbar { display: none; }
-.zyt_page_tab { position: relative; flex-shrink: 0; padding: 10px 0 9px; font-size: 14px; color: #999; cursor: pointer; }
-.zyt_page_tab.zyt_active { font-size: 15px; font-weight: 700; color: #fff; }
-.zyt_page_tab::after {
-  content: ""; position: absolute; left: 50%; bottom: 0; width: 20px; height: 3px;
-  border-radius: 2px; background: var(--zyt-orange);
-  transform: translateX(-50%) scaleX(0); transition: transform 0.25s ease;
+.zyt_page_tab { position: relative; flex-shrink: 0; padding: 2px 0; font-size: 16px; color: #444; cursor: pointer; }
+.zyt_page_tab.zyt_active { font-size: 18px; font-weight: 800; color: #111; }
+.zyt_page_tab::after { display: none; }
+.zyt_tab_count {
+  display: inline-block; margin-left: 3px; padding: 1px 6px;
+  font-size: 10px; font-weight: 600; color: #ff5a1f;
+  background: #fff0e8; border-radius: 9px; vertical-align: 2px;
 }
-.zyt_page_tab.zyt_active::after { transform: translateX(-50%) scaleX(1); }
+/* AI玩空间悬浮入口 */
+.zyt_ai_fab {
+  position: absolute; right: -10px; top: -10px; z-index: 5;
+  display: flex; align-items: center; gap: 4px;
+  padding: 5px 8px 5px 9px;
+  background: linear-gradient(135deg, #fff 30%, #ffe9df 100%);
+  border: 1px solid #ffd9c9; border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(255, 90, 31, 0.14);
+}
+.zyt_ai_fab_ico {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: linear-gradient(135deg, #ffb15c, #ff5a1f);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 8px; font-weight: 800;
+}
+.zyt_ai_fab_text { text-align: left; }
+.zyt_ai_fab_text b { display: block; font-size: 10px; line-height: 1.1; color: #ff4d1f; }
+.zyt_ai_fab_text i { display: block; margin-top: 1px; font-size: 7px; font-style: normal; color: #999; }
+.zyt_ai_fab em { font-style: normal; font-size: 11px; font-weight: 700; color: #ff5a1f; }
 
-.zyt_play_main { padding-bottom: 130px; }
+.zyt_play_main { padding-bottom: 18px; background: #fff; }
 
-/* ---- 视频详情面板：标题/副行 ---- */
-.zyt_detail_head { display: flex; align-items: flex-start; justify-content: space-between; padding: 12px 12px 0; }
-.zyt_detail_title { font-size: 20px; font-weight: 700; color: #fff; line-height: 1.3; }
-.zyt_detail_more { flex-shrink: 0; margin-top: 5px; font-size: 12px; color: #888; }
-.zyt_detail_sub { display: flex; align-items: center; gap: 10px; padding: 6px 12px 0; font-size: 12px; color: #999; }
-.zyt_detail_score { color: #ffa53c; font-size: 16px; font-weight: 700; }
+/* ---- 视频详情：标题/详情 ---- */
+.zyt_detail { padding-top: 10px; }
+.zyt_detail_head { display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 4px 16px 0; }
+.zyt_detail_title { font-size: 25px; font-weight: 800; color: #111; line-height: 1.25; }
+.zyt_detail_more { flex-shrink: 0; margin-top: 4px; font-size: 13px; color: #666; }
+.zyt_detail_sub { display: none; }
 
-/* ---- 深色 chips 行 ---- */
-.zyt_page_play .zyt_chip { background: #262626; color: #bbb; font-size: 12px; padding: 5px 12px; }
+/* ---- 标签行（浅灰胶囊） ---- */
+.zyt_chips { display: flex; gap: 7px; padding: 12px 16px 0; overflow-x: auto; scrollbar-width: none; }
+.zyt_chips::-webkit-scrollbar { display: none; }
+.zyt_page_play .zyt_chip {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+  padding: 5px 10px; background: #f4f4f4; border-radius: 15px;
+  font-size: 12px; color: #222; white-space: nowrap;
+}
+.zyt_page_play .zyt_chip_hot {
+  color: #ff4d1f; font-weight: 600;
+  background: #fff; box-shadow: inset 0 0 0 1px #ffe2d5;
+}
+.zyt_chip_ico { display: inline-flex; width: 14px; height: 14px; }
+.zyt_chip_ico svg { width: 14px; height: 14px; }
 
-/* ---- 主创卡（横排两张） ---- */
-.zyt_creators { display: flex; gap: 10px; padding: 12px 12px 0; }
+/* ---- 主创卡（横排，浅灰底，更新标签，黑描边关注） ---- */
+.zyt_creators { display: flex; gap: 10px; padding: 14px 16px 0; overflow-x: auto; scrollbar-width: none; }
+.zyt_creators::-webkit-scrollbar { display: none; }
 .zyt_creator_card {
-  flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
-  padding: 10px 8px; background: #1e1e1e; border-radius: 12px;
+  position: relative; flex: 0 0 176px; min-width: 0;
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 8px; background: #fff; border-radius: 22px;
+  box-shadow: 0 0 0 5px #f7f7f7;
+}
+.zyt_creator_update {
+  position: absolute; left: 40px; top: 4px;
+  padding: 1px 5px; font-size: 8px; color: #fff;
+  background: linear-gradient(135deg, #ffb15c, #ff5a1f);
+  border-radius: 7px;
 }
 .zyt_creator_avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .zyt_creator_info { flex: 1; min-width: 0; }
-.zyt_creator_name { font-size: 13px; font-weight: 600; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.zyt_creator_role { margin-top: 2px; font-size: 11px; color: #888; }
-/* 关注按钮：橙色描边，关注后置灰 */
+.zyt_creator_name { font-size: 15px; font-weight: 700; color: #111; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zyt_creator_role { display: flex; align-items: center; gap: 3px; margin-top: 3px; font-size: 12px; color: #888; }
+.zyt_creator_v {
+  width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+  background: #ffc24b; color: #fff; font-size: 8px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+}
 .zyt_follow_btn {
-  flex-shrink: 0; padding: 4px 10px; font-size: 11px; font-weight: 600;
-  color: #ffa53c; border: 1px solid #ffa53c; border-radius: 14px;
-  background: transparent; transition: all 0.2s ease;
+  flex-shrink: 0; padding: 4px 9px; font-size: 10.5px; font-weight: 600;
+  color: #23324a; border: none; border-radius: 14px;
+  background: #eef3fb; transition: all 0.2s ease;
 }
-.zyt_follow_btn.zyt_followed { color: #888; border-color: #555; }
+.zyt_follow_btn.zyt_followed { color: #999; background: #f2f2f2; }
 
-/* ---- 区块（选集/热门作品/精彩短片） ---- */
-.zyt_block { padding-top: 16px; }
-.zyt_block_head { display: flex; align-items: baseline; gap: 8px; padding: 0 12px; }
-.zyt_block_title { font-size: 17px; font-weight: 700; color: #fff; }
-.zyt_block_more { font-size: 12px; color: #888; }
-.zyt_ep_head { display: flex; align-items: baseline; gap: 8px; padding: 0 12px; }
-.zyt_ep_sub { font-size: 11px; color: #888; }
-.zyt_ep_tabs { display: flex; gap: 14px; padding: 8px 12px 0; }
+/* ---- 区块（选集/精彩片段/热门作品） ---- */
+.zyt_block { padding-top: 18px; }
+.zyt_block_head { display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+.zyt_block_title { font-size: 20px; font-weight: 800; color: #111; }
+.zyt_block_more { font-size: 11px; color: #999; }
+.zyt_ep_head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 16px; }
+.zyt_ep_sub { display: flex; align-items: center; gap: 2px; font-size: 11px; color: #999; text-align: right; }
+.zyt_ep_tabs { display: flex; gap: 10px; padding: 10px 16px 0; }
 .zyt_ep_tab {
-  font-size: 13px; color: #888; padding-bottom: 3px; cursor: pointer;
-  border-bottom: 2px solid transparent; transition: all 0.2s ease;
+  padding: 6px 14px; font-size: 13px; color: #444; cursor: pointer;
+  border-radius: 17px; background: #fff; border: none;
+  box-shadow: inset 0 0 0 1px #ededed;
+  transition: all 0.2s ease;
 }
-.zyt_ep_tab.zyt_active { color: #fff; font-weight: 700; border-bottom-color: var(--zyt-orange); }
+.zyt_ep_tab.zyt_active { color: #ff4d1f; font-weight: 700; }
 
 /* ---- 选集横滑卡 ---- */
-.zyt_ep_card { width: 200px; transition: transform 0.2s ease; cursor: pointer; }
+.zyt_ep_card { width: 142px; flex-shrink: 0; cursor: pointer; transition: transform 0.2s ease; }
 .zyt_ep_card:active { transform: scale(0.97); }
-.zyt_ep_thumb { position: relative; border-radius: 10px; overflow: hidden; background: #000; }
-.zyt_ep_thumb img { width: 100%; height: 112px; object-fit: cover; }
+.zyt_ep_thumb { position: relative; height: 96px; border-radius: 8px; overflow: hidden; background: #000; }
+.zyt_ep_thumb img { width: 125%; height: 125%; object-fit: cover; object-position: left top; display: block; }
 .zyt_ep_vip {
-  position: absolute; left: 0; top: 0; padding: 2px 8px;
-  font-size: 10px; font-weight: 700; color: #5a3a00;
-  background: linear-gradient(135deg, #ffd94d, #ffb800);
-  border-radius: 10px 0 10px 0;
+  position: absolute; right: 0; top: 0; padding: 1px 6px;
+  font-size: 9px; font-weight: 700; color: #5a3a00;
+  background: linear-gradient(135deg, #ffe27a, #ffc22e);
+  border-radius: 0 8px 0 8px;
 }
 .zyt_ep_playing {
-  position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 0;
-  font-size: 11px; text-align: center; color: #fff; background: rgba(0, 0, 0, 0.55);
+  position: absolute; left: 6px; top: 6px;
+  display: flex; align-items: center; gap: 4px;
+  font-size: 10px; color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
-.zyt_ep_title { margin-top: 6px; font-size: 13px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.zyt_ep_date { margin-top: 2px; font-size: 11px; color: #888; }
+.zyt_ep_bars { display: inline-flex; align-items: flex-end; gap: 2px; }
+.zyt_ep_bars i { width: 2px; height: 6px; background: #fff; border-radius: 1px; }
+.zyt_ep_bars i:nth-child(2) { height: 10px; }
+.zyt_ep_bars i:nth-child(3) { height: 7px; }
+.zyt_ep_bars i:nth-child(4) { height: 10px; }
+.zyt_ep_date { position: absolute; right: 6px; bottom: 5px; font-size: 10px; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.zyt_ep_title {
+  margin-top: 6px; font-size: 14px; line-height: 1.35; color: #333;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.zyt_ep_card.zyt_ep_current .zyt_ep_title { color: #ff4d1f; font-weight: 600; }
 
 /* ---- 热门作品 / 精彩短片横滑卡 ---- */
-.zyt_work_card, .zyt_short_card { width: 120px; transition: transform 0.2s ease; cursor: pointer; }
+.zyt_work_card, .zyt_short_card { width: 142px; flex-shrink: 0; transition: transform 0.2s ease; cursor: pointer; }
 .zyt_work_card:active, .zyt_short_card:active { transform: scale(0.97); }
-.zyt_work_img, .zyt_short_img { width: 120px; height: 68px; object-fit: cover; border-radius: 10px; background: #000; }
+.zyt_work_img, .zyt_short_img { width: 142px; height: 96px; object-fit: cover; border-radius: 8px; background: #eee; }
 .zyt_work_title, .zyt_short_title {
-  margin-top: 6px; font-size: 12px; color: #ddd;
+  margin-top: 6px; font-size: 12px; color: #333;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
 /* ---- 空态 ---- */
-.zyt_empty { padding: 70px 0; text-align: center; font-size: 13px; color: #666; }
+.zyt_empty { padding: 70px 0; text-align: center; font-size: 13px; color: #999; }
 
-/* ---- 评论列表 ---- */
+/* ---- 评论列表（浅色） ---- */
 .zyt_comment_list { padding: 4px 0 10px; }
-.zyt_comment_item { display: flex; gap: 10px; padding: 12px; border-bottom: 1px solid #1f1f1f; }
+.zyt_comment_item { display: flex; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #f2f2f2; }
 .zyt_comment_avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .zyt_comment_body { flex: 1; min-width: 0; }
-.zyt_comment_name { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #ddd; }
-.zyt_comment_time { font-size: 11px; font-weight: 400; color: #777; }
-.zyt_comment_text { margin-top: 5px; font-size: 14px; color: #eee; line-height: 1.5; }
-.zyt_like_btn { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 11px; color: #888; }
+.zyt_comment_name { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #111; }
+.zyt_comment_time { font-size: 11px; font-weight: 400; color: #999; }
+.zyt_comment_text { margin-top: 5px; font-size: 14px; color: #333; line-height: 1.5; }
+.zyt_like_btn { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 11px; color: #999; }
 .zyt_like_btn svg { width: 14px; height: 14px; }
 .zyt_like_btn.zyt_liked { color: #ff4d4d; }
 .zyt_like_btn.zyt_liked svg { fill: #ff4d4d; }
 
 /* ---- 底部悬浮操作栏 ---- */
 .zyt_action_bar {
-  position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%);
-  width: calc(100% - 32px); max-width: 382px; z-index: 100;
-  display: flex; padding: 9px 0;
-  background: rgba(24, 24, 24, 0.92); border: 1px solid #2e2e2e; border-radius: 26px;
-  backdrop-filter: blur(6px);
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+  width: 272px; max-width: calc(100% - 40px); z-index: 100;
+  display: flex; padding: 9px 6px;
+  background: rgba(28, 28, 28, 0.94); border-radius: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(8px);
 }
-.zyt_action_item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; color: #ccc; }
-.zyt_action_item svg { width: 20px; height: 20px; }
+.zyt_action_item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; color: #fff; }
+.zyt_action_item svg { width: 22px; height: 22px; }
 .zyt_action_item.zyt_active { color: var(--zyt-orange); }
+.zyt_action_iconrow { display: flex; align-items: center; gap: 4px; height: 22px; }
+.zyt_action_count {
+  padding: 1px 5px; font-size: 9px; font-weight: 700; color: #fff;
+  background: linear-gradient(90deg, #ff8a1e, #ff4d1f); border-radius: 8px;
+}
+
+/* AI 推荐区在浅色页面中的配色 */
+.zyt_page_play .zyt_ai_block { background: #f7f7f7; }
+.zyt_page_play .zyt_ai_title { color: #111; }
+.zyt_page_play .zyt_ai_sub { color: #999; }
+.zyt_page_play .zyt_ai_text { color: #444; }
+.zyt_page_play .zyt_ai_card_title { color: #222; }
 
 /* ==================== 三、周边商城页（白底） ==================== */
 .zyt_page_mall { background: #fff; }

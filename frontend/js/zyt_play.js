@@ -29,13 +29,6 @@
   /* ---------- 顶部返回按钮图标 ---------- */
   document.getElementById("zytVideoBack").innerHTML = ZYT_ICONS.back;
 
-  /* ---------- "本周内不再提醒"复选框（localStorage持久化） ---------- */
-  var promoCheck = document.getElementById("zytPromoCheck");
-  promoCheck.checked = zytGetStorage("promoHide", false) === true;
-  promoCheck.addEventListener("change", function () {
-    zytSetStorage("promoHide", promoCheck.checked);
-  });
-
   /* ================= Canvas扫光动画：倾斜半透明光带每4秒从左向右扫过 ================= */
   function zytStartSweep() {
     var canvas = document.getElementById("zytSweepCanvas");
@@ -80,7 +73,7 @@
     var items = [
       { icon: ZYT_PLAY_ICONS.advance, name: "热剧抢先看" },
       { icon: ZYT_PLAY_ICONS.adfree,  name: "广告特权" },
-      { icon: ZYT_PLAY_ICONS.hd,      name: "HD 1080P" },
+      { icon: ZYT_PLAY_ICONS.hd,      name: "1080P" },
       { icon: ZYT_PLAY_ICONS.cache,   name: "专享缓存" }
     ];
     document.getElementById("zytBenefits").innerHTML = items.map(function (it) {
@@ -91,7 +84,7 @@
   /* ================= 页签行 + 面板切换 ================= */
   var playTabs = [
     { key: "video",   name: "视频" },
-    { key: "comment", name: "讨论(" + ZYT_DATA.comments.length + ")" },
+    { key: "comment", name: "讨论", count: ZYT_DATA.discussionCount || 1213 },
     { key: "chat",    name: "一起聊" },
     { key: "goods",   name: "官方周边" },
     { key: "speed",   name: "加速礼" }
@@ -99,7 +92,8 @@
 
   function zytRenderTabs() {
     tabsEl.innerHTML = playTabs.map(function (t) {
-      return '<span class="zyt_page_tab' + (t.key === curTab ? " zyt_active" : "") + '" data-key="' + t.key + '">' + t.name + '</span>';
+      return '<span class="zyt_page_tab' + (t.key === curTab ? " zyt_active" : "") + '" data-key="' + t.key + '">' +
+        t.name + (t.count ? '<span class="zyt_tab_count">' + t.count + '</span>' : "") + '</span>';
     }).join("");
   }
 
@@ -143,38 +137,44 @@
   });
 
   /* ================= 视频详情面板 ================= */
+  var CHIP_ICO = {
+    creator: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>',
+    music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l9-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="15.5" cy="16" r="2.5"/></svg>'
+  };
+
   function zytDetailHTML(v) {
     /* 分类名直接取接口字段 category_name，替换chips第2项 */
     var catName = v.category_name || "综艺";
-    var chips = ["入戏主创", catName, "综艺热搜榜No.1", "明星趣事", "旅游"];
     return '<div class="zyt_detail">' +
       '<div class="zyt_detail_head">' +
       '<h1 class="zyt_detail_title">' + v.title + '</h1>' +
       '<span class="zyt_detail_more">详情 ></span></div>' +
-      '<p class="zyt_detail_sub">' +
-      '<b class="zyt_detail_score">' + v.score + '</b>' +
-      '<span>' + v.year + '</span><span>' + v.area + '</span>' +
-      '<span>' + v.plays + '万播放</span></p>' +
       '<div class="zyt_chips">' +
-      chips.map(function (c) { return '<span class="zyt_chip">' + c + '</span>'; }).join("") +
+      '<span class="zyt_chip zyt_chip_hot"><i class="zyt_chip_ico">' + CHIP_ICO.creator + '</i>入驻主创</span>' +
+      '<span class="zyt_chip"><i class="zyt_chip_ico">' + CHIP_ICO.music + '</i>' + catName + '</span>' +
+      '<span class="zyt_chip">综艺热搜榜No.2</span>' +
+      '<span class="zyt_chip">明星趣事</span>' +
+      '<span class="zyt_chip">旅游</span>' +
       '</div>' +
       '<div class="zyt_creators">' +
-      zytCreatorHTML("images/m_s1.jpg", "海棠", "导演") +
-      zytCreatorHTML("images/m_s3.jpg", "许飞", "主创") +
+      zytCreatorHTML("images/m_s1.jpg", "文海导演", "制片人", true) +
+      zytCreatorHTML("images/m_s3.jpg", "好友意思", "导演", true) +
+      zytCreatorHTML("images/m_s2.jpg", "白小纯", "嘉宾", false) +
       '</div>' +
       zytEpisodesHTML() +
-      zytWorksHTML() +
       zytShortsHTML() +
+      zytWorksHTML() +
       '</div>';
   }
 
   /* ---------- 主创卡片 ---------- */
-  function zytCreatorHTML(img, name, role) {
+  function zytCreatorHTML(img, name, role, updated) {
     return '<div class="zyt_creator_card">' +
+      (updated ? '<span class="zyt_creator_update">更新</span>' : '') +
       '<img class="zyt_creator_avatar" src="' + img + '" alt="' + name + '">' +
       '<div class="zyt_creator_info">' +
       '<p class="zyt_creator_name">' + name + '</p>' +
-      '<p class="zyt_creator_role">' + role + '</p></div>' +
+      '<p class="zyt_creator_role"><i class="zyt_creator_v">V</i>' + role + '</p></div>' +
       '<button class="zyt_follow_btn">+关注</button></div>';
   }
 
@@ -183,21 +183,21 @@
     return '<section class="zyt_block">' +
       '<div class="zyt_ep_head">' +
       '<h2 class="zyt_block_title">选集</h2>' +
-      '<span class="zyt_ep_sub">每周四12点双更 SVIP抢先看下集</span></div>' +
+      '<span class="zyt_ep_sub">每周四12点双更 SVIP抢先看下集 ></span></div>' +
       '<div class="zyt_ep_tabs">' +
       '<span class="zyt_ep_tab' + (epTab === "正片" ? " zyt_active" : "") + '" data-tab="正片">正片</span>' +
       '<span class="zyt_ep_tab' + (epTab === "沉浸版" ? " zyt_active" : "") + '" data-tab="沉浸版">沉浸版</span>' +
       '</div>' +
       '<div class="zyt_scrollx">' +
       ZYT_DATA.episodes.map(function (ep) {
-        return '<div class="zyt_ep_card">' +
+        return '<div class="zyt_ep_card' + (ep.playing ? " zyt_ep_current" : "") + '">' +
           '<div class="zyt_ep_thumb">' +
           '<img src="' + ep.img + '" alt="' + ep.title + '">' +
           (ep.vip ? '<span class="zyt_ep_vip">VIP</span>' : '') +
-          (ep.playing ? '<span class="zyt_ep_playing">正在播放</span>' : '') +
+          (ep.playing ? '<span class="zyt_ep_playing"><span class="zyt_ep_bars"><i></i><i></i><i></i><i></i></span>正在播放</span>' : '') +
+          '<span class="zyt_ep_date">' + ep.date + '</span>' +
           '</div>' +
-          '<p class="zyt_ep_title">' + ep.title + '</p>' +
-          '<p class="zyt_ep_date">' + ep.date + '</p></div>';
+          '<p class="zyt_ep_title">' + ep.title + '</p></div>';
       }).join("") +
       '</div></section>';
   }
@@ -219,12 +219,12 @@
       '</div></section>';
   }
 
-  /* ---------- 精彩短片区（videos id 12/13/27/19，与热门作品封面不重复） ---------- */
+  /* ---------- 精彩片段区（videos id 12/13/27/19，与热门作品封面不重复） ---------- */
   function zytShortsHTML() {
     var ids = [12, 13, 27, 19];
     return '<section class="zyt_block">' +
       '<div class="zyt_block_head">' +
-      '<h2 class="zyt_block_title">精彩短片</h2>' +
+      '<h2 class="zyt_block_title">精彩片段</h2>' +
       '<span class="zyt_block_more">更多 ></span></div>' +
       '<div class="zyt_scrollx">' +
       ids.map(function (id) {
@@ -269,7 +269,7 @@
     var bar = document.getElementById("zytActionBar");
     var fav = zytGetStorage("favorites", []).some(function (f) { return Number(f.id) === Number(currentVideo.id); });
     bar.innerHTML =
-      '<button class="zyt_action_item" data-act="share">' + ZYT_ICONS.share + '<span>' + currentVideo.plays + '万</span></button>' +
+      '<button class="zyt_action_item" data-act="share"><span class="zyt_action_iconrow">' + ZYT_ICONS.share + '<span class="zyt_action_count">' + currentVideo.plays + '万</span></span><span>分享</span></button>' +
       '<button class="zyt_action_item" data-act="comment">' + ZYT_ICONS.comment + '<span>评论</span></button>' +
       '<button class="zyt_action_item' + (fav ? " zyt_active" : "") + '" data-act="collect">' + ZYT_ICONS.collect + '<span>收藏</span></button>' +
       '<button class="zyt_action_item" data-act="download">' + ZYT_ICONS.download + '<span>下载</span></button>';
@@ -423,6 +423,13 @@
 
   /* ================= 初始化 ================= */
   zytRenderBenefits();
+  /* AI玩空间悬浮入口：滚动到AI区并触发推荐 */
+  document.getElementById("zytAiFab").addEventListener("click", function () {
+    document.getElementById("zytAiBox").scrollIntoView({ behavior: "smooth", block: "center" });
+    var btn = document.getElementById("zytAiBtn");
+    if (btn) setTimeout(function () { btn.click(); }, 500);
+  });
+
   zytRenderTabs();
   zytRenderPanel();
   zytRenderAiEntry();
