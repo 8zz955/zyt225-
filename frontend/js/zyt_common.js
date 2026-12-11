@@ -62,7 +62,7 @@ var ZYT_ICONS = {
   }
 })();
 
-function zytRenderTabbar(activeKey, dark, theme) {
+function zytRenderTabbar(activeKey, dark, theme, plainVip) {
   /* 底部五图标：iconfont Symbol 引用（加载 font_5258064_syhimd27dy/iconfont.js 内嵌符号，全本地） */
   var tabs = [
     { key: "home",  name: "首页", href: "index.html",   sym: "icon-a-shouyetubiao-baidihuisemiaobianban" },
@@ -89,7 +89,7 @@ function zytRenderTabbar(activeKey, dark, theme) {
   el.innerHTML = tabs.map(function (t) {
     /* 会员tab为凸出导航栏的圆形活动气泡（参考app原样），其余tab用iconfont图标 */
     var icon;
-    if (t.key === "vip") {
+    if (t.key === "vip" && !plainVip) {
       var act = t.key === activeKey;
       var ribbon = act ? "" : '<i class="zyt_vip_ribbon">大结局观剧礼</i>';
       /* 非会员页：使用照片裁出的蓝底撕纸徽章（已含"此处通往繁星"手写文字）；会员页选中态保持原图不变 */
@@ -172,12 +172,98 @@ function zytGetStorage(key, def) {
  * - 自动携带 Authorization: Bearer token（localStorage zyt_token）
  * - JSON 请求体，解析统一响应 {code, message, data}
  * - code===401 清除登录态并跳登录页；code!==0 抛错（Error.message 为接口 message）
+ * - GET 请求网络层失败时降级：localStorage 缓存 → 内置静态快照（zytStaticApi），保证页面离线仍有内容
  * @param {string} url 接口地址（可带查询参数）
  * @param {object} opts 可选 {method, body}，body 为对象时自动 JSON 序列化
  * @returns {Promise} resolve 接口 data 字段
  */
 /* API 基地址：本页由 8225 服务提供时用相对路径；编辑器预览/file:// 等其他源自动回退 8225 后端 */
 var zytApiBase = location.port === "8225" ? "" : "http://127.0.0.1:8225";
+
+/* ---------- 接口离线兜底（最后可用数据快照） ----------
+   与 backend/zyt.sql 种子数据一致的静态快照，仅在"后端不可达且无缓存"时兜底渲染，
+   保证 GitHub Pages 等纯静态部署下页面永远有内容；正常访问时页面数据仍全部来自接口。
+   行格式: [id, category_id, title, sub, cover, badge, score, year, area, actors, intro, plays, is_recommend] */
+var ZYT_FALLBACK_VIDEOS = [
+  [1,  2, "后会友期",            "观看至10-30期 35%",            "images/card_hhyq.jpg",        "正在追", 8.8, 2026, "内地", "许飞,白小纯,海棠",  "芒果TV全新全景式环游竞演综艺，好友结伴出发，在旅途中用歌声记录友情与故事。", 939.5, 1],
+  [2,  2, "密室大逃脱8 大神版",  "观看至08-05期 27%",            "images/card_msd.jpg",         "全52期", 8.5, 2026, "内地", "杨幂,邓伦,黄明昊",  "大神版密逃团回归，脑洞与胆量的双重考验，沉浸式密室逃脱闯关综艺。", 632.4, 1],
+  [3,  2, "后会友期",            "厉娜坦言超女比赛时曾仰望许飞", "images/card_hhyq2.jpg",       "HOT",    8.8, 2026, "内地", "许飞,白小纯",      "第8期下半程：真心话大冒险环节全面升级，老友重聚名场面不断。", 402.1, 0],
+  [4,  3, "古乐风华录",          "把酒谈心 少嬙向央央赤诚告白",  "images/card_gl.jpg",          "至12集", 7.9, 2026, "内地", "李兰迪,陈哲远",    "以国乐为主题的古装传奇剧，少女执笛踏歌而行，重现千年古乐风华。", 358.9, 1],
+  [5,  3, "你好我是警察",        "观看至5集",                    "images/card_jc.jpg",          "至5集",  8.2, 2026, "内地", "张若昀,白鹿",      "基层派出所成长实录，年轻民警在琐碎警情中守护一方平安。", 276.3, 0],
+  [6,  1, "天命成凰",            "短剧 · 热播中",                "images/card_tm.jpg",          "短剧",   7.6, 2026, "内地", "李沐宸,何聪睿",    "她从微末中崛起，以谋略与勇气逆天改命，终成一代凰后。", 198.6, 1],
+  [7,  2, "名侦探学院第十季",    "益智 · 剧本杀 · 游戏",         "images/card_mzt.jpg",         "正在追", 9.1, 2026, "内地", "文韬,齐思钧,蒲熠星", "名学男团十年之约，高能推理与欢乐团建并存的神仙综艺。", 512.0, 1],
+  [8,  1, "不夜港",              "狡诈狂环？任运杰控住心爱女人", "images/d_byg.jpg",            "HOT",    7.8, 2026, "东南亚", "阳兵,卓田轩,宁宁", "东南亚往事题材短剧，夜色下的港口暗流涌动，爱与阴谋交织。", 145.2, 1],
+  [9,  1, "追捕",                "狙击枪法，法网地不睿擒",       "images/d_zb.jpg",             "",       7.4, 2026, "内地", "王劲松,刘奕君",    "刑警队长跨国追凶，枪火与智谋的正面较量。", 96.8, 0],
+  [10, 1, "邑城风云",            "陈皮世家入局，硬闯行业困局",   "images/d_ycfy.jpg",           "",       7.2, 2026, "内地", "陈皮,阿云",        "民国商战短剧，陈皮世家临危受命，力挽行业狂澜。", 64.3, 0],
+  [11, 1, "从邪恶中拯救我",      "一夜倒景！尘念怎知被设千金局", "images/d_cxe.jpg",            "",       7.0, 2026, "内地", "尘念,金主",        "悬疑复仇短剧，一场千金局背后的救赎与反转。", 58.1, 0],
+  [12, 2, "爱的修学旅行",        "每周三20:00提前看大结局",      "images/banner2.jpg",          "预告",   8.0, 2026, "内地", "陆毅,鲍蕾",        "夫妻旅行观察真人秀，在旅途中重识彼此。", 220.5, 0],
+  [13, 2, "灿烂如野",            "先出发再说 · 22点开播",        "images/banner3.jpg",          "预告",   7.7, 2026, "内地", "马思纯,李沁,张晚意", "三位挚友开启一场随心之旅，P人团出发永不内耗。", 180.2, 0],
+  [14, 2, "声生不息·天涯共此时", "第3期",                        "images/banner4.jpg",          "HOT",    8.9, 2026, "内地", "林俊杰,孙燕姿",    "港乐季之后再启新篇，用歌声连接天涯。", 660.9, 1],
+  [15, 6, "大浪淘沙",            "热血年代大片",                 "images/zyt_poster_15.jpg",    "热映",   8.6, 2026, "内地", "黄晓明,王凯",      "年代史诗电影，小人物在大时代浪潮中乘风破浪、逆流而上。", 530.4, 1],
+  [16, 6, "星河入梦",            "科幻视效巨制",                 "images/zyt_poster_16.jpg",    "热映",   8.3, 2026, "内地", "吴京,章子怡",      "当梦境可以被下载，人类开始在星河尽头寻找真实与虚妄的边界。", 415.7, 0],
+  [17, 4, "灵笼纪元",            "国漫巅峰续作",                 "images/zyt_poster_17.jpg",    "更新中", 9.0, 2026, "内地", "马克,冉冰",        "末世灯塔之下，猎荒者小队穿行于危险地表，守护人类最后的火种。", 388.2, 1],
+  [18, 4, "山海小妖怪",          "萌趣治愈番",                   "images/zyt_poster_18.jpg",    "热播",   8.1, 2026, "内地", "小九,阿丘",        "山海经里的小妖怪下山打工，笑点与泪点齐飞的治愈系动画。", 256.8, 0],
+  [19, 5, "大地私宴",            "美食人文纪录片",               "images/zyt_poster_19.jpg",    "精选",   9.2, 2026, "内地", "陈晓卿团队",       "从山野到餐桌，寻访大地上最朴素的私房美味与人间烟火。", 205.9, 1],
+  [20, 5, "航拍中国·湘",         "俯瞰三湘四水",                 "images/zyt_poster_20.jpg",    "独家",   9.4, 2026, "内地", "旁白:李立宏",      "以空中视角俯瞰湖南，从洞庭碧波到武陵奇峰，山河尽收眼底。", 340.5, 0],
+  [21, 6, "孤城谜案",            "悬疑犯罪佳作",                 "images/zyt_poster_21.jpg",    "热映",   7.9, 2026, "港台", "张家辉,任贤齐",    "暴雨围困的孤城里，一桩陈年悬案被重新揭开，真相扑朔迷离。", 168.4, 0],
+  [22, 3, "长风渡月",            "古装言情新剧",                 "images/zyt_poster_22.jpg",    "热播",   8.4, 2026, "内地", "白敬亭,宋轶",      "布商之女与将门公子的错位姻缘，共渡风雨后终见月明。", 486.2, 1],
+  [23, 1, "锦绣长安",            "古风逆袭短剧",                 "images/zyt_poster_23.jpg",    "短剧",   7.5, 2026, "内地", "苏晚,沈惊鸿",      "绣娘孤身闯长安，一针一线绣出传奇人生，国风古韵励志短剧。", 132.6, 0],
+  [24, 1, "重生之快乐练习生",    "娱乐逆袭短剧",                 "images/zyt_poster_24.jpg",    "HOT",    7.3, 2026, "内地", "林一诺,程野",      "过气艺人重生回出道前夜，这次他要快乐追梦不内耗，甜蜜爱恋轻喜剧。", 118.9, 0],
+  [25, 2, "大侦探·时空迷案",     "推理综艺新季",                 "images/zyt_poster_25.jpg",    "正在追", 9.0, 2026, "内地", "何炅,撒贝宁",      "时空折叠的多重诡计，名侦探团重返迷案现场寻找唯一真相。", 574.3, 1],
+  [26, 2, "花儿与少年·丝路季",   "旅行真人秀",                   "images/zyt_poster_26.jpg",    "预告",   8.2, 2026, "内地", "秦岚,辛芷蕾",      "少年团重走丝绸之路，在千年古道遇见最鲜活的风景与人。", 265.0, 0],
+  [27, 3, "江城警事",            "都市刑侦剧",                   "images/zyt_poster_27.jpg",    "至8集",  8.0, 2026, "内地", "王阳,李兰迪",      "江城刑警重案组以细节破局，守护万家灯火的平凡英雄故事。", 322.7, 0],
+  [28, 4, "星轨信使",            "原创科幻动漫",                 "images/zyt_poster_28.jpg",    "更新中", 8.6, 2026, "日本", "星野源,花泽香菜",  "跨越星轨的信件送达之日，少年少女踏上寻找银河尽头的旅程。", 289.5, 0],
+  [30, 1, "第二次初恋",          "旧识重逢，学霸少女赛场情生",   "images/zyt_drama_card1.jpg",  "",       7.8, 2026, "内地", "陈飞宇,张婧仪",    "体育特长少女与青梅竹马在大学赛场重逢，甜蜜爱恋青春心动上线。", 520.4, 0],
+  [31, 1, "凤栖",                "她逃他追 俏娇娘拿捏傲娇太子",  "images/zyt_drama_card2.jpg",  "",       7.9, 2026, "内地", "赵嘉敏,王弘毅",    "俏皮娇娘一路出逃，傲娇太子追妻火葬场，国风古韵甜宠短剧欢喜过招。", 486.8, 0],
+  [32, 1, "此处通往繁星",        "世另我？职业之外也是追光女孩", "images/zyt_drama_card3.jpg",  "",       8.1, 2026, "内地", "周也,翟潇闻",      "平凡女孩在另一个自己身上找到追光的勇气，浪漫文旅夏日之旅双线成长。", 452.1, 0],
+  [33, 1, "了不起啊朋友 第一季", "落魄菜道天才为弟弟重返赛场",   "images/zyt_drama_card4.jpg",  "",       8.3, 2026, "内地", "许凯,张凌赫",      "曾经的料理天才为守护弟弟重返竞技场，浪漫文旅美食之旅热血笑泪齐飞。", 430.5, 0]
+];
+var ZYT_FALLBACK_CATS = { 1: "短剧", 2: "综艺", 3: "电视剧", 4: "动漫", 5: "纪录片", 6: "电影" };
+
+/** 把快照行映射成与接口一致的视频对象（含 category_name） */
+function zytFallbackRow(row) {
+  return {
+    id: row[0], category_id: row[1], title: row[2], sub: row[3], cover: row[4],
+    badge: row[5], score: row[6], year: row[7], area: row[8], actors: row[9],
+    intro: row[10], plays: row[11], is_recommend: row[12],
+    category_name: ZYT_FALLBACK_CATS[row[1]] || "综艺"
+  };
+}
+
+/** 解析查询串为对象（兜底接口参数用） */
+function zytParseQuery(qs) {
+  var out = {};
+  String(qs || "").replace(/([^&=]+)=([^&]*)/g, function (m, k, v) { out[k] = decodeURIComponent(v); return ""; });
+  return out;
+}
+
+/** 离线兜底接口：按 URL 模拟 /api/videos/* 的返回结构；无法模拟返回 null */
+function zytStaticApi(url) {
+  var pos = url.indexOf("?");
+  var path = pos < 0 ? url : url.slice(0, pos);
+  var query = zytParseQuery(pos < 0 ? "" : url.slice(pos + 1));
+  var rows = ZYT_FALLBACK_VIDEOS.map(zytFallbackRow);
+  if (path === "/api/videos/list") {
+    var cid = Number(query.cid) || 0;
+    if (cid) rows = rows.filter(function (v) { return v.category_id === cid; });
+    var page = Math.max(1, Number(query.page) || 1);
+    var size = Math.max(1, Number(query.size) || 10);
+    return { total: rows.length, list: rows.slice((page - 1) * size, page * size) };
+  }
+  if (path === "/api/videos/search") {
+    var kw = String(query.kw || "").trim().toLowerCase();
+    var hits = kw
+      ? rows.filter(function (v) { return (v.title + v.sub + v.actors + v.intro).toLowerCase().indexOf(kw) >= 0; })
+      : rows;
+    return { total: hits.length, list: hits.slice(0, Math.max(1, Number(query.size) || 50)) };
+  }
+  if (path === "/api/videos/detail") {
+    var id = Number(query.id) || 0;
+    for (var i = 0; i < rows.length; i++) { if (rows[i].id === id) return rows[i]; }
+    return null;
+  }
+  return null;
+}
 
 function zytRequest(url, opts) {
   opts = opts || {};
@@ -186,6 +272,7 @@ function zytRequest(url, opts) {
   if (user && user.token) headers["Authorization"] = "Bearer " + user.token;
   var init = { method: opts.method || "GET", headers: headers };
   if (opts.body !== undefined && opts.body !== null) init.body = JSON.stringify(opts.body);
+  var isGet = (init.method || "GET").toUpperCase() === "GET";
   return fetch(zytApiBase + url, init).then(function (res) {
     return res.json().catch(function () { return null; }).then(function (json) {
       var code = json ? json.code : (res.status === 401 ? 401 : -1);
@@ -195,8 +282,21 @@ function zytRequest(url, opts) {
         throw new Error("登录已失效，请重新登录");
       }
       if (code !== 0) throw new Error((json && json.message) || "请求失败，请稍后重试");
+      /* GET 成功后缓存一份"最后可用数据"，服务中断时页面用它兜底渲染 */
+      if (isGet) {
+        try { localStorage.setItem("zyt_cache_" + url, JSON.stringify(json.data)); } catch (e) { /* 忽略缓存失败 */ }
+      }
       return json.data;
     });
+  }, function () {
+    /* 网络层失败（后端未启动等）：GET 依次降级——上次成功缓存 → 内置静态快照，保证页面离线仍有内容 */
+    if (isGet) {
+      var cached = zytGetStorage("cache_" + url, null);
+      if (cached !== null) return cached;
+      var staticData = zytStaticApi(url);
+      if (staticData !== null && staticData !== undefined) return staticData;
+    }
+    throw new Error("后端服务未启动，请先双击 start.bat 启动服务");
   });
 }
 
