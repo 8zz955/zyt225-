@@ -82,7 +82,7 @@
   /* ================= 圆形频道入口 ================= */
   document.getElementById("zytCircles").innerHTML = ZYT_DATA.circles.map(function (c) {
     return '<a class="zyt_circle" href="play.html?id=' + c.vid + '">' +
-      '<span class="zyt_circle_mask"><img src="' + c.img + '?v=3" alt="' + c.name + '"></span>' +
+      '<span class="zyt_circle_mask"><img src="' + c.img + '?v=4" alt="' + c.name + '"></span>' +
       '<span class="zyt_circle_dot"></span>' +
       '<p class="zyt_circle_name">' + c.name + '</p></a>';
   }).join("");
