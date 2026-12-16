@@ -587,6 +587,15 @@ app.get('/api/admin/stat/overview', zytAuth, zytAdminAuth, (req, res) => {
   res.json(zytOk({ totals, categoryStats, trend }));
 });
 
+/* 数据库只读查看：按表名返回行数据（仅管理员，表名白名单，防注入） */
+app.get('/api/admin/table/:name', zytAuth, zytAdminAuth, (req, res) => {
+  const tables = ['zyt_users', 'zyt_videos', 'zyt_categories', 'zyt_favorites', 'zyt_history'];
+  const name = String(req.params.name);
+  if (!tables.includes(name)) return res.json(zytFail(1, '非法表名'));
+  const rows = db.prepare(`SELECT * FROM ${name} LIMIT 200`).all();
+  res.json(zytOk({ name, count: rows.length, rows }));
+});
+
 /* ==================== 静态资源 ==================== */
 /* 禁止外部直接访问敏感文件 */
 app.use('/backend', (req, res, next) => {

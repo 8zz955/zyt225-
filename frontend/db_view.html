@@ -1,0 +1,100 @@
+<!-- 数据库只读查看页 | 作者: 朱zz  学号: 24002120225  时间: 2026-12-16 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库查看 - 芒果TV</title>
+  <style>
+    body { font-family: "Microsoft YaHei", sans-serif; background: #f5f5f5; margin: 0; padding: 20px; }
+    h1 { font-size: 20px; color: #ff5f00; margin: 0 0 4px; }
+    .zyt_tip { color: #888; font-size: 12px; margin-bottom: 14px; }
+    .zyt_tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .zyt_tabs button { padding: 7px 16px; border: 1px solid #ddd; background: #fff; border-radius: 16px; cursor: pointer; font-size: 13px; }
+    .zyt_tabs button.zyt_active { background: #ff5f00; border-color: #ff5f00; color: #fff; }
+    .zyt_box { background: #fff; border-radius: 10px; padding: 14px; overflow-x: auto; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    table { border-collapse: collapse; font-size: 12px; min-width: 600px; }
+    th, td { border: 1px solid #eee; padding: 6px 10px; text-align: left; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+    th { background: #fff3ec; color: #ff5f00; }
+    .zyt_err { color: #d33; font-size: 13px; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>数据库查看（只读）</h1>
+  <div class="zyt_tip">来源：backend/mangotv.db（SQLite）· 以管理员身份只读查询，单表最多显示 200 行</div>
+  <div class="zyt_tabs" id="zytTabs"></div>
+  <div class="zyt_box" id="zytBox"><span class="zyt_err">加载中…</span></div>
+
+  <script>
+    /* 自动以演示管理员登录后拉取各表数据（本项目约定：前端先做 SHA-256 再传后端） */
+    var zytTables = ['zyt_users', 'zyt_videos', 'zyt_categories', 'zyt_favorites', 'zyt_history'];
+    var zytToken = localStorage.getItem('zyt_token') || '';
+
+    function zytSha256(str) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+          return ('0' + b.toString(16)).slice(-2);
+        }).join('');
+      });
+    }
+
+    function zytLogin() {
+      return zytSha256('123456').then(function (hashed) {
+        return fetch('/api/user/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: 'admin', password: hashed })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          if (j.code === 0 && j.data && j.data.token) {
+            zytToken = j.data.token;
+            localStorage.setItem('zyt_token', zytToken);
+          }
+          return zytToken;
+        });
+      });
+    }
+
+    function zytLoad(name) {
+      document.getElementById('zytBox').innerHTML = '<span class="zyt_err">加载中…</span>';
+      fetch('/api/admin/table/' + name, { headers: { Authorization: 'Bearer ' + zytToken } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j.code !== 0 || !j.data) throw new Error(j.message || '加载失败');
+          var rows = j.data.rows || [];
+          if (!rows.length) {
+            document.getElementById('zytBox').innerHTML = '<span class="zyt_err">该表暂无数据</span>';
+            return;
+          }
+          var cols = Object.keys(rows[0]);
+          var html = '<table><tr>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>';
+          rows.forEach(function (row) {
+            html += '<tr>' + cols.map(function (c) {
+              var v = row[c] == null ? '' : String(row[c]);
+              return '<td title="' + v.replace(/"/g, '&quot;') + '">' + v + '</td>';
+            }).join('') + '</tr>';
+          });
+          document.getElementById('zytBox').innerHTML = html + '</table>';
+        })
+        .catch(function (e) {
+          document.getElementById('zytBox').innerHTML = '<span class="zyt_err">加载失败：' + e.message + '（请确认已运行 start.bat）</span>';
+        });
+    }
+
+    (function zytInit() {
+      var tabs = document.getElementById('zytTabs');
+      zytTables.forEach(function (t, i) {
+        var b = document.createElement('button');
+        b.textContent = t;
+        b.className = i === 0 ? 'zyt_active' : '';
+        b.onclick = function () {
+          tabs.querySelectorAll('button').forEach(function (x) { x.classList.remove('zyt_active'); });
+          b.classList.add('zyt_active');
+          zytLoad(t);
+        };
+        tabs.appendChild(b);
+      });
+      zytLogin().then(function () { zytLoad(zytTables[0]); });
+    })();
+  </script>
+</body>
+</html>
