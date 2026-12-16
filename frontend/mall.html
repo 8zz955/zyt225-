@@ -5,6 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>芒果TV - 周边</title>
+  <script>
+    /* 双击/file方式打开时自动跳转到 8225 服务地址（需先运行 start.bat） */
+    (function () {
+      if (location.protocol === 'file:') {
+        location.replace('http://localhost:8225/mall.html');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/zyt.css">
   <link rel="stylesheet" href="css/zyt_play.css">
 </head>
