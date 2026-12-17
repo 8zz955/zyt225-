@@ -2,7 +2,7 @@
 
 > 作者: 朱禹同  学号: 24002120225  时间: 2026-12-05
 > 依据实际代码 `backend/server.js`、`backend/db.js` 编写，接口路径、参数名、字段名均与代码一致。
-> 服务地址：`http://127.0.0.1:8225`（Express 统一服务，端口 8225）。
+> 服务地址：`http://localhost:8225`（Express 统一服务，端口 8225）。
 
 ---
 
@@ -801,11 +801,11 @@ Content-Type: application/json
 
 ```bash
 # 登录获取 token（密码为 123456 的 SHA-256 hex）
-curl -X POST http://127.0.0.1:8225/api/user/login \
+curl -X POST http://localhost:8225/api/user/login \
   -H "Content-Type: application/json" \
   -d "{\"username\":\"admin\",\"password\":\"8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92\"}"
 
 # 携带 token 访问后台统计
-curl http://127.0.0.1:8225/api/admin/stat/overview \
+curl http://localhost:8225/api/admin/stat/overview \
   -H "Authorization: Bearer <上一步返回的token>"
 ```

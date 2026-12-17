@@ -613,5 +613,5 @@ app.use((err, req, res, next) => {
 
 /* 启动服务 */
 app.listen(PORT, () => {
-  console.log(`[server] 芒果TV后端已启动: http://127.0.0.1:${PORT}`);
+  console.log(`[server] 芒果TV后端已启动: http://localhost:${PORT}`);
 });
