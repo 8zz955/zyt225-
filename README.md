@@ -8,7 +8,7 @@
 
 - 项目选题：仿「芒果TV」移动端网站（一人一题，独立完成）
 - 项目规则：见 `agents.md`（命名前缀 `zyt`、无框架、无 CDN 等硬性约束）
-- 本地访问地址：`http://127.0.0.1:8225`（前台静态页面与后端 Express 服务统一端口）
+- 本地访问地址：`http://localhost:8225`（前台静态页面与后端 Express 服务统一端口）
 
 ## 二、技术架构
 
@@ -63,9 +63,9 @@ mm/
      npm install
      node server.js
      ```
-   启动成功后控制台输出 `[server] 芒果TV后端已启动: http://127.0.0.1:8225`；数据库为空时会自动执行 `zyt.sql` 完成初始化。
-3. **访问前台**：浏览器打开 <http://127.0.0.1:8225/index.html>，按 F12 打开开发者工具切换到手机模拟（**375px 视口**体验最佳）。前台演示账号：`zyt / 123456`。
-4. **访问后台**：浏览器打开 <http://127.0.0.1:8225/admin/index.html>，账号 `admin / 123456`（管理员）。
+   启动成功后控制台输出 `[server] 芒果TV后端已启动: http://localhost:8225`；数据库为空时会自动执行 `zyt.sql` 完成初始化。
+3. **访问前台**：浏览器打开 <http://localhost:8225/index.html>，按 F12 打开开发者工具切换到手机模拟（**375px 视口**体验最佳）。前台演示账号：`zyt / 123456`。
+4. **访问后台**：浏览器打开 <http://localhost:8225/admin/index.html>，账号 `admin / 123456`（管理员）。
 5. （可选）**AI 推荐配置**：在 `backend/.env` 中配置硅基流动的 `SILICONFLOW_API_KEY` / `SILICONFLOW_BASE_URL` / `SILICONFLOW_MODEL`；未配置或调用失败时自动回退本地热门推荐，页面功能不受影响。
 
 > 注意：`backend/.env` 与 `backend/node_modules` 不随源码分发；`start.bat` 会自动安装依赖。数据库重建方法见 `docs/database.md`。
@@ -120,4 +120,4 @@ mm/
 ## 八、发布链接
 
 - GitHub 仓库：<https://github.com/8zz955/zyt225->
-- 本地访问：`http://127.0.0.1:8225`（运行 `start.bat` 后）
+- 本地访问：`http://localhost:8225`（运行 `start.bat` 后）

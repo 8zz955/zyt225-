@@ -16,6 +16,6 @@ if not exist "%~dp0backend\node_modules" (
   popd
 )
 
-echo [start.bat] 启动后端服务: http://127.0.0.1:8225
+echo [start.bat] 启动后端服务: http://localhost:8225
 node "%~dp0backend\server.js"
 pause

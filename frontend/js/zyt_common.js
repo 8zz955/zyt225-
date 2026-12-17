@@ -178,7 +178,7 @@ function zytGetStorage(key, def) {
  * @returns {Promise} resolve 接口 data 字段
  */
 /* API 基地址：本页由 8225 服务提供时用相对路径；编辑器预览/file:// 等其他源自动回退 8225 后端 */
-var zytApiBase = location.port === "8225" ? "" : "http://127.0.0.1:8225";
+var zytApiBase = location.port === "8225" ? "" : "http://localhost:8225";
 
 /* ---------- 接口离线兜底（最后可用数据快照） ----------
    与 backend/zyt.sql 种子数据一致的静态快照，仅在"后端不可达且无缓存"时兜底渲染，

@@ -64,7 +64,7 @@ function zytAdmLogout() {
 
 /* ---------- 请求封装 ---------- */
 /* API 基地址：非 8225 源打开（编辑器预览/file://）时自动回退 8225 后端 */
-var zytAdmApiBase = location.port === "8225" ? "" : "http://127.0.0.1:8225";
+var zytAdmApiBase = location.port === "8225" ? "" : "http://localhost:8225";
 
 /**
  * 后台统一请求：自动携带 Bearer token，统一解析 {code,message,data}
