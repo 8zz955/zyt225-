@@ -9,7 +9,7 @@
     /* 双击/file方式打开时自动跳转到 8225 服务地址（需先运行 start.bat） */
     (function () {
       if (location.protocol === 'file:') {
-        location.replace('http://localhost:8225/admin/login.html');
+        location.replace('http://127.0.0.1:8225/admin/login.html');
       }
     })();
   </script>
@@ -124,7 +124,7 @@
     /* 已登录且是管理员：直接进入后台首页 */
     (function () {
       try {
-        var t = JSON.parse(localStorage.getItem("zyt_token") || "null");
+        var t = JSON.parse(localStorage.getItem("zyt_admin_token") || localStorage.getItem("zyt_token") || "null");
         if (t && t.token && (t.is_admin === 1 || t.is_admin === true))
           location.replace("index.html");
       } catch (e) {}
@@ -151,7 +151,7 @@
           if (!json || json.code !== 0) throw new Error((json && json.message) || "登录失败");
           var u = json.data.user;
           if (u.is_admin !== 1 && u.is_admin !== true) throw new Error("该账号不是管理员，请使用管理员账号登录");
-          localStorage.setItem("zyt_token", JSON.stringify({
+          localStorage.setItem("zyt_admin_token", JSON.stringify({
             token: json.data.token, username: u.username, nickname: u.nickname, is_admin: u.is_admin,
           }));
           location.href = "index.html";

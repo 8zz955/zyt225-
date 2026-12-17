@@ -6,11 +6,21 @@
    ============================================================ */
 
 /* ---------- 登录态 ---------- */
-// 读取 localStorage 中的 zyt_token（{token, username, nickname, is_admin}）
+// 后台登录态独立存储，避免与前台普通用户登录（zyt_token）互相覆盖
+var ZYT_ADM_TOKEN_KEY = "zyt_admin_token";
+
+// 读取后台登录态（{token, username, nickname, is_admin}）；旧版本存在 zyt_token 中的管理员态自动迁移
 function zytAdmGetToken() {
   try {
-    var v = localStorage.getItem("zyt_token");
-    return v ? JSON.parse(v) : null;
+    var v = localStorage.getItem(ZYT_ADM_TOKEN_KEY);
+    if (v) return JSON.parse(v);
+    var old = localStorage.getItem("zyt_token");
+    var t = old ? JSON.parse(old) : null;
+    if (t && t.token && (t.is_admin === 1 || t.is_admin === true)) {
+      localStorage.setItem(ZYT_ADM_TOKEN_KEY, old);
+      return t;
+    }
+    return null;
   } catch (e) { return null; }
 }
 
@@ -36,7 +46,7 @@ function zytAdmAutoLogin() {
   }).then(function (res) { return res.json(); }).then(function (json) {
     if (json && json.code === 0 && json.data && json.data.user &&
         (json.data.user.is_admin === 1 || json.data.user.is_admin === true)) {
-      localStorage.setItem("zyt_token", JSON.stringify({
+      localStorage.setItem(ZYT_ADM_TOKEN_KEY, JSON.stringify({
         token: json.data.token, username: json.data.user.username,
         nickname: json.data.user.nickname, is_admin: json.data.user.is_admin,
       }));
@@ -48,7 +58,7 @@ function zytAdmAutoLogin() {
 
 // 退出登录：清 token 并跳转登录页
 function zytAdmLogout() {
-  localStorage.removeItem("zyt_token");
+  localStorage.removeItem(ZYT_ADM_TOKEN_KEY);
   location.href = "login.html";
 }
 
@@ -86,7 +96,7 @@ function zytAdmRequest(url, opts) {
     .then(function (json) {
       if (json && json.code === 0) return json.data;
       if (json && json.code === 401) {
-        localStorage.removeItem("zyt_token");
+        localStorage.removeItem(ZYT_ADM_TOKEN_KEY);
         location.href = "login.html";
         throw new Error("登录已失效，请重新登录");
       }
