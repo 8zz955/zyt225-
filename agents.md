@@ -22,7 +22,7 @@
 2. **禁止 CDN**：图片、图标、字体全部本地存放；允许本地下载的 ECharts、Swiper、animate.css、iconfont 字体文件及配套 CSS。
 3. 每页结构完整：页头、主体、页脚；`<head>` 中 viewport 设置正确：
    `<meta name="viewport" content="width=device-width, initial-scale=1.0">`
-4. 所有页面引用同一个外部 CSS：`css/zyt.css`；不允许页面内大段内联样式代替外部样式。
+4. 所有页面引用同一个外部 CSS：`css/zhuyutong.css`；不允许页面内大段内联样式代替外部样式。
 5. 图片不得使用带文字的截图充当页面图片，页面文字一律由 HTML/CSS 实现。
 6. iconfont 自定义图标使用不少于 3 处（底部导航、搜索、播放、收藏等）。
 7. 项目根目录不含 node_modules、.env、无关文件；文件与目录全部英文命名。
@@ -42,7 +42,7 @@ project/
 ├── play.html           # 播放页（自选，凑足8页）
 ├── agents.md
 ├── README.md           # 项目概况、技术架构、本地运行步骤
-├── css/                # zyt.css、iconfont.css
+├── css/                # zhuyutong.css、iconfont.css
 ├── js/                 # zyt_common.js、zyt_index.js、zyt_list.js ... 按页面拆分
 ├── images/             # 海报、轮播图、占位图
 ├── fonts/              # iconfont 字体文件

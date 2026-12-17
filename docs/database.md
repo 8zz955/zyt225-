@@ -1,6 +1,6 @@
 # docs/database.md — 芒果TV移动端网站 数据库文档
 
-> 作者: zyt  学号: XXXXXXXX  时间: 2026-12-05
+> 作者: 朱禹同  学号: 24002120225  时间: 2026-12-05
 > 依据实际代码 `backend/db.js`、`backend/zyt.sql` 编写。
 > 数据库类型：SQLite 3（驱动 better-sqlite3 ^12.4.1）；库文件：`backend/mangotv.db`；日志模式：WAL（运行期同目录会出现 `mangotv.db-wal` / `mangotv.db-shm` 附属文件，属正常现象）。
 
@@ -25,7 +25,7 @@
 
 种子数据：id 1–6 为启用分类（短剧、综艺、电视剧、动漫、纪录片、电影），id 7–10 为停用分类（音乐、少儿、教育、游戏）——前台分类接口只返回 `status=1` 的 6 条。
 
-### 2.2 zyt_videos — 视频表（28 条）
+### 2.2 zyt_videos — 视频表（32 条）
 
 | 字段 | 类型 | 约束/默认 | 说明 |
 |---|---|---|---|
@@ -43,9 +43,9 @@
 | plays | REAL | DEFAULT 0 | 播放量（单位：万，如 885.7） |
 | is_recommend | INTEGER | NOT NULL DEFAULT 0 | 1 首页推荐位 / 0 普通 |
 
-种子数据：id 1–14 为前台初始测试数据，id 15–28 为补充数据，覆盖全部分类（短剧 7、综艺 9、电视剧 4、动漫 3、纪录片 2、电影 3），保证分页与搜索效果。
+种子数据：id 1–14 为前台初始测试数据，id 15–28 为补充数据，id 30–33 为补录短剧；id 29 为空号（脚本未插入该 id），故现有 32 条。覆盖 6 个启用分类（短剧 11、综艺 9、电视剧 4、动漫 3、纪录片 2、电影 3），保证分页与搜索效果。
 
-### 2.3 zyt_users — 用户表（10 条）
+### 2.3 zyt_users — 用户表（13 条）
 
 | 字段 | 类型 | 约束/默认 | 说明 |
 |---|---|---|---|
@@ -57,7 +57,7 @@
 | is_admin | INTEGER | NOT NULL DEFAULT 0 | 1 管理员 / 0 普通用户 |
 | created_at | TEXT | DEFAULT (datetime('now','localtime')) | 注册时间（本地时间字符串） |
 
-种子数据：`admin`（id=1，管理员）+ `zyt`（id=2）+ `user01`–`user08`（id=3–10），**全部密码均为 `123456` 的 SHA-256 摘要**。
+种子数据：`admin`（id=1，管理员）+ `zyt`（id=2）+ `user01`–`user08`（id=3–10），**种子账号密码均为 `123456` 的 SHA-256 摘要**；id 11、12、14 为测试期间真实注册的账号（`nezyt`、`1111`、`k999`，id 13 为删除后的空号），故现有 13 条。
 
 ### 2.4 zyt_favorites — 收藏表（6 条）
 
@@ -70,7 +70,7 @@
 
 唯一性由应用层保证：新增收藏前先查 `user_id + video_id` 是否已存在，存在则跳过插入（幂等）。
 
-### 2.5 zyt_history — 观看历史表（30 条）
+### 2.5 zyt_history — 观看历史表（45 条）
 
 | 字段 | 类型 | 约束/默认 | 说明 |
 |---|---|---|---|
@@ -79,7 +79,7 @@
 | video_id | INTEGER | NOT NULL | 视频 id（逻辑外键 → zyt_videos.id） |
 | created_at | TEXT | DEFAULT (datetime('now','localtime')) | 观看时间 |
 
-同一用户同一视频**当天只记一条**（插入前按 `date(created_at)=date('now','localtime')` 去重）。种子数据刻意覆盖近 7 天，供后台仪表盘"近 7 天观看趋势"折线图使用。
+同一用户同一视频**当天只记一条**（插入前按 `date(created_at)=date('now','localtime')` 去重）。种子数据 29 条刻意覆盖近 7 天，供后台仪表盘"近 7 天观看趋势"折线图使用；id 30–45 为测试期间真实播放新增的记录，故现有 45 条。
 
 ## 3. 表关系（文字 ER 描述）
 
@@ -101,10 +101,12 @@ zyt_videos     (1) ─────< (N) zyt_history         history.video_id    
 | 表 | 条数 | 说明 |
 |---|---|---|
 | zyt_categories | 10 | 6 条启用 + 4 条停用 |
-| zyt_videos | 28 | 覆盖 6 个启用分类，满足分页（size=10 共 3 页）与搜索测试 |
-| zyt_users | 10 | 1 管理员（admin）+ 9 普通用户（zyt、user01–user08） |
+| zyt_videos | 32 | 覆盖 6 个启用分类，满足分页（size=10 共 4 页）与搜索测试 |
+| zyt_users | 13 | 种子 10 条（1 管理员 + 9 普通用户）+ 测试期真实注册 3 条 |
 | zyt_favorites | 6 | 分布在 admin / zyt / user01 |
-| zyt_history | 30 | 覆盖近 7 天，支撑趋势折线图 |
+| zyt_history | 45 | 种子 29 条（覆盖近 7 天）+ 测试期真实播放新增 16 条 |
+
+> 上表为 `backend/mangotv.db` 当前实际行数，与数据库查看页 `frontend/db_view.html`（接口 `/api/admin/table/:name`，内部执行 `SELECT * FROM 表名 LIMIT 200`）一致。
 
 演示账号：前台 `zyt / 123456`，后台 `admin / 123456`。
 

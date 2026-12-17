@@ -1,6 +1,6 @@
 # docs/api.md — 芒果TV移动端网站 接口文档
 
-> 作者: zyt  学号: XXXXXXXX  时间: 2026-12-05
+> 作者: 朱禹同  学号: 24002120225  时间: 2026-12-05
 > 依据实际代码 `backend/server.js`、`backend/db.js` 编写，接口路径、参数名、字段名均与代码一致。
 > 服务地址：`http://127.0.0.1:8225`（Express 统一服务，端口 8225）。
 
@@ -485,23 +485,23 @@ Content-Type: application/json
 
 **请求示例**：`GET /api/admin/videos?kw=&page=1&size=10`
 
-**成功响应**（测试数据共 28 条，节选）：
+**成功响应**（当前库共 32 条，按 id 倒序，节选）：
 
 ```json
 {
   "code": 0,
   "message": "ok",
   "data": {
-    "total": 28,
+    "total": 32,
     "list": [
       {
-        "id": 28, "category_id": 4, "title": "星轨信使", "sub": "原创科幻动漫",
-        "cover": "images/p_ep2.jpg", "badge": "更新中", "score": 8.6, "year": 2026,
-        "area": "日本", "actors": "星野源,花泽香菜",
-        "intro": "跨越星轨的信件送达之日，少年少女踏上寻找银河尽头的旅程。",
-        "plays": 289.5, "is_recommend": 0, "category_name": "动漫"
+        "id": 33, "category_id": 1, "title": "了不起啊朋友 第一季", "sub": "落魄菜道天才为弟弟重返赛场",
+        "cover": "images/zyt_drama_card4.jpg", "badge": "", "score": 8.3, "year": 2026,
+        "area": "内地", "actors": "许凯,张凌赫",
+        "intro": "曾经的料理天才为守护弟弟重返竞技场，浪漫文旅美食之旅热血笑泪齐飞。",
+        "plays": 430.5, "is_recommend": 0, "category_name": "短剧"
       },
-      { "id": 27, "category_id": 3, "title": "江城警事", "…": "……", "category_name": "电视剧" }
+      { "id": 32, "category_id": 1, "title": "此处通往繁星", "…": "……", "category_name": "短剧" }
     ]
   }
 }
@@ -668,14 +668,14 @@ Content-Type: application/json
 
 **请求参数**（Query）：`page`（默认 1）、`size`（默认 10）。
 
-**成功响应**（共 10 条，节选）：
+**成功响应**（当前库共 13 条，节选）：
 
 ```json
 {
   "code": 0,
   "message": "ok",
   "data": {
-    "total": 10,
+    "total": 13,
     "list": [
       { "id": 1, "username": "admin", "nickname": "管理员", "avatar": "images/m_s1.jpg", "is_admin": 1, "created_at": "2026-11-05 10:00:00" },
       { "id": 2, "username": "zyt", "nickname": "nezyt", "avatar": "images/m_s2.jpg", "is_admin": 0, "created_at": "2026-11-06 10:00:00" }

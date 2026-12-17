@@ -1,10 +1,10 @@
 # 芒果TV移动端网站（仿芒果TV高保真还原）
 
-> 作者: zyt  学号: XXXXXXXX  时间: 2026-12-05
+> 作者: 朱禹同  学号: 24002120225  时间: 2026-12-05
 
 ## 一、项目概况
 
-本项目为「仿芒果TV移动端网站」课程设计作品：以芒果TV App 为参考进行**高保真还原**，面向移动端（以 **375px 视口**为准，不要求响应式），包含前台 9 个页面与后台管理系统，前后端分离——前台页面只做结构与样式，数据一律通过 `fetch` 调用 `/api/*` 接口渲染，不写死数据。
+本项目为「仿芒果TV移动端网站」课程设计作品：以芒果TV App 为参考进行**高保真还原**，面向移动端（以 **375px 视口**为准，不要求响应式），包含前台 11 个页面与后台管理系统，前后端分离——前台页面只做结构与样式，数据一律通过 `fetch` 调用 `/api/*` 接口渲染，不写死数据。
 
 - 项目选题：仿「芒果TV」移动端网站（一人一题，独立完成）
 - 项目规则：见 `agents.md`（命名前缀 `zyt`、无框架、无 CDN 等硬性约束）
@@ -14,7 +14,7 @@
 
 | 层次 | 技术 | 说明 |
 |---|---|---|
-| 前端 | HTML5 + CSS3 + 原生 JavaScript (ES6+) | 不使用 Vue/React/jQuery/Bootstrap 及任何 UI 组件库；页面共用外部样式 `css/zyt.css` |
+| 前端 | HTML5 + CSS3 + 原生 JavaScript (ES6+) | 不使用 Vue/React/jQuery/Bootstrap 及任何 UI 组件库；页面共用外部样式 `css/zhuyutong.css` |
 | 图标 | iconfont 本地字体包 | 存放于 `font_5258064_syhimd27dy/`（Symbol 引用，全本地，底部导航/搜索/播放/收藏等多处使用） |
 | 图表 | ECharts（本地 `js/lib/echarts.min.js`） | 仅后台仪表盘使用，禁止 CDN |
 | 后端 | Node.js + Express 4 | `backend/server.js` 统一提供静态托管与全部 API，端口 **8225** |
@@ -42,7 +42,7 @@ mm/
 │   ├── vip.html               # 会员页（深色主题）
 │   ├── mall.html              # 周边商城页
 │   ├── ai.html                # AI助手聊天页
-│   ├── css/                   # zyt.css（公共）、zyt_home.css、zyt_play.css、zyt_user.css
+│   ├── css/                   # zhuyutong.css（公共）、zyt_home.css、zyt_play.css、zyt_user.css
 │   ├── js/                    # zyt_common.js（公共）、zyt_data.js、按页面拆分的 zyt_*.js
 │   │   └── lib/echarts.min.js # ECharts 本地库
 │   ├── images/                # 本地海报、轮播图、头像等图片资源
@@ -113,6 +113,11 @@ mm/
 
 | 文档 | 内容 |
 |---|---|
-| `docs/api.md` | 接口文档：统一响应格式、鉴权方式、全部 25 个接口的参数与响应示例、curl 调试示例 |
+| `docs/api.md` | 接口文档：统一响应格式、鉴权方式、全部 27 个接口的参数与响应示例、curl 调试示例 |
 | `docs/database.md` | 数据库文档：5 张表结构与字段说明、表关联关系、测试数据规模、密码 SHA-256 存储说明、数据库重建方法 |
-| `docs/prompts.md` | AI 提示词记录：20 条开发与运行时提示词（含 AI 推荐实际发送的 system/user 提示词原文） |
+| `docs/prompts.md` | AI 提示词记录：130 条开发与运行时提示词（含 AI 推荐实际发送的 system/user 提示词原文） |
+
+## 八、发布链接
+
+- GitHub 仓库：<https://github.com/8zz955/zyt225->
+- 本地访问：`http://127.0.0.1:8225`（运行 `start.bat` 后）
